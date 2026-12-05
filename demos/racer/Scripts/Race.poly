@@ -1,0 +1,372 @@
+using Polysta;
+
+/// Lap times. Each machine times its own player's vehicle (`Vehicle.Local`): the clock starts as it first crosses
+/// the finish line, and each time it crosses it again going the right way, having passed the three checkpoints in
+/// order on the way round, is a lap. The checkpoints are quiet: nothing shows them, they only stop short cuts.
+/// The record lap of everyone playing is the server's: a player sends it each lap, and it keeps the fastest.
+/// Draws the race's HUD in the style of Kenney's UI Pack.
+public class Race : Component
+{
+    [Header("Track")]
+    [Tooltip("On the finish line, facing the way the race goes.")]
+    public Entity Finish;
+
+    [Tooltip("Passed in order on the way round, unseen: a lap counts only after all three.")]
+    public Entity Checkpoint1;
+    public Entity Checkpoint2;
+    public Entity Checkpoint3;
+
+    [Tooltip("How close to a checkpoint's centre counts as passing it, in metres.")]
+    public float CheckpointRadius = 4.5;
+
+    [Tooltip("How far either side of the finish line's centre counts as crossing it, in metres.")]
+    public float FinishHalfWidth = 4;
+
+    [Tooltip("The shortest lap the server believes, in seconds.")]
+    public float MinLapTime = 8;
+
+    [Header("Sounds")]
+    public SoundAsset LapSound;
+    public SoundAsset RecordSound;
+
+    /// The fastest lap anyone has done, in seconds (0 for none yet), and who did it.
+    [Sync(SyncFlags.FromHost)] [Hide] public float RecordTime;
+    [Sync(SyncFlags.FromHost)] [Hide] public string RecordHolder = "";
+
+    // This machine's player's race.
+
+    Vehicle tracked;
+    bool timing;
+    TimeSince lapStarted = 0;
+    int nextCheckpoint;
+    int lap;
+    float lastLap;
+    float bestLap;
+    float previousSide;
+    bool hadSide;
+
+    // What pops up, and since when.
+
+    TimeSince lapShown = 100;
+    string lapTitle = "";
+    string lapTime = "";
+    Color lapFace;
+    Color lapShade;
+    bool lapDarkText;
+
+    TimeSince recordShown = 100;
+    string recordNote = "";
+
+    // ---- Timing
+
+    protected override void OnFixedUpdate()
+    {
+        Vehicle vehicle = Vehicle.Local;
+
+        if (vehicle != tracked)
+        {
+            tracked = vehicle;
+            timing = false;
+            hadSide = false;
+            nextCheckpoint = 0;
+        }
+
+        if (vehicle == null || Finish == null)
+        {
+            return;
+        }
+
+        Vector3 at = vehicle.Transform.Position;
+
+        // The next checkpoint.
+
+        Entity next = CheckpointAt(nextCheckpoint);
+
+        if (timing && next != null && FlatDistance(at, next.Transform.Position) < CheckpointRadius)
+        {
+            nextCheckpoint++;
+        }
+
+        // The finish line, crossed going the right way.
+
+        Vector3 offset = at - Finish.Transform.Position;
+        float side = Vector3.Dot(offset, Finish.Transform.Forward);
+        float across = Mathf.Abs(Vector3.Dot(offset, Finish.Transform.Right));
+
+        if (hadSide && previousSide < 0 && side >= 0 && across < FinishHalfWidth)
+        {
+            CrossedLine(vehicle);
+        }
+
+        previousSide = side;
+        hadSide = true;
+    }
+
+    void CrossedLine(Vehicle vehicle)
+    {
+        if (!timing)
+        {
+            StartLap();
+            return;
+        }
+
+        // Without every checkpoint it isn't a lap: the clock runs on.
+
+        if (nextCheckpoint < 3)
+        {
+            return;
+        }
+
+        float time = lapStarted;
+        lap++;
+        lastLap = time;
+
+        bool record = RecordTime <= 0 || time < RecordTime;
+        bool personal = bestLap <= 0 || time < bestLap;
+
+        if (personal)
+        {
+            bestLap = time;
+            vehicle.BestLap = time;
+        }
+
+        if (record)
+        {
+            ShowLap("NEW RECORD!", time, RaceUi.Yellow, RaceUi.YellowShade);
+            lapDarkText = true;
+            Sound.Play(RecordSound, new PlayOptions { Volume = 0.8 });
+        }
+        else if (personal)
+        {
+            ShowLap("PERSONAL BEST!", time, RaceUi.Green, RaceUi.GreenShade);
+            Sound.Play(LapSound, new PlayOptions { Volume = 0.8, Pitch = 1.12 });
+        }
+        else
+        {
+            ShowLap("LAP " + lap, time, RaceUi.Blue, RaceUi.BlueShade);
+            Sound.Play(LapSound, new PlayOptions { Volume = 0.7 });
+        }
+
+        ReportLap(time);
+        StartLap();
+    }
+
+    void StartLap()
+    {
+        timing = true;
+        lapStarted = 0;
+        nextCheckpoint = 0;
+    }
+
+    void ShowLap(string title, float time, Color face, Color shade)
+    {
+        lapShown = 0;
+        lapTitle = title;
+        lapTime = RaceUi.FormatTime(time);
+        lapFace = face;
+        lapShade = shade;
+        lapDarkText = false;
+    }
+
+    Entity CheckpointAt(int index)
+    {
+        if (index == 0)
+        {
+            return Checkpoint1;
+        }
+
+        if (index == 1)
+        {
+            return Checkpoint2;
+        }
+
+        if (index == 2)
+        {
+            return Checkpoint3;
+        }
+
+        return null;
+    }
+
+    static float FlatDistance(Vector3 a, Vector3 b)
+    {
+        return new Vector3(a.X - b.X, 0, a.Z - b.Z).Length;
+    }
+
+    // ---- The record, kept by the server
+
+    /// A player's lap, sent to the server: the fastest yet becomes the record, and everyone is told.
+    [Rpc.Host]
+    void ReportLap(float time)
+    {
+        if (time < MinLapTime || time > 3600)
+        {
+            return;
+        }
+
+        if (RecordTime > 0 && time >= RecordTime)
+        {
+            return;
+        }
+
+        Connection caller = Rpc.Caller;
+        RecordTime = time;
+        RecordHolder = caller != null ? caller.Name : "Someone";
+        AnnounceRecord(RecordHolder, time);
+    }
+
+    [Rpc.Broadcast(NetFlags.HostOnly)]
+    void AnnounceRecord(string holder, float time)
+    {
+        // The one who set it sees it in their lap's pop-up.
+
+        if (holder == Connection.Local.Name)
+        {
+            return;
+        }
+
+        recordShown = 0;
+        recordNote = holder + " set the record: " + RaceUi.FormatTime(time);
+        Sound.Play(RecordSound, new PlayOptions { Volume = 0.45 });
+    }
+
+    // ---- The HUD
+
+    protected override void OnUpdate(float dt)
+    {
+        DrawCredit();
+
+        if (Vehicle.Local == null)
+        {
+            return;
+        }
+
+        DrawLapPanel();
+        DrawRecordPanel();
+        DrawStartHint();
+        DrawLapPopup();
+        DrawRecordToast();
+    }
+
+    /// Kenney's assets (kenney.nl), credited in the bottom-right corner, lifted clear of the player's
+    /// "on Polysta" link that sits right at the bottom.
+    void DrawCredit()
+    {
+        float x = Hud.Width - 24;
+        float y = Hud.Height - 64;
+
+        Hud.DrawText("Assets by Kenney", x, y - 22 + 1, new Color(0, 0, 0, 0.3), 18, 1, 1);
+        Hud.DrawText("Assets by Kenney", x, y - 22, new Color(1, 1, 1, 0.75), 18, 1, 1);
+        Hud.DrawText("kenney.nl", x, y + 1, new Color(0, 0, 0, 0.3), 16, 1, 1);
+        Hud.DrawText("kenney.nl", x, y, new Color(1, 1, 1, 0.6), 16, 1, 1);
+    }
+
+    void DrawLapPanel()
+    {
+        float x = 40;
+        float y = 36;
+
+        RaceUi.Panel(x, y, 340, 150, RaceUi.Blue, RaceUi.BlueShade);
+        RaceUi.ShadowText(timing ? "LAP " + (lap + 1) : "WARM UP", x + 24, y + 14, Color.White, 30);
+        RaceUi.ShadowText(timing ? RaceUi.FormatTime(lapStarted) : "0:00.00", x + 24, y + 56, Color.White, 64);
+
+        // Last and best, on paper underneath.
+
+        float below = y + 166;
+        RaceUi.Panel(x, below, 340, 90, RaceUi.Paper, RaceUi.PaperShade);
+
+        Color label = new Color(0.22, 0.2, 0.25, 0.6);
+        Hud.DrawText("LAST", x + 24, below + 12, label, 20);
+        Hud.DrawText(lastLap > 0 ? RaceUi.FormatTime(lastLap) : "-", x + 24, below + 38, RaceUi.Ink, 36);
+        Hud.DrawText("BEST", x + 184, below + 12, label, 20);
+        Hud.DrawText(bestLap > 0 ? RaceUi.FormatTime(bestLap) : "-", x + 184, below + 38, RaceUi.Ink, 36);
+    }
+
+    void DrawRecordPanel()
+    {
+        float width = 380;
+        float x = Hud.Width - width - 40;
+        float y = 36;
+
+        RaceUi.Panel(x, y, width, 150, RaceUi.Yellow, RaceUi.YellowShade);
+
+        // A medal.
+
+        Hud.DrawCircle(x + 62, y + 79, 36, RaceUi.YellowShade);
+        Hud.DrawCircle(x + 62, y + 75, 36, RaceUi.Orange);
+        Hud.DrawCircle(x + 62, y + 75, 27, RaceUi.Yellow);
+        Hud.DrawText("1", x + 62, y + 73, RaceUi.Ink, 36, 0.5, 0.5);
+
+        bool none = RecordTime <= 0;
+
+        Hud.DrawText("RECORD", x + 122, y + 16, new Color(0.22, 0.2, 0.25, 0.7), 22);
+        Hud.DrawText(none ? "-:--.--" : RaceUi.FormatTime(RecordTime), x + 122, y + 44, RaceUi.Ink, 56);
+        Hud.DrawText(none ? "Be the first!" : RecordHolder, x + 122, y + 110, RaceUi.Ink, 24);
+    }
+
+    void DrawStartHint()
+    {
+        if (timing)
+        {
+            return;
+        }
+
+        string text = "Cross the line to start the clock";
+        float size = 30;
+        float keys = 4 * 52;
+        float width = Hud.MeasureText(text, size).X + keys + 80;
+        float x = Hud.Width / 2 - width / 2;
+        float y = Hud.Height - 140;
+
+        RaceUi.Panel(x, y, width, 84, RaceUi.Paper, RaceUi.PaperShade, 20);
+
+        float keyX = x + 28;
+        RaceUi.Key("W", keyX, y + 18);
+        RaceUi.Key("A", keyX + 52, y + 18);
+        RaceUi.Key("S", keyX + 104, y + 18);
+        RaceUi.Key("D", keyX + 156, y + 18);
+
+        Hud.DrawText(text, keyX + keys + 20, y + 42, RaceUi.Ink, size, 0, 0.5);
+    }
+
+    void DrawLapPopup()
+    {
+        if (lapShown > 2.4)
+        {
+            return;
+        }
+
+        // Pops in a little too big, settles, and drops away at the end.
+
+        float t = lapShown;
+        float pop = t < 0.15 ? Mathf.Lerp(0.6, 1.1, t / 0.15) : t < 0.3 ? Mathf.Lerp(1.1, 1, (t - 0.15) / 0.15) : 1;
+        float drop = t > 2.1 ? (t - 2.1) / 0.3 : 0;
+
+        float width = 460 * pop;
+        float height = 170 * pop;
+        float x = Hud.Width / 2 - width / 2;
+        float y = Hud.Height * 0.3 - height / 2 + drop * drop * 600;
+
+        RaceUi.Panel(x, y, width, height, lapFace, lapShade, 22);
+
+        Color text = lapDarkText ? RaceUi.Ink : Color.White;
+        RaceUi.ShadowText(lapTitle, Hud.Width / 2, y + 18 * pop, text, 36 * pop, 0.5);
+        RaceUi.ShadowText(lapTime, Hud.Width / 2, y + 66 * pop, text, 80 * pop, 0.5);
+    }
+
+    void DrawRecordToast()
+    {
+        if (recordShown > 4 || recordNote == "")
+        {
+            return;
+        }
+
+        float rise = Mathf.Min(1, recordShown / 0.15);
+        float size = 28;
+        float width = Hud.MeasureText(recordNote, size).X + 56;
+        float y = 290 - 24 * (1 - rise);
+
+        RaceUi.Panel(Hud.Width / 2 - width / 2, y, width, 58, RaceUi.Orange, RaceUi.OrangeShade, 29);
+        RaceUi.ShadowText(recordNote, Hud.Width / 2, y + 13, Color.White, size, 0.5);
+    }
+}

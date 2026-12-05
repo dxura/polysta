@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "kind": "prefab",
+  "root": "dab61ef8-cce2-4fa3-be70-d0673bc06be9",
+  "entities": [
+    {
+      "id": "dab61ef8-cce2-4fa3-be70-d0673bc06be9",
+      "components": {
+        "Name": {
+          "Name": "Smoke"
+        },
+        "Transform": {
+          "Position": [
+            0,
+            0,
+            0
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            0.3,
+            0.3,
+            0.3
+          ]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "part": "Sphere",
+            "index": 0
+          },
+          "Model": {
+            "asset": "Sphere",
+            "part": "Sphere",
+            "index": 0
+          },
+          "CastShadows": false,
+          "Tint": [
+            0.78,
+            0.78,
+            0.8
+          ]
+        },
+        "SmokePuff": {
+          "$script": "1dc5559b-2b1c-400f-be8a-6fb64769f8d6"
+        }
+      },
+      "network": {
+        "mode": "never"
+      }
+    }
+  ]
+}

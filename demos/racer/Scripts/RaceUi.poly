@@ -1,0 +1,119 @@
+using Polysta;
+
+/// Drawing in the style of Kenney's UI Pack: bright rounded panels standing on a darker edge, chunky white text
+/// with a drop shadow, and key caps. Shared by the race HUD and the name tags.
+public static class RaceUi
+{
+    // Kenney's UI colours: each light face over its darker edge.
+
+    public static Color Blue => new Color(0.17, 0.62, 0.89);
+    public static Color BlueShade => new Color(0.1, 0.42, 0.64);
+    public static Color Green => new Color(0.45, 0.8, 0.29);
+    public static Color GreenShade => new Color(0.29, 0.58, 0.17);
+    public static Color Yellow => new Color(1, 0.8, 0.15);
+    public static Color YellowShade => new Color(0.85, 0.58, 0.05);
+    public static Color Orange => new Color(0.95, 0.47, 0.18);
+    public static Color OrangeShade => new Color(0.72, 0.3, 0.08);
+    public static Color Red => new Color(0.91, 0.3, 0.27);
+    public static Color RedShade => new Color(0.66, 0.16, 0.15);
+    public static Color Purple => new Color(0.62, 0.42, 0.87);
+    public static Color PurpleShade => new Color(0.42, 0.25, 0.64);
+    public static Color Paper => new Color(0.97, 0.97, 0.95);
+    public static Color PaperShade => new Color(0.78, 0.78, 0.76);
+    public static Color Ink => new Color(0.22, 0.2, 0.25);
+
+    /// How deep a panel's darker edge is, in HUD units.
+    public const float Depth = 6;
+
+    /// A panel: its face over its edge, the edge showing below.
+    public static void Panel(float x, float y, float width, float height, Color face, Color shade, float radius = 14)
+    {
+        Hud.DrawRect(x, y + Depth, width, height, shade, radius);
+        Hud.DrawRect(x, y, width, height, face, radius);
+    }
+
+    /// Text with a soft shadow below it, placed by `alignX` of its width (0 left, 0.5 centre, 1 right).
+    public static void ShadowText(string text, float x, float y, Color color, float size, float alignX = 0)
+    {
+        Hud.DrawText(text, x, y + size * 0.08 + 1, new Color(0, 0, 0, 0.25), size, alignX, 0);
+        Hud.DrawText(text, x, y, color, size, alignX, 0);
+    }
+
+    /// A key cap with its label, as Kenney's input prompts.
+    public static void Key(string label, float x, float y, float size = 44)
+    {
+        Panel(x, y, size, size, Paper, PaperShade, 8);
+        Hud.DrawText(label, x + size / 2, y + size / 2 - 2, Ink, size * 0.5, 0.5, 0.5);
+    }
+
+    /// A player's colour, by their connection.
+    public static Color PlayerColor(int id)
+    {
+        int pick = id % 5;
+
+        if (pick == 0)
+        {
+            return Blue;
+        }
+
+        if (pick == 1)
+        {
+            return Orange;
+        }
+
+        if (pick == 2)
+        {
+            return Green;
+        }
+
+        if (pick == 3)
+        {
+            return Purple;
+        }
+
+        return Red;
+    }
+
+    public static Color PlayerShade(int id)
+    {
+        int pick = id % 5;
+
+        if (pick == 0)
+        {
+            return BlueShade;
+        }
+
+        if (pick == 1)
+        {
+            return OrangeShade;
+        }
+
+        if (pick == 2)
+        {
+            return GreenShade;
+        }
+
+        if (pick == 3)
+        {
+            return PurpleShade;
+        }
+
+        return RedShade;
+    }
+
+    /// Seconds as minutes, seconds and hundredths: 1:04.25.
+    public static string FormatTime(float seconds)
+    {
+        int hundredths = (int)Mathf.Round(Mathf.Max(0, seconds) * 100);
+        int minutes = hundredths / 6000;
+        int whole = (hundredths / 100) % 60;
+        int rest = hundredths % 100;
+
+        return minutes + ":" + TwoDigits(whole) + "." + TwoDigits(rest);
+    }
+
+    static string TwoDigits(int value)
+    {
+        return value < 10 ? "0" + value : "" + value;
+    }
+}

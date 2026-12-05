@@ -1,39 +1,23 @@
 {
-  "format": 1,
+  "format": 2,
   "kind": "prefab",
   "entities": [
     {
       "components": {
         "BoxCollider": {
-          "Center": [0, 0, 0],
-          "IsTrigger": false,
           "PhysicsMaterial": "Default",
           "Size": [0.6, 0.6, 0.6]
         },
         "Expire": {
           "Lifetime": 30
         },
-        "Name": {
-          "Name": "Crate"
-        },
         "Rigidbody": {
-          "AngularDamping": 0.05,
-          "AngularVelocity": [0, 0, 0],
-          "Bounciness": 0.1,
-          "Friction": 0.6,
-          "GravityScale": 1,
-          "Kinematic": false,
-          "LinearDamping": 0.05,
-          "Mass": 4,
-          "Velocity": [0, 0, 0]
+          "Mass": 4
         },
-        "Transform": {
-          "Position": [0, 0, 0],
-          "Rotation": [0, 0, 0],
-          "Scale": [1, 1, 1]
-        }
+        "Transform": {}
       },
       "id": "01db9200-01d2-4417-bf5f-caeec94a8e73",
+      "name": "Crate",
       "network": {
         "mode": "object",
         "transfer": "takeover"
@@ -47,27 +31,14 @@
             "index": 0,
             "part": "Cube"
           },
-          "CastShadows": true,
-          "Layers": 1,
-          "Material": null,
-          "Model": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.3, 0.62, 0.62],
-          "Visible": true
-        },
-        "Name": {
-          "Name": "Crate Box"
+          "Tint": [0.3, 0.62, 0.62]
         },
         "Transform": {
-          "Position": [0, 0, 0],
-          "Rotation": [0, 0, 0],
           "Scale": [0.6, 0.6, 0.6]
         }
       },
       "id": "061226fb-7880-4d84-a5b9-c006207d2d1e",
+      "name": "Crate Box",
       "parent": "01db9200-01d2-4417-bf5f-caeec94a8e73"
     },
     {
@@ -78,27 +49,14 @@
             "index": 0,
             "part": "Cube"
           },
-          "CastShadows": true,
-          "Layers": 1,
-          "Material": null,
-          "Model": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.16, 0.36, 0.38],
-          "Visible": true
-        },
-        "Name": {
-          "Name": "Crate Strap Across"
+          "Tint": [0.16, 0.36, 0.38]
         },
         "Transform": {
-          "Position": [0, 0, 0],
-          "Rotation": [0, 0, 0],
-          "Scale": [0.08400001, 0.612, 0.612]
+          "Scale": [0.084, 0.612, 0.612]
         }
       },
       "id": "9663fa5b-b638-41d7-8016-a2f0b4d55871",
+      "name": "Crate Strap Across",
       "parent": "01db9200-01d2-4417-bf5f-caeec94a8e73"
     },
     {
@@ -109,27 +67,14 @@
             "index": 0,
             "part": "Cube"
           },
-          "CastShadows": true,
-          "Layers": 1,
-          "Material": null,
-          "Model": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.16, 0.36, 0.38],
-          "Visible": true
-        },
-        "Name": {
-          "Name": "Crate Strap"
+          "Tint": [0.16, 0.36, 0.38]
         },
         "Transform": {
-          "Position": [0, 0, 0],
-          "Rotation": [0, 0, 0],
-          "Scale": [0.612, 0.08400001, 0.612]
+          "Scale": [0.612, 0.084, 0.612]
         }
       },
       "id": "a151f54c-ce92-4eaa-8096-eabc1eb4dbb6",
+      "name": "Crate Strap",
       "parent": "01db9200-01d2-4417-bf5f-caeec94a8e73"
     }
   ],

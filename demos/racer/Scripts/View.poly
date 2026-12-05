@@ -1,0 +1,51 @@
+using Polysta;
+
+/// The chase camera from the starter kit: eases after this machine's player's vehicle and pulls back as it speeds
+/// up. Its child entity holds the Camera, set back along this entity's own Z.
+public class View : Component
+{
+    [Tooltip("The camera entity, a child of this one.")]
+    public Entity Camera;
+
+    [Tooltip("How far back the camera sits when stopped, and at full speed.")]
+    public float NearDistance = 10;
+    public float FarDistance = 20;
+
+    Vehicle following;
+
+    protected override void OnUpdate(float dt)
+    {
+        Vehicle vehicle = Vehicle.Local;
+
+        if (vehicle == null || vehicle.Model == null)
+        {
+            following = null;
+            return;
+        }
+
+        Vector3 target = vehicle.Model.Transform.WorldPosition;
+
+        // Jump to a vehicle just spawned; then ease after it.
+
+        if (following != vehicle)
+        {
+            following = vehicle;
+            Transform.Position = target;
+        }
+
+        Transform.Position = Vector3.Lerp(Transform.Position, target, dt * 4);
+
+        // Zoom out with the vehicle's speed.
+
+        if (Camera == null)
+        {
+            return;
+        }
+
+        float speedFactor = Mathf.Clamp(Mathf.Abs(vehicle.Speed), 0, 1);
+        float targetZ = Mathf.Lerp(NearDistance, FarDistance, speedFactor);
+
+        Vector3 at = Camera.Transform.Position;
+        Camera.Transform.Position = new Vector3(at.X, at.Y, Mathf.Lerp(at.Z, targetZ, dt * 0.5));
+    }
+}

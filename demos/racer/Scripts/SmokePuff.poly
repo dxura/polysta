@@ -1,0 +1,48 @@
+using Polysta;
+
+/// A puff of tyre smoke, standing in for the starter kit's smoke particles. Each machine spawns its own (the
+/// Smoke prefab); it grows, then shrinks away and removes itself.
+public class SmokePuff : Component
+{
+    [Tooltip("Seconds a puff lasts.")]
+    public float Lifetime = 0.5;
+
+    [Tooltip("The smallest and largest a puff gets, in metres across.")]
+    public float MinSize = 0.25;
+    public float MaxSize = 0.5;
+
+    float size;
+    TimeSince age = 0;
+
+    protected override void OnStart()
+    {
+        size = Random.Float(MinSize, MaxSize);
+        Transform.Euler = new Vector3(0, Random.Float(-90, 90), 0);
+        age = 0;
+        Apply(0);
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        float t = age / Lifetime;
+
+        if (t >= 1)
+        {
+            Entity.Destroy();
+            return;
+        }
+
+        Apply(t);
+    }
+
+    void Apply(float t)
+    {
+        // The kit's scale curve (half, full, a fifth) times its fade in and out: smoke has no transparency here,
+        // so it fades by shrinking.
+        float grow = t < 0.5 ? Mathf.Lerp(0.5, 1, t / 0.5) : Mathf.Lerp(1, 0.2, (t - 0.5) / 0.5);
+        float fade = t < 0.5 ? t / 0.5 : 1 - (t - 0.5) / 0.5;
+        float s = size * grow * Mathf.Sqrt(fade);
+
+        Transform.Scale = new Vector3(s, s, s);
+    }
+}

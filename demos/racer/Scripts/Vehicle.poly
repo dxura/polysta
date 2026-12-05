@@ -1,0 +1,686 @@
+using Polysta;
+
+/// The arcade vehicle from Kenney's Starter Kit Racing, as the player prefab. This entity is the ball the vehicle
+/// rolls on (a Rigidbody with a SphereCollider, and the networked object its player owns): the owner spins it to
+/// drive. `Model` is the visible vehicle under it: every machine keeps it upright below the ball, turned to the
+/// heading the owner sends. Its children are the model's parts, found by name ("body", "wheel-front-left", ...),
+/// and two points the smoke trails come from ("TrailLeft", "TrailRight").
+public class Vehicle : Component
+{
+    /// The vehicle this machine's player drives, for the camera; null until it spawns.
+    public static Vehicle Local;
+
+    [Header("Parts")]
+    [Tooltip("The visible vehicle, a child of this entity.")]
+    public Entity Model;
+
+    [Tooltip("A puff of smoke, spawned on each machine while the vehicle drifts.")]
+    public PrefabAsset Smoke;
+
+    [Header("Sounds")]
+    public SoundAsset EngineSound;
+    public SoundAsset SkidSound;
+    [Tooltip("Hitting a wall.")]
+    public SoundAsset ImpactSound;
+
+    [Tooltip("Hitting another vehicle.")]
+    public SoundAsset CarImpactSound;
+
+    [Tooltip("Played with a hard hit, under the hit's own sound, for crunch.")]
+    public SoundAsset CrunchSound;
+
+    [Tooltip("The horn, on Space.")]
+    public SoundAsset HornSound;
+
+    [Tooltip("Speed into a wall or vehicle, in metres a second, that makes a sound; harder is louder.")]
+    public float HitSpeed = 1;
+
+    [Tooltip("How loud the hardest hits are, times as recorded: the kit's impact sound is quiet.")]
+    public float HitLoudness = 3;
+
+    [Header("Handling")]
+    [Tooltip("How far below the ball's centre the model sits, in metres.")]
+    public float ModelDrop = 0.65;
+
+    [Tooltip("How far below the ball's centre the ground still counts as under it.")]
+    public float GroundReach = 0.7;
+
+    [Tooltip("How hard the ball is spun at full throttle.")]
+    public float Drive = 100;
+
+    [Tooltip("Speed lost in one step that counts as hitting something, in metres a second.")]
+    public float ImpactThreshold = 1.5;
+
+    [Tooltip("Puffs of smoke each trail makes a second while drifting.")]
+    public float SmokeRate = 30;
+
+    [Header("Body")]
+    [Tooltip("How far the body tips as the vehicle speeds up or slows down, in degrees at most.")]
+    public float MaxTilt = 4;
+
+    [Tooltip("Half the body's length and width, in metres: walls are kept this far from the ball's centre.")]
+    public float HalfLength = 1.3;
+    public float HalfWidth = 0.7;
+
+    [Tooltip("How far below the ball's centre the body feels for walls: under the barriers' tops, over the kerbs.")]
+    public float HullDrop = 0.3;
+
+    [Tooltip("How much of its speed into a wall it keeps, bounced back out.")]
+    [Range(0, 1)] public float WallBounce = 0.2;
+
+    // What the owner drives with, sent to everyone to show: the model's turn as angles, and the keys and speed the
+    // wheels, body, sounds and smoke follow.
+
+    [Sync] [Hide] public Vector3 Heading;
+    [Sync] [Hide] public float Steer;
+    [Sync] [Hide] public float Throttle;
+    [Sync] [Hide] public float LinearSpeed;
+    [Sync] [Hide] public float Acceleration;
+
+    /// Its driver's best lap, in seconds; 0 before one is done. Shown on its name tag.
+    [Sync] [Hide] public float BestLap;
+
+    /// How fast it goes, -0.5 (full reverse) to 1 (full throttle).
+    public float Speed => LinearSpeed;
+
+    Rigidbody ball;
+    Quaternion heading = Quaternion.Identity;
+
+    Entity body;
+    Entity wheelFrontLeft;
+    Entity wheelFrontRight;
+    Entity wheelBackLeft;
+    Entity wheelBackRight;
+    Entity trailLeft;
+    Entity trailRight;
+
+    SoundVoice engineVoice;
+    SoundVoice skidVoice;
+    TimeSince lastImpact = 10;
+    TimeSince lastHorn = 10;
+
+    float engineVolume = -15;
+    float enginePitch = 0.5;
+    float skidVolume = -80;
+    float skidPitch = 1;
+
+    Vector3 normal = Vector3.Up;
+    float angularSpeed;
+
+    bool colliding;
+    bool grounded;
+
+    Vector3 previousVelocity;
+
+    float lean;
+    float bodyPitch;
+    float laggingSpeed;
+    float bodyHeight = 0.2;
+    float wheelSpin;
+    float wheelSteer;
+
+    float smokeDue;
+
+    protected override void OnStart()
+    {
+        ball = Entity.GetComponent<Rigidbody>();
+
+        if (ball == null || Model == null)
+        {
+            Log.Warn("Vehicle: needs a Rigidbody on its entity, and its Model.");
+            return;
+        }
+
+        body = Model.FindChild("body");
+        wheelFrontLeft = Model.FindChild("wheel-front-left");
+        wheelFrontRight = Model.FindChild("wheel-front-right");
+        wheelBackLeft = Model.FindChild("wheel-back-left");
+        wheelBackRight = Model.FindChild("wheel-back-right");
+        trailLeft = Model.FindChild("TrailLeft");
+        trailRight = Model.FindChild("TrailRight");
+
+        // Start facing the way it was spawned.
+
+        heading = Quaternion.Euler(0, Transform.WorldRotation.EulerAngles.Y, 0);
+
+        if (!IsProxy)
+        {
+            Local = this;
+            Heading = heading.EulerAngles;
+        }
+
+        PlaceModel();
+
+        engineVoice = Sound.Play(EngineSound, new PlayOptions { Loop = true, Follow = Model, Volume = FromDecibels(engineVolume), Pitch = enginePitch, MinDistance = 10, MaxDistance = 80 });
+        skidVoice = Sound.Play(SkidSound, new PlayOptions { Loop = true, Follow = Model, Volume = 0, MinDistance = 10, MaxDistance = 80 });
+    }
+
+    protected override void OnDestroy()
+    {
+        engineVoice?.Stop();
+        skidVoice?.Stop();
+
+        if (Local == this)
+        {
+            Local = null;
+        }
+    }
+
+    // ---- Physics
+
+    protected override void OnFixedUpdate()
+    {
+        if (ball == null || Model == null)
+        {
+            return;
+        }
+
+        float dt = Time.FixedDelta;
+
+        if (!IsProxy)
+        {
+            Control(dt);
+        }
+
+        UpdateEngine(dt);
+        UpdateTrails(dt);
+    }
+
+    /// The owner's driving: reads the keys, spins the ball, and works out the speeds everyone is sent.
+    void Control(float dt)
+    {
+        Vector3 centre = Transform.Position;
+
+        SceneTraceResult ground = Scene.Trace.Ray(centre, centre + Vector3.Down * GroundReach).IgnoreEntityHierarchy(Entity).Run();
+        grounded = ground.Hit;
+
+        if (grounded)
+        {
+            if (!colliding)
+            {
+                // Landed: bounce the body and drop the throttle.
+
+                Landed();
+                Throttle = 0;
+            }
+
+            normal = ground.Normal;
+        }
+
+        colliding = grounded;
+
+        HandleInput(dt);
+
+        float targetSpeed = Throttle;
+
+        if (targetSpeed < 0 && LinearSpeed > 0.01)
+        {
+            LinearSpeed = Mathf.Lerp(LinearSpeed, 0, dt * 8);
+        }
+        else if (targetSpeed < 0)
+        {
+            LinearSpeed = Mathf.Lerp(LinearSpeed, targetSpeed / 2, dt * 2);
+        }
+        else
+        {
+            LinearSpeed = Mathf.Lerp(LinearSpeed, targetSpeed, dt * 6);
+        }
+
+        Acceleration = Mathf.Lerp(Acceleration, LinearSpeed + Mathf.Abs(ball.AngularVelocity.Length * LinearSpeed) / 100, dt);
+
+        float direction = Mathf.Sign(LinearSpeed);
+
+        if (direction == 0)
+        {
+            direction = Mathf.Abs(Throttle) > 0.1 ? Mathf.Sign(Throttle) : 1;
+        }
+
+        float steeringGrip = Mathf.Clamp(Mathf.Abs(LinearSpeed), 0.2, 1);
+        float targetAngular = -Steer * steeringGrip * 4 * direction;
+        angularSpeed = Mathf.Lerp(angularSpeed, targetAngular, dt * 4);
+
+        KeepClearOfWalls();
+        DetectImpact();
+    }
+
+    /// The ball is all the physics has, but the body is longer and wider than it: on its own the ball lets the
+    /// body's nose and sides into a wall. Feels out from the centre to the body's edge in eight directions, and
+    /// pushes the ball back from any wall closer than that, stopping it going on into the wall.
+    void KeepClearOfWalls()
+    {
+        Vector3 forward = heading * Vector3.Back;
+        forward = new Vector3(forward.X, 0, forward.Z).Normalized;
+        Vector3 side = Vector3.Cross(Vector3.Up, forward);
+        Vector3 centre = Transform.Position + Vector3.Down * HullDrop;
+
+        Vector3 push = Vector3.Zero;
+        float hardest = 0;
+        bool hitVehicle = false;
+
+        for (int i = 0; i < 8; i++)
+        {
+            float angle = i * 45 * Mathf.Deg2Rad;
+            float along = Mathf.Cos(angle);
+            float across = Mathf.Sin(angle);
+
+            // To the edge of the body's box that way.
+
+            float reach = Mathf.Min(Mathf.Abs(along) > 0.001 ? HalfLength / Mathf.Abs(along) : 1000, Mathf.Abs(across) > 0.001 ? HalfWidth / Mathf.Abs(across) : 1000);
+            Vector3 direction = forward * along + side * across;
+
+            SceneTraceResult hit = Scene.Trace.Ray(centre, centre + direction * reach).IgnoreEntityHierarchy(Entity).Run();
+
+            if (!hit.Hit || hit.IsTrigger)
+            {
+                continue;
+            }
+
+            // Another vehicle's ball is round: it can be met well above or below its middle.
+
+            bool vehicle = hit.Entity != null && hit.Entity.GetComponent<Vehicle>() != null;
+
+            if (Mathf.Abs(hit.Normal.Y) > (vehicle ? 0.9 : 0.5))
+            {
+                continue;
+            }
+
+            Vector3 away = new Vector3(hit.Normal.X, 0, hit.Normal.Z).Normalized;
+            float depth = (reach - hit.Distance) * Mathf.Max(0, -Vector3.Dot(direction, away));
+
+            if (depth > Vector3.Dot(push, away))
+            {
+                push = push + away * (depth - Vector3.Dot(push, away));
+            }
+
+            // Stop going on into it, with a little bounce.
+
+            Vector3 velocity = ball.Velocity;
+            float into = Vector3.Dot(velocity, away);
+
+            if (into < 0)
+            {
+                ball.Velocity = velocity - away * (into * (1 + WallBounce));
+
+                if (-into > hardest)
+                {
+                    hardest = -into;
+                    hitVehicle = vehicle;
+                }
+            }
+        }
+
+        if (hardest > HitSpeed)
+        {
+            Impact(hitVehicle, hardest);
+        }
+
+        if (push.LengthSquared > 0)
+        {
+            Transform.Position = Transform.Position + push;
+        }
+    }
+
+    /// Bounces the body as the vehicle lands, on every machine.
+    [Rpc.Broadcast(NetFlags.Unreliable)]
+    void Landed()
+    {
+        bodyHeight = 0.1;
+    }
+
+    /// Reads the keys while on the ground, and spins the ball about the vehicle's side to drive it.
+    void HandleInput(float dt)
+    {
+        if (grounded)
+        {
+            Steer = Input.Axis("left", "right");
+            Throttle = Input.Axis("back", "forward");
+        }
+
+        ball.AngularVelocity = ball.AngularVelocity + heading * Vector3.Right * (LinearSpeed * Drive) * dt;
+    }
+
+    /// The starter kit plays its impact sound when the ball touches something. Polysta tells scripts of touches
+    /// only for its own walking players: the body's wall check hears most hits (`KeepClearOfWalls`), and a sudden
+    /// loss of speed along the ground catches the rest (the ball itself bumping something).
+    void DetectImpact()
+    {
+        Vector3 velocity = ball.Velocity;
+        Vector3 flatNow = new Vector3(velocity.X, 0, velocity.Z);
+        Vector3 flatBefore = new Vector3(previousVelocity.X, 0, previousVelocity.Z);
+        previousVelocity = velocity;
+
+        float lost = flatBefore.Length - flatNow.Length;
+
+        if (lost >= ImpactThreshold)
+        {
+            Impact(false, lost);
+        }
+    }
+
+    /// A hit this hard, in metres a second: heard by everyone, a moment apart at most.
+    void Impact(bool vehicle, float speed)
+    {
+        if (lastImpact < 0.2)
+        {
+            return;
+        }
+
+        lastImpact = 0;
+        PlayImpact(vehicle, Mathf.Clamp01((speed - HitSpeed) / (8 - HitSpeed)));
+    }
+
+    /// The impact sound, heard by everyone, a little higher or lower each time; `hardness` 0 (a tap) to 1 (head on
+    /// at speed). Hard hits get a crunch under them.
+    [Rpc.Broadcast(NetFlags.Unreliable)]
+    void PlayImpact(bool vehicle, float hardness)
+    {
+        SoundAsset sound = vehicle && CarImpactSound != null ? CarImpactSound : ImpactSound;
+        float volume = Mathf.Lerp(0.6, HitLoudness, hardness);
+
+        Sound.Play(sound, new PlayOptions { Follow = Model, Volume = volume, Pitch = Random.Float(0.85, 1.15), MinDistance = 25, MaxDistance = 90 });
+
+        if (hardness > 0.4 && CrunchSound != null)
+        {
+            Sound.Play(CrunchSound, new PlayOptions { Follow = Model, Volume = volume * 0.5, Pitch = Random.Float(0.9, 1.1), MinDistance = 25, MaxDistance = 90 });
+        }
+    }
+
+    /// The horn, heard by everyone near.
+    [Rpc.Broadcast(NetFlags.Unreliable)]
+    void Honk()
+    {
+        Sound.Play(HornSound, new PlayOptions { Follow = Model, Volume = 0.7, MinDistance = 15, MaxDistance = 120 });
+    }
+
+    // ---- The visible vehicle
+
+    protected override void OnUpdate(float dt)
+    {
+        if (ball == null || Model == null)
+        {
+            return;
+        }
+
+        if (!IsProxy)
+        {
+            // The horn: "jump" is Space, and a phone's big button.
+
+            if (Input.Pressed("jump") && lastHorn > 0.25)
+            {
+                lastHorn = 0;
+                Honk();
+            }
+
+            // Turn, then lean towards the ground's slope.
+
+            heading = (heading * Quaternion.Euler(0, angularSpeed * dt * Mathf.Rad2Deg, 0)).Normalized;
+
+            if (grounded && Vector3.Dot(normal, heading * Vector3.Up) > 0.5)
+            {
+                heading = Nlerp(heading, AlignUp(heading, normal), 1 - Mathf.Pow(0.8, dt * 60));
+            }
+
+            Heading = heading.EulerAngles;
+        }
+        else
+        {
+            heading = Nlerp(heading, Quaternion.Euler(Heading), 1 - Mathf.Pow(0.001, dt));
+        }
+
+        PlaceModel();
+        UpdateBody(dt);
+        UpdateWheels(dt);
+
+        if (IsProxy)
+        {
+            DrawNameTag();
+        }
+    }
+
+    /// Another player's name (and best lap) over their vehicle, as a Kenney-style tag in their colour.
+    void DrawNameTag()
+    {
+        Connection owner = Network.Owner;
+
+        if (owner == null)
+        {
+            return;
+        }
+
+        Vector3 above = Model.Transform.WorldPosition + Vector3.Up * 1.9;
+
+        if (!Hud.InFront(above))
+        {
+            return;
+        }
+
+        Vector2 spot = Hud.ToScreen(above);
+        string name = owner.Name;
+        string best = BestLap > 0 ? RaceUi.FormatTime(BestLap) : "";
+
+        float size = 26;
+        Vector2 measured = Hud.MeasureText(name, size);
+        float width = measured.X + 36;
+
+        if (best != "")
+        {
+            width = Mathf.Max(width, Hud.MeasureText(best, 18).X + 36);
+        }
+
+        float height = best != "" ? 62 : 42;
+        float left = spot.X - width / 2;
+        float top = spot.Y - height - 14;
+
+        RaceUi.Panel(left, top, width, height, RaceUi.PlayerColor(owner.Id), RaceUi.PlayerShade(owner.Id));
+        RaceUi.ShadowText(name, spot.X, top + 6, Color.White, size, 0.5);
+
+        if (best != "")
+        {
+            RaceUi.ShadowText(best, spot.X, top + 36, new Color(1, 1, 1, 0.85), 18, 0.5);
+        }
+
+        // A little point under the tag, down to the vehicle.
+
+        Hud.DrawCircle(spot.X, top + height + 8, 6, RaceUi.PlayerShade(owner.Id));
+        Hud.DrawCircle(spot.X, top + height + 6, 6, RaceUi.PlayerColor(owner.Id));
+    }
+
+    /// Keeps the model below the ball and turned to the heading, whichever way the ball has rolled.
+    void PlaceModel()
+    {
+        Quaternion undo = Transform.WorldRotation.Inverse;
+
+        Model.Transform.Rotation = (undo * heading).Normalized;
+        Model.Transform.Position = undo * new Vector3(0, -ModelDrop, 0);
+    }
+
+    /// Tilts (and lifts) the body with acceleration and steering.
+    void UpdateBody(float dt)
+    {
+        lean = LerpAngle(lean, -Steer / 5 * LinearSpeed, dt * 5);
+
+        if (body == null)
+        {
+            return;
+        }
+
+        // Tips with changes of speed only (it settles level at any steady speed), a few degrees at most.
+
+        laggingSpeed = Mathf.Lerp(laggingSpeed, LinearSpeed, dt * 2);
+        float tilt = Mathf.Clamp(-(LinearSpeed - laggingSpeed) / 6, -MaxTilt * Mathf.Deg2Rad, MaxTilt * Mathf.Deg2Rad);
+        bodyPitch = LerpAngle(bodyPitch, tilt, dt * 10);
+        bodyHeight = Mathf.Lerp(bodyHeight, 0.2, dt * 5);
+
+        body.Transform.Position = new Vector3(0, bodyHeight, 0);
+        body.Transform.Euler = new Vector3(bodyPitch * Mathf.Rad2Deg, 0, lean * Mathf.Rad2Deg);
+    }
+
+    /// Rolls the wheels with acceleration, and turns the front ones with steering.
+    void UpdateWheels(float dt)
+    {
+        wheelSpin = WrapAngle(wheelSpin + Acceleration * dt * 60);
+        wheelSteer = LerpAngle(wheelSteer, -Steer / 1.5, dt * 10);
+
+        float spin = wheelSpin * Mathf.Rad2Deg;
+        float turn = wheelSteer * Mathf.Rad2Deg;
+
+        SetWheel(wheelFrontLeft, spin, turn);
+        SetWheel(wheelFrontRight, spin, turn);
+        SetWheel(wheelBackLeft, spin, 0);
+        SetWheel(wheelBackRight, spin, 0);
+    }
+
+    static void SetWheel(Entity wheel, float spin, float turn)
+    {
+        if (wheel == null)
+        {
+            return;
+        }
+
+        wheel.Transform.Euler = new Vector3(spin, turn, 0);
+    }
+
+    // ---- Sound and smoke
+
+    void UpdateEngine(float dt)
+    {
+        float speedFactor = Mathf.Clamp(Mathf.Abs(LinearSpeed), 0, 1);
+        float throttleFactor = Mathf.Clamp(Mathf.Abs(Throttle), 0, 1);
+
+        float targetVolume = Remap(speedFactor + throttleFactor * 0.5, 0, 1.5, -15, -5);
+        engineVolume = Mathf.Lerp(engineVolume, targetVolume, dt * 5);
+
+        float targetPitch = Remap(speedFactor, 0, 1, 0.5, 3);
+
+        if (throttleFactor > 0.1)
+        {
+            targetPitch = targetPitch + 0.2;
+        }
+
+        enginePitch = Mathf.Lerp(enginePitch, targetPitch, dt * 2);
+
+        if (engineVoice != null)
+        {
+            engineVoice.SetVolume(FromDecibels(engineVolume));
+            engineVoice.SetPitch(enginePitch);
+        }
+    }
+
+    /// Smoke from the back wheels, and the skid sound, while drifting.
+    void UpdateTrails(float dt)
+    {
+        float drift = Mathf.Abs(LinearSpeed - Acceleration) + Mathf.Abs(lean) * 2;
+        bool drifting = drift > 0.25;
+
+        float targetVolume = -80;
+
+        if (drifting)
+        {
+            targetVolume = Remap(Mathf.Clamp(drift, 0.25, 2), 0.25, 2, -10, 0);
+        }
+
+        skidPitch = Mathf.Lerp(skidPitch, Mathf.Clamp(Mathf.Abs(LinearSpeed), 1, 3), 0.1);
+        skidVolume = Mathf.Lerp(skidVolume, targetVolume, 10 * dt);
+
+        if (skidVoice != null)
+        {
+            skidVoice.SetVolume(FromDecibels(skidVolume));
+            skidVoice.SetPitch(skidPitch);
+        }
+
+        if (!drifting || Smoke == null)
+        {
+            smokeDue = 0;
+            return;
+        }
+
+        smokeDue = smokeDue - dt;
+
+        if (smokeDue > 0)
+        {
+            return;
+        }
+
+        smokeDue = 1 / SmokeRate;
+        Puff(trailLeft);
+        Puff(trailRight);
+    }
+
+    void Puff(Entity trail)
+    {
+        if (trail == null)
+        {
+            return;
+        }
+
+        // Each machine's own: smoke isn't networked.
+
+        Smoke.Spawn(trail.Transform.WorldPosition);
+    }
+
+    // ---- Maths
+
+    static float FromDecibels(float decibels)
+    {
+        if (decibels <= -79)
+        {
+            return 0;
+        }
+
+        return Mathf.Pow(10, decibels / 20);
+    }
+
+    static float Remap(float value, float fromMin, float fromMax, float toMin, float toMax)
+    {
+        return toMin + (value - fromMin) / (fromMax - fromMin) * (toMax - toMin);
+    }
+
+    static float WrapAngle(float radians)
+    {
+        while (radians > Mathf.PI)
+        {
+            radians = radians - Mathf.PI * 2;
+        }
+
+        while (radians < -Mathf.PI)
+        {
+            radians = radians + Mathf.PI * 2;
+        }
+
+        return radians;
+    }
+
+    static float LerpAngle(float from, float to, float t)
+    {
+        return from + WrapAngle(to - from) * Mathf.Clamp01(t);
+    }
+
+    /// The rotation turned the least way that puts its up along `up`.
+    static Quaternion AlignUp(Quaternion rotation, Vector3 up)
+    {
+        Vector3 from = rotation * Vector3.Up;
+        Vector3 axis = Vector3.Cross(from, up);
+        float sin = axis.Length;
+
+        if (sin < 0.0001)
+        {
+            return rotation;
+        }
+
+        float angle = Mathf.Atan2(sin, Vector3.Dot(from, up)) * Mathf.Rad2Deg;
+
+        return (Quaternion.AngleAxis(angle, axis / sin) * rotation).Normalized;
+    }
+
+    static Quaternion Nlerp(Quaternion a, Quaternion b, float t)
+    {
+        float dot = a.X * b.X + a.Y * b.Y + a.Z * b.Z + a.W * b.W;
+
+        if (dot < 0)
+        {
+            b = new Quaternion(-b.X, -b.Y, -b.Z, -b.W);
+        }
+
+        return new Quaternion(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t, a.Z + (b.Z - a.Z) * t, a.W + (b.W - a.W) * t).Normalized;
+    }
+}

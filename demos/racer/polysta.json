@@ -1,0 +1,117 @@
+{
+  "network": {
+    "playerPrefab": "517f306a-7daa-46e3-ae43-39336059ee8c",
+    "maxPlayers": 4,
+    "health": false,
+    "killPlane": false
+  },
+  "input": {
+    "actions": [
+      {
+        "name": "forward",
+        "keys": [
+          "KeyW",
+          "ArrowUp"
+        ]
+      },
+      {
+        "name": "back",
+        "keys": [
+          "KeyS",
+          "ArrowDown"
+        ]
+      },
+      {
+        "name": "left",
+        "keys": [
+          "KeyA",
+          "ArrowLeft"
+        ]
+      },
+      {
+        "name": "right",
+        "keys": [
+          "KeyD",
+          "ArrowRight"
+        ]
+      },
+      {
+        "name": "jump",
+        "keys": [
+          "Space"
+        ]
+      },
+      {
+        "name": "crouch",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "sprint",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "voice",
+        "keys": [
+          "KeyV"
+        ]
+      },
+      {
+        "name": "view",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "use",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "attack1",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "attack2",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "slot1",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "slot2",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "slot3",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "slot4",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "slot5",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "slot6",
+        "keys": [],
+        "removed": true
+      },
+      {
+        "name": "freelook",
+        "keys": [],
+        "removed": true
+      }
+    ]
+  }
+}

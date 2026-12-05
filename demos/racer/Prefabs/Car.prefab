@@ -1,0 +1,387 @@
+{
+  "format": 1,
+  "kind": "prefab",
+  "root": "7db07c6e-8432-4d83-be99-dd3f5f4da905",
+  "entities": [
+    {
+      "id": "7db07c6e-8432-4d83-be99-dd3f5f4da905",
+      "components": {
+        "Name": {
+          "Name": "Car"
+        },
+        "Transform": {
+          "Position": [
+            0,
+            0,
+            0
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Rigidbody": {
+          "Mass": 1000,
+          "Friction": 5,
+          "Bounciness": 0,
+          "GravityScale": 1.5,
+          "LinearDamping": 0.1,
+          "AngularDamping": 4
+        },
+        "SphereCollider": {
+          "Radius": 0.5
+        },
+        "Vehicle": {
+          "$script": "8cea9a04-dbbb-4676-a88c-4a8efaee4a1c",
+          "Model": {
+            "entity": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+          },
+          "Smoke": {
+            "asset": "23814425-3a80-400c-ac01-2f09c5bdb701"
+          },
+          "EngineSound": {
+            "asset": "1dfa28de-4119-4999-a6f1-dae9f29bdb9c"
+          },
+          "SkidSound": {
+            "asset": "3dee11de-d785-4965-8276-e8855981700b"
+          },
+          "ImpactSound": {
+            "asset": "35e6bc3f-2e7a-43c8-a831-7c6aca28c377"
+          },
+          "CarImpactSound": {
+            "asset": "Metal impact 2"
+          },
+          "CrunchSound": {
+            "asset": "Metal impact 4"
+          },
+          "HornSound": {
+            "asset": "4a4dfd78-5779-4a4d-a5a3-49c9f3d76226"
+          }
+        }
+      },
+      "network": {
+        "mode": "object",
+        "orphaned": "destroy",
+        "transfer": "fixed"
+      }
+    },
+    {
+      "id": "bc312b21-1c4c-4fa5-b29f-97d10abb8324",
+      "components": {
+        "Name": {
+          "Name": "Model"
+        },
+        "Transform": {
+          "Position": [
+            0,
+            -0.65,
+            0
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "parent": "7db07c6e-8432-4d83-be99-dd3f5f4da905"
+    },
+    {
+      "id": "4059b27e-5854-4b16-b0b4-14f8de728620",
+      "components": {
+        "Name": {
+          "Name": "underside"
+        },
+        "Transform": {
+          "Position": [
+            -0.0,
+            0.3,
+            0.1
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "underside",
+            "index": 0
+          },
+          "Model": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "underside",
+            "index": 0
+          },
+          "CastShadows": true
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    },
+    {
+      "id": "dc1c45d8-dd95-4452-b77f-df062469311b",
+      "components": {
+        "Name": {
+          "Name": "wheel-back-left"
+        },
+        "Transform": {
+          "Position": [
+            0.55,
+            0.3,
+            -0.657
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-back-left",
+            "index": 1
+          },
+          "Model": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-back-left",
+            "index": 1
+          },
+          "CastShadows": true
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    },
+    {
+      "id": "5bbb51fe-0947-4ef7-bdf4-04dfd535416d",
+      "components": {
+        "Name": {
+          "Name": "wheel-back-right"
+        },
+        "Transform": {
+          "Position": [
+            -0.55,
+            0.3,
+            -0.657
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-back-right",
+            "index": 2
+          },
+          "Model": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-back-right",
+            "index": 2
+          },
+          "CastShadows": true
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    },
+    {
+      "id": "ce46b363-903a-42d3-aa09-cbe56ecc5559",
+      "components": {
+        "Name": {
+          "Name": "wheel-front-left"
+        },
+        "Transform": {
+          "Position": [
+            0.55,
+            0.3,
+            0.857
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-front-left",
+            "index": 3
+          },
+          "Model": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-front-left",
+            "index": 3
+          },
+          "CastShadows": true
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    },
+    {
+      "id": "1ea47f07-d2c2-4947-be8d-130cd1cc386d",
+      "components": {
+        "Name": {
+          "Name": "wheel-front-right"
+        },
+        "Transform": {
+          "Position": [
+            -0.55,
+            0.3,
+            0.857
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-front-right",
+            "index": 4
+          },
+          "Model": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "wheel-front-right",
+            "index": 4
+          },
+          "CastShadows": true
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    },
+    {
+      "id": "7cd14460-5810-4f2e-95e0-8f6e6b330e75",
+      "components": {
+        "Name": {
+          "Name": "body"
+        },
+        "Transform": {
+          "Position": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "body",
+            "index": 5
+          },
+          "Model": {
+            "asset": "a6b116b5-ac02-489e-99c9-134aefef7ea1",
+            "part": "body",
+            "index": 5
+          },
+          "CastShadows": true
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    },
+    {
+      "id": "b04d667a-2799-432c-95ad-faee7b694f3c",
+      "components": {
+        "Name": {
+          "Name": "TrailLeft"
+        },
+        "Transform": {
+          "Position": [
+            0.25,
+            0.05,
+            -0.35
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    },
+    {
+      "id": "7c995f93-183d-4d95-ab8a-0e8ca539fda7",
+      "components": {
+        "Name": {
+          "Name": "TrailRight"
+        },
+        "Transform": {
+          "Position": [
+            -0.25,
+            0.05,
+            -0.35
+          ],
+          "Rotation": [
+            0,
+            0,
+            0
+          ],
+          "Scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "parent": "bc312b21-1c4c-4fa5-b29f-97d10abb8324"
+    }
+  ]
+}
