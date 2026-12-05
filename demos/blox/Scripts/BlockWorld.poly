@@ -1,0 +1,387 @@
+using Polysta;
+
+public class FlyingCharge
+{
+    public Vector3 Position;
+    public Vector3 Velocity;
+    public float Remaining = 3.2;
+    public bool Resting;
+}
+
+public class BlockWorld : Component
+{
+    public MaterialAsset? Atlas;
+    public PrefabAsset? ChunkPrefab;
+    public SoundAsset? BlastSound;
+    public SoundAsset? ChiselSound;
+
+    // Everyone reconstructs the same world. A late joiner receives the edit history, including blasts.
+    [Sync(SyncFlags.FromHost)] List<float> edits = new List<float>();
+    [Sync(SyncFlags.FromHost)] public Vector3 ArmedCell = new Vector3(0, Terrain.Bottom - 1, 0);
+
+    const int TNT = 7;
+    const int EditSize = 4;
+    const int HistoryLimit = 12000 * EditSize;
+    const float Reach = 8;
+    const float RemoteEyeLag = 10;
+    // Holding E keeps throwing, this often; the host allows a little faster, for jitter.
+    const float ThrowInterval = 0.25;
+    const int MaxCharges = 24;
+    readonly Terrain terrain = new Terrain();
+    readonly TerrainStream stream = new TerrainStream();
+    readonly Dictionary<int, float> lastEdit = new Dictionary<int, float>();
+    readonly Dictionary<int, float> lastThrow = new Dictionary<int, float>();
+    readonly List<FlyingCharge> charges = new List<FlyingCharge>();
+    int applied;
+    int selection = 1;
+    float fuse;
+    float throwCooldown;
+    float flash = 2;
+    Vector3 blastCenter;
+
+    protected override void OnDestroy() => stream.Clear();
+
+    protected override void OnUpdate(float dt)
+    {
+        // Initial snapshots skip change hooks. Process their history in order, including changes to unloaded chunks.
+        bool appliedBlast = false;
+        for (int i = 0; i < 8 && applied + EditSize <= edits.Count; i++)
+        {
+            TerrainEdit edit = new TerrainEdit(edits[applied], edits[applied + 1], edits[applied + 2], edits[applied + 3]);
+            applied += EditSize;
+            terrain.Apply(edit);
+            stream.Mark(edit);
+            if (edit.Material == Terrain.Blast)
+            {
+                appliedBlast = true;
+                break;
+            }
+        }
+        if (Networking.IsHost && ArmedCell.Y > Terrain.Bottom)
+        {
+            fuse -= dt;
+            if (fuse <= 0)
+            {
+                Vector3 center = ArmedCell;
+                ArmedCell = new Vector3(0, Terrain.Bottom - 1, 0);
+                Detonate(center);
+            }
+        }
+        UpdateCharges(dt);
+        throwCooldown = Mathf.Max(0, throwCooldown - dt);
+
+        PlayerController? player = PlayerController.Local;
+        if (player == null) return;
+        if (!appliedBlast) stream.Update(player.Entity.Transform.WorldPosition, terrain, ChunkPrefab, Atlas);
+        if (Game.Paused) return;
+        DrawEffects(dt);
+        if (applied == edits.Count) UpdateTool(player);
+        DrawHud(player);
+    }
+
+    void UpdateTool(PlayerController player)
+    {
+        for (int slot = 1; slot <= 7; slot++)
+        {
+            if (Input.Pressed("slot" + slot)) selection = slot;
+        }
+        Ray ray = player.EyeRay;
+        VoxelHit? hit = terrain.Cast(ray.Position, ray.Position + ray.Forward * Reach);
+        bool throwing = Input.Pressed("use") || (Input.Held("use") && throwCooldown <= 0);
+        if (hit == null)
+        {
+            if (throwing) ThrowCharge(player, ray);
+            return;
+        }
+
+        VoxelHit target = hit;
+        Outline(target.Cell, new Color(0.05, 0.08, 0.05, 0.92));
+        if (Input.Pressed("attack1")) Edit(player, ray, target, 0);
+        else if (Input.Pressed("attack2")) Edit(player, ray, target, 1);
+        else if (Input.Pressed("use") && terrain.Read(target.Cell) == TNT) Edit(player, ray, target, 2);
+        else if (throwing) ThrowCharge(player, ray);
+    }
+
+    void Edit(PlayerController player, Ray ray, VoxelHit target, int mode)
+    {
+        SwingArm(player);
+        RequestEdit(ray.Position, target.Point, mode, selection);
+    }
+
+    void ThrowCharge(PlayerController player, Ray ray)
+    {
+        SwingArm(player);
+        throwCooldown = ThrowInterval;
+        Throw(ray.Position, ray.Forward);
+    }
+
+    static void SwingArm(PlayerController player)
+    {
+        BlockAvatar? avatar = player.Entity.GetComponent<BlockAvatar>();
+        if (avatar != null)
+        {
+            avatar.Swing();
+        }
+    }
+
+    static bool RateLimit(Dictionary<int, float> last, int caller, float delay)
+    {
+        float when;
+        if (last.TryGetValue(caller, out when) && Time.Elapsed - when < delay) return true;
+        last[caller] = Time.Elapsed;
+        return false;
+    }
+
+    static PlayerController? CallerPlayer(Connection caller)
+    {
+        PlayerController? player = caller.Player?.GetComponent<PlayerController>();
+        return player == null && caller.IsHost ? PlayerController.Local : player;
+    }
+
+    bool ValidEye(Vector3 eye, PlayerController player, Connection caller)
+    {
+        // A proxy's displayed pose trails its owner. Keep the submitted ray near that accepted pose.
+        float tolerance = caller.IsHost ? 0.75 : RemoteEyeLag;
+        return (eye - player.EyePosition).Length <= tolerance && terrain.Read(Terrain.Cell(eye)) == 0;
+    }
+
+    [Rpc.Host]
+    void RequestEdit(Vector3 eye, Vector3 point, int mode, int material)
+    {
+        if (mode < 0 || mode > 2 || material < 1 || material > TNT || edits.Count >= HistoryLimit || applied != edits.Count) return;
+        Connection caller = Rpc.Caller;
+        PlayerController? player = CallerPlayer(caller);
+        if (player == null || !ValidEye(eye, player, caller)) return;
+        float distance = (point - eye).Length;
+        if (!(distance > 0.01 && distance <= Reach + 0.65) || RateLimit(lastEdit, caller.Id, 0.11)) return;
+
+        VoxelHit? hit = terrain.Cast(eye, point);
+        if (hit == null || hit.Cell != Terrain.Cell(point)) return;
+        Vector3 cell = hit.Cell;
+        if (mode == 2)
+        {
+            if (terrain.Read(cell) == TNT && ArmedCell.Y <= Terrain.Bottom)
+            {
+                ArmedCell = cell;
+                fuse = 2.1;
+            }
+            return;
+        }
+        if (mode == 1)
+        {
+            cell = hit.Previous;
+            if (Occupied(cell, player.Entity)) return;
+        }
+        if (cell.Y <= Terrain.Bottom || cell.Y > Terrain.Ceiling || cell == ArmedCell) return;
+        Write(new TerrainEdit(cell.X, cell.Y, cell.Z, mode == 0 ? 0 : material));
+        EditSound(cell + new Vector3(0.5, 0.5, 0.5), mode == 1);
+    }
+
+    void Write(TerrainEdit edit)
+    {
+        edits.Add(edit.X);
+        edits.Add(edit.Y);
+        edits.Add(edit.Z);
+        edits.Add(edit.Material);
+        terrain.Apply(edit);
+        stream.Mark(edit);
+        applied += EditSize;
+    }
+
+    bool Occupied(Vector3 cell, Entity caller)
+    {
+        if (Overlaps(cell, caller)) return true;
+        for (int i = 0; i < Networking.ConnectionCount; i++)
+        {
+            Entity? player = Networking.GetConnection(i)?.Player;
+            if (player != null && Overlaps(cell, player)) return true;
+        }
+        return false;
+    }
+
+    static bool Overlaps(Vector3 cell, Entity player)
+    {
+        Vector3 feet = player.Transform.WorldPosition;
+        return feet.X + 0.41 > cell.X && feet.X - 0.41 < cell.X + 1
+            && feet.Z + 0.41 > cell.Z && feet.Z - 0.41 < cell.Z + 1
+            && feet.Y + 1.78 > cell.Y && feet.Y + 0.03 < cell.Y + 1;
+    }
+
+    [Rpc.Broadcast]
+    void EditSound(Vector3 center, bool placed)
+    {
+        Sound.Play(ChiselSound, new PlayOptions { Position = center, Pitch = placed ? 1.14 : 0.87, Volume = 0.45 });
+    }
+
+    [Rpc.Host]
+    void Throw(Vector3 eye, Vector3 aim)
+    {
+        if (charges.Count >= MaxCharges || edits.Count >= HistoryLimit || !(aim.Length > 0.9 && aim.Length < 1.1)) return;
+        Connection caller = Rpc.Caller;
+        PlayerController? player = CallerPlayer(caller);
+        if (player == null || !ValidEye(eye, player, caller) || RateLimit(lastThrow, caller.Id, 0.2)) return;
+        Launch(eye, aim.Normalized * 23 + Vector3.Up * 2.5);
+    }
+
+    [Rpc.Broadcast]
+    void Launch(Vector3 position, Vector3 velocity)
+    {
+        charges.Add(new FlyingCharge { Position = position, Velocity = velocity });
+    }
+
+    void UpdateCharges(float dt)
+    {
+        dt = Mathf.Min(dt, 0.1);
+        for (int i = charges.Count - 1; i >= 0; i--)
+        {
+            FlyingCharge charge = charges[i];
+            charge.Remaining -= dt;
+            if (!charge.Resting)
+            {
+                Vector3 next = charge.Position + charge.Velocity * dt;
+                VoxelHit? hit = terrain.Cast(charge.Position, next);
+                if (hit != null)
+                {
+                    charge.Position = hit.Cell + new Vector3(0.5, 0.5, 0.5);
+                    charge.Remaining = Mathf.Min(charge.Remaining, 0.5);
+                    charge.Resting = true;
+                }
+                else
+                {
+                    charge.Position = next;
+                    charge.Velocity -= Vector3.Up * (16 * dt);
+                }
+            }
+            if (charge.Remaining <= 0)
+            {
+                charges.RemoveAt(i);
+                if (Networking.IsHost) Detonate(Terrain.Cell(charge.Position));
+            }
+        }
+    }
+
+    void Detonate(Vector3 cell)
+    {
+        if (edits.Count >= HistoryLimit) return;
+        if (cell.Y >= Terrain.Bottom && cell.Y <= Terrain.Ceiling + Terrain.BlastRadius)
+        {
+            Write(new TerrainEdit(cell.X, cell.Y, cell.Z, Terrain.Blast));
+        }
+        BlastEffect(cell + new Vector3(0.5, 0.5, 0.5));
+    }
+
+    [Rpc.Broadcast]
+    void BlastEffect(Vector3 center)
+    {
+        blastCenter = center;
+        flash = 0;
+        Sound.Play(BlastSound, new PlayOptions { Position = center, Pitch = 0.84, Volume = 1, MaxDistance = 125 });
+    }
+
+    void DrawEffects(float dt)
+    {
+        if (ArmedCell.Y > Terrain.Bottom)
+        {
+            float pulse = 0.6 + Mathf.Sin(Time.Elapsed * 25) * 0.4;
+            Outline(ArmedCell, new Color(1, pulse * 0.67, 0.08, 1));
+        }
+        foreach (FlyingCharge charge in charges)
+        {
+            Vector3 p = charge.Position;
+            Draw3D.Line(p - charge.Velocity.Normalized * 0.8, p, new Color(1, 0.52, 0.08));
+            Draw3D.Line(p - Vector3.Up * 0.28, p + Vector3.Up * 0.28, new Color(1, 0.82, 0.25));
+        }
+
+        flash += dt;
+        if (flash >= 1.65) return;
+        if (flash < 0.55)
+        {
+            float radius = 1 + flash * 34;
+            Vector3 previous = blastCenter + new Vector3(radius, 1, 0);
+            Color ring = new Color(1, 0.67, 0.21, 1 - flash / 0.55);
+            for (int i = 1; i <= 36; i++)
+            {
+                float angle = Mathf.PI * 2 * i / 36;
+                Vector3 point = blastCenter + new Vector3(Mathf.Cos(angle) * radius, 1, Mathf.Sin(angle) * radius);
+                Draw3D.Line(previous, point, ring);
+                previous = point;
+            }
+        }
+        for (int i = 0; i < 64; i++)
+        {
+            float angle = i * 2.39996;
+            float rise = 0.22 + (i % 9) * 0.13;
+            Vector3 direction = new Vector3(Mathf.Cos(angle), rise, Mathf.Sin(angle));
+            float spread = 2 + flash * (12 + i % 14);
+            Vector3 head = blastCenter + direction * spread - Vector3.Up * (flash * flash * 5);
+            float fade = 1 - flash / 1.65;
+            Color color = i % 3 == 0 ? new Color(0.37, 0.31, 0.27, fade) : new Color(1, 0.27 + (i % 5) * 0.13, 0.05, fade);
+            Draw3D.Line(head - direction * (1.1 + fade), head, color);
+        }
+    }
+
+    static void Outline(Vector3 cell, Color color)
+    {
+        Vector3 origin = cell - new Vector3(0.009, 0.009, 0.009);
+        Vector3 x = new Vector3(1.018, 0, 0);
+        Vector3 z = new Vector3(0, 0, 1.018);
+        Vector3 y = new Vector3(0, 1.018, 0);
+        Square(origin, x, z, color);
+        Square(origin + y, x, z, color);
+        Draw3D.Line(origin, origin + y, color);
+        Draw3D.Line(origin + x, origin + x + y, color);
+        Draw3D.Line(origin + z, origin + z + y, color);
+        Draw3D.Line(origin + x + z, origin + x + z + y, color);
+    }
+
+    static void Square(Vector3 start, Vector3 x, Vector3 z, Color color)
+    {
+        Draw3D.Line(start, start + x, color);
+        Draw3D.Line(start + x, start + x + z, color);
+        Draw3D.Line(start + x + z, start + z, color);
+        Draw3D.Line(start + z, start, color);
+    }
+
+    static readonly string[] Labels = new string[] { "Grass", "Dirt", "Stone", "Log", "Leaves", "Cut wood", "TNT" };
+    static readonly Color[] Swatches = new Color[] {
+        new Color(0.32, 0.68, 0.20), new Color(0.52, 0.35, 0.23), new Color(0.59, 0.65, 0.70),
+        new Color(0.43, 0.29, 0.17), new Color(0.21, 0.49, 0.19), new Color(0.82, 0.62, 0.37),
+        new Color(0.82, 0.20, 0.17)
+    };
+
+    static void Text(string text, float x, float y, float size, float align = 0)
+    {
+        Hud.DrawText(text, x + 1.5, y + 2, new Color(0.04, 0.06, 0.06, 0.86), size, align, 0);
+        Hud.DrawText(text, x, y, new Color(1, 1, 1), size, align, 0);
+    }
+
+    void DrawHud(PlayerController player)
+    {
+        Color white = new Color(1, 1, 1);
+        Color panel = new Color(0.06, 0.08, 0.09, 0.70);
+        CreativeFlight? flight = player.Entity.GetComponent<CreativeFlight>();
+        bool flying = flight != null && flight.Flying;
+        float center = Hud.Width * 0.5;
+        Hud.DrawCircle(center, 540, 4, panel);
+        Hud.DrawCircle(center, 540, 2, white);
+        Text("Blox", 24, 16, 26);
+        if (flying) Text("Flying", 24, 53, 20);
+        if (applied < edits.Count) Text("Loading world edits", center, 568, 22, 0.5);
+
+        float pitch = Mathf.Min(66, (Hud.Width - 24) / 7);
+        float start = center - pitch * 3.5;
+        float top = Hud.Height - 101;
+        for (int i = 0; i < Labels.Length; i++)
+        {
+            float x = start + i * pitch + 1;
+            bool selected = i + 1 == selection;
+            Hud.DrawRect(x, top, pitch - 2, 49, panel, 4);
+            if (selected) Hud.DrawBorder(x, top, pitch - 2, 49, white, 2, 4);
+            Hud.DrawRect(x + (pitch - 28) / 2, top + 10, 26, 27, Swatches[i], 2);
+            Text("" + (i + 1), x + 5, top + 2, 14);
+        }
+        Text(Labels[selection - 1], center, top - 27, 20, 0.5);
+        Text("LMB Break   RMB Place   E TNT   2× Space Fly   C View", center, top + 59, Mathf.Min(18, Hud.Width / 37), 0.5);
+        if (flying) Text("Space Up   Ctrl Down   Shift Boost", center, top + 79, 16, 0.5);
+    }
+}

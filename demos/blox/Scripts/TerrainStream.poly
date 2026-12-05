@@ -1,0 +1,271 @@
+using Polysta;
+
+/// A chunk's mesh being built on a worker thread, and the chunk's version when it started.
+public class ChunkJob
+{
+    public Vector3 Chunk;
+    public int Version;
+    public Task<ChunkMesh> Work;
+}
+
+public class TerrainStream
+{
+    const int Size = TerrainJobs.Size;
+    const int MaxJobs = 8;
+    const int Radius = 6;
+    const int HorizonRadius = 19;
+    const int HorizonWidth = HorizonRadius * 2 + 2;
+    const int HorizonFine = 10;
+    const int HorizonStep = 5;
+    readonly Dictionary<Vector3, Entity> chunks = new Dictionary<Vector3, Entity>();
+    // Raised for a chunk each time it's spawned or edited, from one counter, so a job's result can tell it's stale.
+    readonly Dictionary<Vector3, int> versions = new Dictionary<Vector3, int>();
+    readonly List<ChunkJob> jobs = new List<ChunkJob>();
+    int lastVersion;
+    readonly Queue<Vector3> rebuild = new Queue<Vector3>();
+    readonly HashSet<Vector3> dirty = new HashSet<Vector3>();
+    readonly List<Vector3> pending = new List<Vector3>();
+    readonly TerrainMesh mesh = new TerrainMesh();
+    float[] horizon = new float[HorizonWidth * HorizonWidth];
+    float[] horizonScratch = new float[HorizonWidth * HorizonWidth];
+    Entity? skyline;
+    Vector3 skylineCenter;
+    Vector3 center;
+    bool streaming;
+    int next;
+
+    static Vector3 Chunk(float x, float z) => new Vector3(Terrain.Floor(x / Size), 0, Terrain.Floor(z / Size));
+
+    void MoveCenter(Vector3 key)
+    {
+        streaming = true;
+        center = key;
+        List<Vector3> gone = new List<Vector3>();
+        foreach (var chunk in chunks)
+        {
+            if (Mathf.Abs(chunk.Key.X - center.X) > Radius || Mathf.Abs(chunk.Key.Z - center.Z) > Radius)
+            {
+                chunk.Value.Destroy();
+                gone.Add(chunk.Key);
+            }
+        }
+        foreach (Vector3 remove in gone)
+        {
+            chunks.Remove(remove);
+            versions.Remove(remove);
+        }
+
+        pending.Clear();
+        next = 0;
+        for (int ring = 0; ring <= Radius; ring++)
+        {
+            for (int z = -ring; z <= ring; z++)
+            {
+                for (int x = -ring; x <= ring; x++)
+                {
+                    if (Mathf.Max(Mathf.Abs(x), Mathf.Abs(z)) != ring) continue;
+                    Vector3 wanted = center + new Vector3(x, 0, z);
+                    if (!chunks.ContainsKey(wanted)) pending.Add(wanted);
+                }
+            }
+        }
+    }
+
+    public void Update(Vector3 position, Terrain terrain, PrefabAsset? prefab, MaterialAsset? material)
+    {
+        if (prefab == null) return;
+        Vector3 key = Chunk(position.X, position.Z);
+        if (!streaming || key != center) MoveCenter(key);
+        Collect(material);
+        // Edited chunks are rebuilt first. Meshes are built on worker threads, a few chunks at a time.
+        while (jobs.Count < MaxJobs && rebuild.Count > 0)
+        {
+            Vector3 at = rebuild.Dequeue();
+            dirty.Remove(at);
+            if (chunks.ContainsKey(at))
+            {
+                Start(terrain, at);
+            }
+        }
+        bool horizonReady = skyline == null ? next >= (int)Mathf.Min(15, pending.Count) : next == pending.Count;
+        if (horizonReady && (skyline == null || skylineCenter != center))
+        {
+            DrawHorizon(prefab, material);
+            return;
+        }
+        // Begin with nearby collision and fill outward over successive frames. The chunk underfoot is built here and
+        // now, so there's ground to stand on before any job is back.
+        while (jobs.Count < MaxJobs && next < pending.Count)
+        {
+            Vector3 at = pending[next++];
+            Entity entity = prefab.Spawn(at * Size);
+            chunks[at] = entity;
+            lastVersion++;
+            versions[at] = lastVersion;
+            if (at == center)
+            {
+                TerrainJobs.Build((int)at.X, (int)at.Z, EditsAround(terrain, at)).Apply(entity, material, true);
+            }
+            else
+            {
+                Start(terrain, at);
+            }
+        }
+    }
+
+    public void Mark(TerrainEdit edit)
+    {
+        int radius = edit.Material == Terrain.Blast ? Terrain.BlastRadius : 0;
+        Vector3 first = Chunk(edit.X - radius - 1, edit.Z - radius - 1);
+        Vector3 last = Chunk(edit.X + radius + 1, edit.Z + radius + 1);
+        Vector3 impact = Chunk(edit.X, edit.Z);
+        int reach = (int)(last.X - first.X + last.Z - first.Z);
+        for (int distance = 0; distance <= reach; distance++)
+        {
+            for (int z = (int)first.Z; z <= (int)last.Z; z++)
+            {
+                for (int x = (int)first.X; x <= (int)last.X; x++)
+                {
+                    if (Mathf.Abs(x - impact.X) + Mathf.Abs(z - impact.Z) != distance) continue;
+                    Vector3 at = new Vector3(x, 0, z);
+                    if (!chunks.ContainsKey(at))
+                    {
+                        continue;
+                    }
+                    // A job already under way for it has the blocks from before, so its result will be dropped.
+                    lastVersion++;
+                    versions[at] = lastVersion;
+                    if (dirty.Add(at))
+                    {
+                        rebuild.Enqueue(at);
+                    }
+                }
+            }
+        }
+    }
+
+    public void Clear()
+    {
+        foreach (var chunk in chunks)
+        {
+            if (chunk.Value.IsValid) chunk.Value.Destroy();
+        }
+        if (skyline != null && skyline.IsValid) skyline.Destroy();
+        jobs.Clear();
+    }
+
+    // Match the block mesh's edges and gradually cover more ground per quad toward the horizon.
+    static int HorizonOffset(int index)
+    {
+        int offset = index - HorizonRadius;
+        if (offset < -HorizonFine) return -HorizonFine + (offset + HorizonFine) * HorizonStep;
+        if (offset > HorizonFine) return HorizonFine + (offset - HorizonFine) * HorizonStep;
+        return offset;
+    }
+
+    static int HorizonIndex(int offset)
+    {
+        if (offset < -HorizonFine) return HorizonRadius - HorizonFine + (offset + HorizonFine) / HorizonStep;
+        if (offset > HorizonFine) return HorizonRadius + HorizonFine + (offset - HorizonFine) / HorizonStep;
+        return HorizonRadius + offset;
+    }
+
+    void DrawHorizon(PrefabAsset prefab, MaterialAsset? material)
+    {
+        bool hadSkyline = skyline != null;
+        if (!hadSkyline) skyline = prefab.Spawn(Vector3.Zero);
+        int shiftX = (int)(center.X - skylineCenter.X);
+        int shiftZ = (int)(center.Z - skylineCenter.Z);
+        mesh.Reset();
+        for (int z = 0; z < HorizonWidth; z++)
+        {
+            for (int x = 0; x < HorizonWidth; x++)
+            {
+                int offsetX = HorizonOffset(x);
+                int offsetZ = HorizonOffset(z);
+                int oldX = HorizonIndex(offsetX + shiftX);
+                int oldZ = HorizonIndex(offsetZ + shiftZ);
+                bool retained = hadSkyline && oldX >= 0 && oldX < HorizonWidth && oldZ >= 0 && oldZ < HorizonWidth
+                    && HorizonOffset(oldX) == offsetX + shiftX && HorizonOffset(oldZ) == offsetZ + shiftZ;
+                int worldX = ((int)center.X + offsetX) * Size;
+                int worldZ = ((int)center.Z + offsetZ) * Size;
+                float y = retained ? horizon[oldX + oldZ * HorizonWidth] : Terrain.HeightAt(worldX, worldZ) + 0.6;
+                horizonScratch[x + z * HorizonWidth] = y;
+                mesh.DistantVertex(new Vector3(worldX, y, worldZ));
+            }
+        }
+        float[] previous = horizon;
+        horizon = horizonScratch;
+        horizonScratch = previous;
+        skylineCenter = center;
+        for (int z = 0; z < HorizonWidth - 1; z++)
+        {
+            for (int x = 0; x < HorizonWidth - 1; x++)
+            {
+                if (Mathf.Abs(x - HorizonRadius) <= Radius && Mathf.Abs(z - HorizonRadius) <= Radius) continue;
+                int baseIndex = x + z * HorizonWidth;
+                mesh.Quad(baseIndex, baseIndex + HorizonWidth, baseIndex + HorizonWidth + 1, baseIndex + 1);
+            }
+        }
+        mesh.Apply(skyline, material, false);
+    }
+
+    // The edited columns of the chunk and of the block around it, by their place in the job's grid. They're copied
+    // as the job starts, so later edits don't reach it.
+    static Dictionary<int, List<ColumnEdit>> EditsAround(Terrain terrain, Vector3 chunk)
+    {
+        Dictionary<int, List<ColumnEdit>> found = new Dictionary<int, List<ColumnEdit>>();
+        int startX = (int)chunk.X * Size;
+        int startZ = (int)chunk.Z * Size;
+        for (int z = -1; z <= Size; z++)
+        {
+            for (int x = -1; x <= Size; x++)
+            {
+                List<ColumnEdit> edits = terrain.EditsAt(startX + x, startZ + z);
+                if (edits != null)
+                {
+                    found[TerrainJobs.Index(x, z)] = edits;
+                }
+            }
+        }
+        return found;
+    }
+
+    void Start(Terrain terrain, Vector3 chunk)
+    {
+        Task<ChunkMesh> work = Task.RunInThreadAsync(TerrainJobs.Build, (int)chunk.X, (int)chunk.Z, EditsAround(terrain, chunk));
+        jobs.Add(new ChunkJob { Chunk = chunk, Version = versions[chunk], Work = work });
+    }
+
+    // Puts finished meshes on their chunks. One whose chunk was unloaded, or edited again since it started, is
+    // dropped: the chunk is gone, or a newer job is on its way.
+    void Collect(MaterialAsset? material)
+    {
+        for (int i = jobs.Count - 1; i >= 0; i--)
+        {
+            ChunkJob job = jobs[i];
+            if (!job.Work.IsCompleted)
+            {
+                continue;
+            }
+            jobs.RemoveAt(i);
+            // A job that failed (its error is in the Console) leaves its chunk as it was, to be built again when
+            // it's next edited.
+            if (job.Work.IsFaulted)
+            {
+                continue;
+            }
+            int version;
+            if (!versions.TryGetValue(job.Chunk, out version) || version != job.Version)
+            {
+                continue;
+            }
+            Entity entity;
+            if (!chunks.TryGetValue(job.Chunk, out entity) || !entity.IsValid)
+            {
+                continue;
+            }
+            job.Work.Result.Apply(entity, material, true);
+        }
+    }
+}

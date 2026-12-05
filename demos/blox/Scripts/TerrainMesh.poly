@@ -1,0 +1,136 @@
+using Polysta;
+
+/// A mesh as plain lists, so it can come back from a worker thread.
+public class ChunkMesh
+{
+    public List<Vector3> Positions = new List<Vector3>();
+    public List<int> Indices = new List<int>();
+    public List<Vector2> Uv = new List<Vector2>();
+    public List<Color> Colors = new List<Color>();
+
+    /// Only on the main thread, as it changes the world.
+    public void Apply(Entity entity, MaterialAsset? material, bool solid)
+    {
+        Mesh.Set(entity, Positions, Indices, Uv, material, solid, Colors);
+    }
+}
+
+/// Turns exposed block faces into indexed triangles. The same geometry is used for walking and picking.
+public class TerrainMesh
+{
+    const float AtlasSize = 2048;
+    const float TilePitch = 512;
+    const float Gutter = 128;
+    const float TileSpan = 256 / AtlasSize;
+    public static readonly Vector3[] Corners = new Vector3[] {
+        new Vector3(0, 0, 0), new Vector3(1, 0, 0), new Vector3(1, 1, 0), new Vector3(0, 1, 0),
+        new Vector3(0, 0, 1), new Vector3(1, 0, 1), new Vector3(1, 1, 1), new Vector3(0, 1, 1)
+    };
+
+    public static readonly int[] FaceCorners = new int[] {
+        0, 3, 2, 1,  1, 2, 6, 5,  5, 6, 7, 4,  4, 7, 3, 0,  3, 7, 6, 2,  4, 0, 1, 5
+    };
+
+    /// Which way each face looks: north, east, south, west, up, down.
+    public static readonly Vector3[] Normals = new Vector3[] {
+        new Vector3(0, 0, -1), new Vector3(1, 0, 0), new Vector3(0, 0, 1),
+        new Vector3(-1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, -1, 0)
+    };
+
+    // A fixed shade per face, so every side of a block reads apart whatever the sun does.
+    static readonly float[] FaceShade = new float[] { 0.9, 0.8, 0.9, 0.8, 1, 0.65 };
+
+    readonly ChunkMesh built = new ChunkMesh();
+    readonly List<Vector3> positions;
+    readonly List<int> indices;
+    readonly List<Vector2> uv;
+    readonly List<Color> colors;
+
+    public TerrainMesh()
+    {
+        positions = built.Positions;
+        indices = built.Indices;
+        uv = built.Uv;
+        colors = built.Colors;
+    }
+
+    /// What has been built since the last reset.
+    public ChunkMesh Built => built;
+
+    public void Reset()
+    {
+        positions.Clear();
+        indices.Clear();
+        uv.Clear();
+        colors.Clear();
+    }
+
+    /// One block face, each corner as bright as `light0` to `light3` (1 for open, less where blocks crowd it).
+    public void Face(Vector3 origin, int face, int tile, float light0, float light1, float light2, float light3)
+    {
+        int first = positions.Count;
+        for (int corner = 0; corner < 4; corner++)
+        {
+            positions.Add(origin + Corners[FaceCorners[face * 4 + corner]]);
+        }
+        float shade = FaceShade[face];
+        colors.Add(Grey(light0 * shade));
+        colors.Add(Grey(light1 * shade));
+        colors.Add(Grey(light2 * shade));
+        colors.Add(Grey(light3 * shade));
+
+        // Split along the darker diagonal, so a lone dark corner fades evenly instead of in a triangle.
+        if (light0 + light2 > light1 + light3) Quad(first + 1, first + 2, first + 3, first);
+        else Quad(first, first + 1, first + 2, first + 3);
+
+        // Base faces use the original 32-pixel tiles, expanded with nearest-neighbor sampling.
+        // Each aligned 512-texel tile wraps its own face into the mipmap gutters.
+        float u = ((tile % 4) * TilePitch + Gutter) / AtlasSize;
+        float v = ((tile / 4) * TilePitch + Gutter) / AtlasSize;
+        uv.Add(new Vector2(u, v + TileSpan));
+        uv.Add(new Vector2(u, v));
+        uv.Add(new Vector2(u + TileSpan, v));
+        uv.Add(new Vector2(u + TileSpan, v + TileSpan));
+    }
+
+    public void DistantVertex(Vector3 position)
+    {
+        positions.Add(position);
+        // A single grass texel keeps the far terrain from picking up a repeating 16-metre texture.
+        uv.Add(new Vector2(0.125, 0.125));
+        colors.Add(Grey(1));
+    }
+
+    static Color Grey(float value) => new Color(value, value, value);
+
+    public void Quad(int a, int b, int c, int d)
+    {
+        indices.Add(a);
+        indices.Add(b);
+        indices.Add(c);
+        indices.Add(a);
+        indices.Add(c);
+        indices.Add(d);
+    }
+
+    public void Apply(Entity entity, MaterialAsset? material, bool solid)
+    {
+        built.Apply(entity, material, solid);
+    }
+
+    public static int Tile(int block, int face)
+    {
+        switch (block)
+        {
+            case 1: return face == 4 ? 0 : face == 5 ? 2 : 1;
+            case 2: return 2;
+            case 3: return 3;
+            case 4: return face >= 4 ? 5 : 4;
+            case 5: return 6;
+            case 6: return 7;
+            case 7: return face == 4 ? 9 : face == 5 ? 10 : 8;
+            case 9: return 11;
+        }
+        return 3;
+    }
+}

@@ -67,7 +67,8 @@ Larger games in [`demos/`](demos), published to Polysta by hand.
 
 | Demo | What it is |
 |---|---|
-| [disaster](demos/disaster) | Meteors, boulders and lightning strikes. |
+| [Disasters](demos/disaster) | Meteors, boulders and lightning strikes. |
+| [Blox](demos/blox) | Co-op voxel building, streaming grasslands, creative flight, and TNT. |
 
 ## Feedback
 

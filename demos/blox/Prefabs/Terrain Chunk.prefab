@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "kind": "prefab",
+  "entities": [
+    {
+      "id": "9bc2d898-a823-58b4-bd78-43ceb208d2dc",
+      "name": "Terrain Chunk",
+      "network": {
+        "mode": "never"
+      },
+      "components": {
+        "Transform": {}
+      }
+    }
+  ]
+}

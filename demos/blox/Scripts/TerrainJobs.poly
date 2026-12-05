@@ -1,0 +1,137 @@
+using Polysta;
+
+/// Builds a chunk's mesh from the terrain's shape and the edits around it. It touches nothing of the world, so it runs
+/// on a worker thread (`Task.RunInThreadAsync(TerrainJobs.Build, ...)`), and the main thread can call it as well.
+public class TerrainJobs
+{
+    public const int Size = 16;
+    const int Border = Size + 2;
+    readonly TerrainColumn[] grid = new TerrainColumn[Border * Border];
+    readonly TerrainMesh mesh = new TerrainMesh();
+    readonly float[] corners = new float[4];
+
+    /// A column's place among the chunk's columns and the ring of columns around it, for x and z from -1 to Size.
+    public static int Index(int x, int z) => (x + 1) + (z + 1) * Border;
+
+    /// The chunk's mesh. `edits` holds the edited columns of the chunk and of the block around it, by `Index`.
+    public static ChunkMesh Build(int chunkX, int chunkZ, Dictionary<int, List<ColumnEdit>> edits)
+    {
+        TerrainJobs job = new TerrainJobs();
+        int startX = chunkX * Size;
+        int startZ = chunkZ * Size;
+        for (int z = -1; z <= Size; z++)
+        {
+            for (int x = -1; x <= Size; x++)
+            {
+                List<ColumnEdit> found = null;
+                List<ColumnEdit> listed;
+                if (edits.TryGetValue(Index(x, z), out listed))
+                {
+                    found = listed;
+                }
+                job.grid[Index(x, z)] = Terrain.Column(startX + x, startZ + z, found);
+            }
+        }
+        job.BuildRows();
+        return job.mesh.Built;
+    }
+
+    TerrainColumn At(int x, int z) => grid[Index(x, z)];
+
+    void BuildRows()
+    {
+        for (int z = 0; z < Size; z++)
+        {
+            for (int x = 0; x < Size; x++)
+            {
+                TerrainColumn column = At(x, z);
+                TerrainColumn north = At(x, z - 1);
+                TerrainColumn east = At(x + 1, z);
+                TerrainColumn south = At(x, z + 1);
+                TerrainColumn west = At(x - 1, z);
+                if (column.Plain && north.Plain && east.Plain && south.Plain && west.Plain)
+                {
+                    Face(x, column.Ground, z, 4, 1);
+                    Wall(column, north.Ground, x, z, 0);
+                    Wall(column, east.Ground, x, z, 1);
+                    Wall(column, south.Ground, x, z, 2);
+                    Wall(column, west.Ground, x, z, 3);
+                }
+                else
+                {
+                    column.Prepare();
+                    north.Prepare();
+                    east.Prepare();
+                    south.Prepare();
+                    west.Prepare();
+                    int low = (int)Mathf.Min(Mathf.Min(column.Low, north.Low), Mathf.Min(Mathf.Min(east.Low, south.Low), west.Low));
+                    int high = column.High;
+                    for (int y = low; y <= high; y++)
+                    {
+                        int block = column.Read(y);
+                        if (block == 0) continue;
+                        if (north.Read(y) == 0) Face(x, y, z, 0, block);
+                        if (east.Read(y) == 0) Face(x, y, z, 1, block);
+                        if (south.Read(y) == 0) Face(x, y, z, 2, block);
+                        if (west.Read(y) == 0) Face(x, y, z, 3, block);
+                        if (column.Read(y + 1) == 0) Face(x, y, z, 4, block);
+                        if (y > Terrain.Bottom && column.Read(y - 1) == 0) Face(x, y, z, 5, block);
+                    }
+                }
+            }
+        }
+    }
+
+    void Wall(TerrainColumn column, int neighbor, int x, int z, int face)
+    {
+        for (int y = neighbor + 1; y <= column.Ground; y++) Face(x, y, z, face, column.Natural(y));
+    }
+
+    // How bright a corner is for how many of the three blocks around it, in front of its face, are there.
+    static readonly float[] Occlusion = new float[] { 1, 0.78, 0.62, 0.48 };
+    // Each face corner's side along the face's two axes (u: x, or z for east and west faces; v: y, or z for top
+    // and bottom), in TerrainMesh.FaceCorners' order.
+    static readonly int[] CornerU = new int[] { -1, -1, 1, 1, -1, -1, 1, 1, 1, 1, -1, -1, 1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, 1 };
+    static readonly int[] CornerV = new int[] { -1, 1, 1, -1, -1, 1, 1, -1, -1, 1, 1, -1, -1, 1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1 };
+
+    // Ambient occlusion: the eight blocks around the face in the layer it looks into, shared by its four corners.
+    void Face(int x, int y, int z, int face, int block)
+    {
+        int lx = x + (face == 1 ? 1 : face == 3 ? -1 : 0);
+        int ly = y + (face == 4 ? 1 : face == 5 ? -1 : 0);
+        int lz = z + (face == 2 ? 1 : face == 0 ? -1 : 0);
+        bool flat = face >= 4;
+        bool sideways = face == 1 || face == 3;
+        int ux = sideways ? 0 : 1;
+        int uz = sideways ? 1 : 0;
+        int vy = flat ? 0 : 1;
+        int vz = flat ? 1 : 0;
+        bool um = Solid(lx - ux, ly, lz - uz);
+        bool up = Solid(lx + ux, ly, lz + uz);
+        bool vm = Solid(lx, ly - vy, lz - vz);
+        bool vp = Solid(lx, ly + vy, lz + vz);
+        bool mm = Solid(lx - ux, ly - vy, lz - uz - vz);
+        bool mp = Solid(lx - ux, ly + vy, lz - uz + vz);
+        bool pm = Solid(lx + ux, ly - vy, lz + uz - vz);
+        bool pp = Solid(lx + ux, ly + vy, lz + uz + vz);
+        float[] light = corners;
+        for (int corner = 0; corner < 4; corner++)
+        {
+            bool low = CornerU[face * 4 + corner] < 0;
+            bool under = CornerV[face * 4 + corner] < 0;
+            bool side = low ? um : up;
+            bool other = under ? vm : vp;
+            bool diagonal = low ? (under ? mm : mp) : (under ? pm : pp);
+            int count = side && other ? 3 : (side ? 1 : 0) + (other ? 1 : 0) + (diagonal ? 1 : 0);
+            light[corner] = Occlusion[count];
+        }
+        mesh.Face(new Vector3(x, y, z), face, TerrainMesh.Tile(block, face), light[0], light[1], light[2], light[3]);
+    }
+
+    bool Solid(int x, int y, int z)
+    {
+        TerrainColumn column = grid[Index(x, z)];
+        if (column.Plain) return y <= column.Ground && y >= Terrain.Bottom;
+        return column.Read(y) != 0;
+    }
+}

@@ -1,0 +1,65 @@
+{
+  "input": {
+    "actions": [
+      {
+        "name": "slot1",
+        "keys": [
+          "Digit1"
+        ]
+      },
+      {
+        "name": "slot2",
+        "keys": [
+          "Digit2"
+        ]
+      },
+      {
+        "name": "slot3",
+        "keys": [
+          "Digit3"
+        ]
+      },
+      {
+        "name": "slot4",
+        "keys": [
+          "Digit4"
+        ]
+      },
+      {
+        "name": "slot5",
+        "keys": [
+          "Digit5"
+        ]
+      },
+      {
+        "name": "slot6",
+        "keys": [
+          "Digit6"
+        ]
+      },
+      {
+        "name": "slot7",
+        "keys": [
+          "Digit7"
+        ]
+      }
+    ]
+  },
+  "network": {
+    "type": "multiplayer",
+    "maxPlayers": 4,
+    "fallDamage": false,
+    "healthHud": false,
+    "deathHud": false,
+    "killHeight": -114,
+    "respawnTime": 0.75,
+    "playerPrefab": "8c1a52b2-d5a5-5733-8e3c-2cfdf0a4d054"
+  },
+  "dependencies": [
+    {
+      "asset": "7d891d95-cf0c-4149-8cc2-87c567859c7f",
+      "revision": 1,
+      "manifestHash": "sha256:afb9a7035b455cdf3d482d7d491ef1eec31926c80d65b207800371d1bb31d9ff"
+    }
+  ]
+}

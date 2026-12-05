@@ -1,0 +1,102 @@
+{
+  "format": 2,
+  "kind": "scene",
+  "entities": [
+    {
+      "components": {
+        "BlockWorld": {
+          "$script": "0359349c-b41e-565b-b299-60fb8d6561cb",
+          "Atlas": {
+            "asset": "1f416fc0-b0c0-517f-b659-96037906694f"
+          },
+          "BlastSound": {
+            "asset": "5415d93b-a00c-40a4-96dd-af2557eebafd"
+          },
+          "ChiselSound": {
+            "asset": "Concrete impact 2"
+          },
+          "ChunkPrefab": {
+            "asset": "e4aa0179-13dd-5d48-a0bf-ee7462330077"
+          }
+        },
+        "Transform": {}
+      },
+      "id": "da386ab1-3a43-5987-a234-2cf06b73b6df",
+      "name": "Blox",
+      "network": {
+        "mode": "object"
+      }
+    },
+    {
+      "components": {
+        "Sun": {},
+        "Transform": {
+          "Rotation": [-53, -29, 0]
+        }
+      },
+      "id": "d65df502-7161-5656-9a83-ca0a4e693e75",
+      "name": "Sun"
+    },
+    {
+      "components": {
+        "Camera": {
+          "Far": 860
+        },
+        "SoundListener": {},
+        "Transform": {
+          "Position": [12, 51, 17],
+          "Rotation": [-16, 23, 0]
+        }
+      },
+      "id": "c5723046-937d-5683-9a59-f20ab8715edd",
+      "name": "Camera"
+    },
+    {
+      "components": {
+        "SpawnPoint": {},
+        "Transform": {
+          "Position": [-1.5, 32.12, 0.5],
+          "Rotation": [0, 18, 0]
+        }
+      },
+      "id": "e9aedbd8-6d01-5a64-a7a3-2e998bfdb97e",
+      "name": "Spawn 1"
+    },
+    {
+      "components": {
+        "SpawnPoint": {},
+        "Transform": {
+          "Position": [1.5, 32.12, 0.5],
+          "Rotation": [0, 18, 0]
+        }
+      },
+      "id": "4a11d337-1a47-5da5-91d6-a03e9e04c4e7",
+      "name": "Spawn 2"
+    },
+    {
+      "components": {
+        "SpawnPoint": {},
+        "Transform": {
+          "Position": [-1.5, 32.12, 3.5],
+          "Rotation": [0, 18, 0]
+        }
+      },
+      "id": "cd368247-04e2-5c77-b59c-63a728dfaaf6",
+      "name": "Spawn 3"
+    },
+    {
+      "components": {
+        "SpawnPoint": {},
+        "Transform": {
+          "Position": [1.5, 32.12, 3.5],
+          "Rotation": [0, 18, 0]
+        }
+      },
+      "id": "e32e7371-618b-5933-9059-20d1df6a777a",
+      "name": "Spawn 4"
+    }
+  ],
+  "systems": {
+    "Loadout": {}
+  }
+}

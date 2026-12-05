@@ -1,0 +1,181 @@
+using Polysta;
+
+/// Builds the blocky builder from atlas-textured boxes and swings its limbs as it moves.
+public class BlockAvatar : Component
+{
+    /// The block atlas; the builder's skin lives in its free bottom-row tiles 12 and 13.
+    public MaterialAsset? Skin;
+
+    // One skin pixel is this many metres, so every box shows whole 32-pixel-tile texels.
+    const float Pixel = 0.05625;
+    const float AtlasSize = 2048;
+    const float TilePitch = 512;
+    const float Gutter = 128;
+    const float TexelsPerPixel = 8;
+
+    // The same fixed per-side shade the terrain uses, so the builder lights like the blocks.
+    const float ShadeFront = 0.9;
+    const float ShadeSide = 0.8;
+    const float ShadeTop = 1;
+    const float ShadeBottom = 0.65;
+
+    // A build or break swing: how long it takes, and how far forward and across the right arm reaches.
+    const float PunchTime = 0.28;
+    const float PunchReach = 80;
+    const float PunchAcross = 18;
+
+    Entity? head;
+    Entity? leftArm;
+    Entity? rightArm;
+    Entity? leftLeg;
+    Entity? rightLeg;
+    Vector3 previous;
+    float stride;
+    float swing;
+    float drift;
+    float punch;
+
+    readonly List<Vector3> positions = new List<Vector3>();
+    readonly List<int> indices = new List<int>();
+    readonly List<Vector2> uv = new List<Vector2>();
+    readonly List<Color> colors = new List<Color>();
+
+    protected override void OnStart()
+    {
+        head = Entity.FindChild("Head");
+        leftArm = Entity.FindChild("Left arm");
+        rightArm = Entity.FindChild("Right arm");
+        leftLeg = Entity.FindChild("Left leg");
+        rightLeg = Entity.FindChild("Right leg");
+        previous = Transform.WorldPosition;
+
+        // Sizes are in skin pixels; each box hangs from its pivot. Unwraps match the atlas tiles.
+        Build(head, new Vector3(0, 4, 0), 8, 8, 8, 12, 0, 0);
+        Build(Entity.FindChild("Body"), new Vector3(0, 18, 0), 8, 12, 4, 12, 0, 16);
+        Build(leftArm, new Vector3(0, -4, 0), 4, 12, 4, 13, 0, 0);
+        Build(rightArm, new Vector3(0, -4, 0), 4, 12, 4, 13, 0, 0);
+        Build(leftLeg, new Vector3(0, -6, 0), 4, 12, 4, 13, 16, 0);
+        Build(rightLeg, new Vector3(0, -6, 0), 4, 12, 4, 13, 16, 0);
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        Vector3 position = Transform.WorldPosition;
+        Vector3 difference = position - previous;
+        previous = position;
+        if (dt <= 0 || difference.Length > 3)
+        {
+            return;
+        }
+
+        float speed = new Vector3(difference.X, 0, difference.Z).Length / dt;
+        float rise = difference.Y / dt;
+        float blend = Mathf.Min(dt * 9, 1);
+        stride += Mathf.Min(speed, 9) * dt * 2.6;
+        swing = Mathf.Lerp(swing, Mathf.Min(speed * 8, 36), blend);
+        drift = Mathf.Lerp(drift, Mathf.Clamp(-rise * 1.8, -16, 16), blend);
+        float angle = Mathf.Sin(stride) * swing;
+        Turn(leftLeg, angle + drift);
+        Turn(rightLeg, -angle + drift);
+        Turn(leftArm, -angle * 0.7 - drift * 0.6);
+
+        // The right arm chops forward and back over the swing, on top of its walk.
+        punch = Mathf.Max(punch - dt, 0);
+        float reach = Mathf.Sin((1 - punch / PunchTime) * Mathf.PI);
+        if (punch <= 0)
+        {
+            reach = 0;
+        }
+        Turn(rightArm, angle * 0.7 - drift * 0.6 + reach * PunchReach, reach * PunchAcross);
+
+        PlayerController? controller = PlayerController.Local;
+        if (controller != null && controller.Entity == Entity)
+        {
+            Turn(head, Mathf.Clamp(Mathf.DeltaAngle(0, controller.EyeRotation.EulerAngles.X), -40, 36));
+        }
+    }
+
+    /// Swings the right arm, on every machine, when this builder places, breaks or throws.
+    [Rpc.Broadcast(NetFlags.Unreliable)]
+    public void Swing()
+    {
+        punch = PunchTime;
+    }
+
+    static void Turn(Entity? part, float pitch, float yaw = 0)
+    {
+        if (part != null)
+        {
+            part.Transform.Rotation = Quaternion.Euler(pitch, yaw, 0);
+        }
+    }
+
+    /// A `w` by `h` by `d` pixel box centred on `center` (in pixels), unwrapped from (`ox`, `oy`) of atlas tile `tile`:
+    /// top and bottom along the first row, then right, front, left and back below them. The builder faces -Z.
+    void Build(Entity? part, Vector3 center, int w, int h, int d, int tile, int ox, int oy)
+    {
+        if (part == null)
+        {
+            return;
+        }
+
+        positions.Clear();
+        indices.Clear();
+        uv.Clear();
+        colors.Clear();
+
+        Vector3 c = center * Pixel;
+        float hw = w * Pixel / 2;
+        float hh = h * Pixel / 2;
+        float hd = d * Pixel / 2;
+        Vector3 x = new Vector3(1, 0, 0);
+        Vector3 y = new Vector3(0, 1, 0);
+        Vector3 z = new Vector3(0, 0, 1);
+
+        // Each side: outward normal, the viewer's right and up across it, then its rectangle in the unwrap.
+        Face(c, -z, -x, y, hd, hw, hh, tile, ox + d, oy + d, w, h, ShadeFront);
+        Face(c, z, x, y, hd, hw, hh, tile, ox + 2 * d + w, oy + d, w, h, ShadeFront);
+        Face(c, x, -z, y, hw, hd, hh, tile, ox, oy + d, d, h, ShadeSide);
+        Face(c, -x, z, y, hw, hd, hh, tile, ox + d + w, oy + d, d, h, ShadeSide);
+        Face(c, y, x, -z, hh, hw, hd, tile, ox + d, oy, w, d, ShadeTop);
+        Face(c, -y, -x, -z, hh, hw, hd, tile, ox + d + w, oy, w, d, ShadeBottom);
+
+        Mesh.Set(part, positions, indices, uv, Skin, false, colors);
+    }
+
+    void Face(Vector3 c, Vector3 normal, Vector3 right, Vector3 up, float depth, float across, float tall,
+        int tile, int px, int py, int pw, int ph, float shade)
+    {
+        int first = positions.Count;
+        Vector3 middle = c + normal * depth;
+        positions.Add(middle + right * across - up * tall);
+        positions.Add(middle + right * across + up * tall);
+        positions.Add(middle - right * across + up * tall);
+        positions.Add(middle - right * across - up * tall);
+
+        // Inset a texel so filtering never reaches the neighbouring face in the unwrap.
+        float baseU = (tile % 4) * TilePitch + Gutter;
+        float baseV = (tile / 4) * TilePitch + Gutter;
+        float u0 = (baseU + px * TexelsPerPixel + 1) / AtlasSize;
+        float v0 = (baseV + py * TexelsPerPixel + 1) / AtlasSize;
+        float u1 = (baseU + (px + pw) * TexelsPerPixel - 1) / AtlasSize;
+        float v1 = (baseV + (py + ph) * TexelsPerPixel - 1) / AtlasSize;
+        uv.Add(new Vector2(u1, v1));
+        uv.Add(new Vector2(u1, v0));
+        uv.Add(new Vector2(u0, v0));
+        uv.Add(new Vector2(u0, v1));
+
+        Color tint = new Color(shade, shade, shade);
+        for (int corner = 0; corner < 4; corner++)
+        {
+            colors.Add(tint);
+        }
+
+        indices.Add(first);
+        indices.Add(first + 1);
+        indices.Add(first + 2);
+        indices.Add(first);
+        indices.Add(first + 2);
+        indices.Add(first + 3);
+    }
+}

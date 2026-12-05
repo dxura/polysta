@@ -1,0 +1,48 @@
+using Polysta;
+
+/// Drives the normal player capsule, so flight still respects terrain and walls.
+public class CreativeFlight : Component
+{
+    const float WalkGravity = 15.2;
+    const float TapWindow = 0.28;
+    const float Speed = 14;
+    const float Boost = 24;
+
+    float lastJump = -1;
+    public bool Flying { get; private set; }
+
+    protected override void OnUpdate(float dt)
+    {
+        PlayerController? controller = PlayerController.Local;
+        if (controller == null || controller.Entity != Entity || Game.Paused || !Input.Pressed("jump")) return;
+        if (Time.Elapsed - lastJump <= TapWindow)
+        {
+            Flying = !Flying;
+            lastJump = -1;
+            if (!Flying) controller.Punch(-controller.Velocity);
+        }
+        else
+        {
+            lastJump = Time.Elapsed;
+        }
+    }
+
+    protected override void OnFixedUpdate()
+    {
+        if (!Flying) return;
+        PlayerController? controller = PlayerController.Local;
+        if (controller == null || controller.Entity != Entity) return;
+
+        Vector3 wish = Vector3.Zero;
+        if (!Game.Paused)
+        {
+            wish = Transform.Forward * Input.Axis("back", "forward")
+                + Transform.Right * Input.Axis("left", "right")
+                + Vector3.Up * Input.Axis("crouch", "jump");
+        }
+        float speed = Input.Held("sprint") ? Boost : Speed;
+        Vector3 target = wish.Normalized * speed;
+        // The controller still does the collision sweep, and applies gravity after this fixed update.
+        controller.Punch(target - controller.Velocity + Vector3.Up * (WalkGravity * Time.FixedDelta));
+    }
+}

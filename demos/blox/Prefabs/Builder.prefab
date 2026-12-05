@@ -1,0 +1,14 @@
+{
+  "format": 2,
+  "kind": "prefab",
+  "entities": [
+    {"id": "ef085342-eb9c-53fa-9c4b-1ea80603b66d", "name": "Builder", "components": {"Transform": {}, "Player": {}, "PlayerController": {"EnablePressing": false, "EnableFreeLook": false}, "CreativeFlight": {"$script": "429b2ca5-e6d5-5bb5-ba2b-5a7c1416a1f9"}, "BlockAvatar": {"$script": "1a9e3baf-328f-5cd9-82bb-b3b05660cb81", "Skin": {"asset": "1f416fc0-b0c0-517f-b659-96037906694f"}}}, "network": {"mode": "object"}},
+    {"id": "42569ded-6431-55a3-b54c-8b60e6b1a89e", "name": "Name tag", "components": {"Transform": {"Position": [0, 2.1, 0]}, "Text": {"Text": "", "Size": 0.18, "Billboard": "Always"}}, "parent": "ef085342-eb9c-53fa-9c4b-1ea80603b66d"},
+    {"id": "bd313929-cfc0-578b-ae9e-4809db1d4102", "name": "Head", "components": {"Transform": {"Position": [0, 1.35, 0]}}, "parent": "ef085342-eb9c-53fa-9c4b-1ea80603b66d"},
+    {"id": "3e381d09-2d64-569f-8248-15c65e9e7f40", "name": "Left arm", "components": {"Transform": {"Position": [-0.3375, 1.2375, 0]}}, "parent": "ef085342-eb9c-53fa-9c4b-1ea80603b66d"},
+    {"id": "bdf82e08-3cdf-5025-80fd-912b1e62af31", "name": "Left leg", "components": {"Transform": {"Position": [-0.1125, 0.675, 0]}}, "parent": "ef085342-eb9c-53fa-9c4b-1ea80603b66d"},
+    {"id": "fc21b062-3120-537d-9fe5-16555d635e4c", "name": "Right arm", "components": {"Transform": {"Position": [0.3375, 1.2375, 0]}}, "parent": "ef085342-eb9c-53fa-9c4b-1ea80603b66d"},
+    {"id": "90e2b3ee-cd34-5925-b668-33f85cb35294", "name": "Right leg", "components": {"Transform": {"Position": [0.1125, 0.675, 0]}}, "parent": "ef085342-eb9c-53fa-9c4b-1ea80603b66d"},
+    {"id": "5f676fca-975d-5eac-bdd1-7794a55807d5", "name": "Body", "components": {"Transform": {}}, "parent": "ef085342-eb9c-53fa-9c4b-1ea80603b66d"}
+  ]
+}

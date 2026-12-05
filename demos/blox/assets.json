@@ -1,0 +1,14 @@
+{
+  "material:Tiles": {"id": "1f416fc0-b0c0-517f-b659-96037906694f"},
+  "prefab:Builder": {"id": "8c1a52b2-d5a5-5733-8e3c-2cfdf0a4d054"},
+  "prefab:Terrain Chunk": {"id": "e4aa0179-13dd-5d48-a0bf-ee7462330077"},
+  "scene:Main": {"id": "e34f089f-8db3-56fd-98c9-9cf73a0f5b70"},
+  "script:BlockAvatar": {"id": "1a9e3baf-328f-5cd9-82bb-b3b05660cb81"},
+  "script:BlockWorld": {"id": "0359349c-b41e-565b-b299-60fb8d6561cb"},
+  "script:CreativeFlight": {"id": "429b2ca5-e6d5-5bb5-ba2b-5a7c1416a1f9"},
+  "script:Terrain": {"id": "619e1b95-7d47-5c2d-af74-0421ba0b1cce"},
+  "script:TerrainJobs": {"id": "ca3315f3-10d5-47c7-a7c2-d682205a600d"},
+  "script:TerrainMesh": {"id": "00583184-0adf-59e3-a365-45791e569adc"},
+  "script:TerrainStream": {"id": "728ef823-cfb8-5112-a801-3f57a02075ae"},
+  "sound:Pop.wav": {"id": "5415d93b-a00c-40a4-96dd-af2557eebafd"}
+}

@@ -1,0 +1,285 @@
+using Polysta;
+
+/// A change is sent as four numbers. A blast is one change, regardless of how many blocks it removes.
+public record struct TerrainEdit(float X, float Y, float Z, float Material);
+
+public record struct ColumnEdit(int Low, int High, int Material);
+
+public class TerrainColumn
+{
+    public int Ground;
+    public int TrunkBottom;
+    public int TrunkTop;
+    public int LeavesBottom;
+    public int LeavesTop;
+    public List<ColumnEdit> Edits;
+    int[] cached;
+    int cachedLow;
+
+    public int Low
+    {
+        get
+        {
+            int low = Ground;
+            if (Edits != null)
+            {
+                foreach (ColumnEdit edit in Edits) low = (int)Mathf.Min(low, edit.Low - 1);
+            }
+            return low;
+        }
+    }
+
+    public int High
+    {
+        get
+        {
+            int high = LeavesTop == 0 ? Ground : (int)Mathf.Max(Ground, LeavesTop);
+            if (Edits != null)
+            {
+                foreach (ColumnEdit edit in Edits)
+                {
+                    if (edit.Material != 0) high = (int)Mathf.Max(high, edit.High);
+                }
+            }
+            return high;
+        }
+    }
+
+    public bool Plain => LeavesTop == 0 && Edits == null;
+
+    public int Read(int y)
+    {
+        if (cached != null)
+        {
+            int index = y - cachedLow;
+            return index >= 0 && index < cached.Length ? cached[index] : Base(y);
+        }
+        if (Edits != null)
+        {
+            for (int i = Edits.Count - 1; i >= 0; i--)
+            {
+                ColumnEdit edit = Edits[i];
+                if (y >= edit.Low && y <= edit.High) return edit.Material;
+            }
+        }
+        return Base(y);
+    }
+
+    public void Prepare()
+    {
+        if (cached != null || Edits == null) return;
+        cachedLow = Low;
+        int high = High;
+        cached = new int[high - cachedLow + 1];
+        for (int y = cachedLow; y <= high; y++) cached[y - cachedLow] = Base(y);
+        foreach (ColumnEdit edit in Edits)
+        {
+            for (int y = edit.Low; y <= edit.High && y <= high; y++) cached[y - cachedLow] = edit.Material;
+        }
+    }
+
+    int Base(int y)
+    {
+        if (y <= Ground) return Natural(y);
+        if (TrunkTop != 0 && y >= TrunkBottom && y <= TrunkTop) return 4;
+        if (LeavesTop != 0 && y >= LeavesBottom && y <= LeavesTop) return 5;
+        return 0;
+    }
+
+    public int Natural(int y) => y < Terrain.Bottom ? 0 : y == Terrain.Bottom ? 9 : y == Ground ? 1 : y >= Ground - 3 ? 2 : 3;
+}
+
+public class VoxelHit
+{
+    public readonly Vector3 Cell;
+    public readonly Vector3 Previous;
+    public readonly Vector3 Point;
+
+    public VoxelHit(Vector3 cell, Vector3 previous, Vector3 point)
+    {
+        Cell = cell;
+        Previous = previous;
+        Point = point;
+    }
+}
+
+public class Terrain
+{
+    public const int Bottom = -96;
+    public const int Ceiling = 150;
+    public const int BlastRadius = 18;
+    public const float BlastDepth = 1.4;
+    public const int Blast = -1;
+    const int TreeSpacing = 14;
+
+    readonly Dictionary<Vector3, List<ColumnEdit>> columns = new Dictionary<Vector3, List<ColumnEdit>>();
+
+    public static int Floor(float value) => (int)Mathf.Floor(value);
+    public static Vector3 Cell(Vector3 p) => new Vector3(Floor(p.X), Floor(p.Y), Floor(p.Z));
+    static Vector3 ColumnKey(int x, int z) => new Vector3(x, 0, z);
+
+    static int Hash(int x, int z, int seed)
+    {
+        int a = x % 4093;
+        int b = z % 4093;
+        int mix = (a * 137 + b * 151 + a * b * 11 + a * a * 17 + b * b * 23 + seed * 79) % 4093;
+        if (mix < 0) mix += 4093;
+        return (mix * mix * 7 + mix * 37) % 4093;
+    }
+
+    static float Smooth(float t) => t * t * (3 - 2 * t);
+
+    static float Noise(int x, int z, int scale, int seed)
+    {
+        float fx = x / (float)scale;
+        float fz = z / (float)scale;
+        int ix = Floor(fx);
+        int iz = Floor(fz);
+        float tx = Smooth(fx - ix);
+        float tz = Smooth(fz - iz);
+        float first = Mathf.Lerp(Hash(ix, iz, seed), Hash(ix + 1, iz, seed), tx);
+        float second = Mathf.Lerp(Hash(ix, iz + 1, seed), Hash(ix + 1, iz + 1, seed), tx);
+        return Mathf.Lerp(first, second, tz) / 4092.0;
+    }
+
+    public static int HeightAt(int x, int z)
+    {
+        float hills = 8 + Noise(x, z, 104, 14) * 24 + Noise(x, z, 45, 61) * 17 + Noise(x, z, 19, 5) * 5;
+        if (Mathf.Abs(x) > 34 || Mathf.Abs(z) > 34) return Floor(hills);
+        float fromSpawn = Smooth(Mathf.Clamp01((Mathf.Sqrt(x * x + z * z) - 5) / 29));
+        return Floor(Mathf.Lerp(31, hills, fromSpawn));
+    }
+
+    public TerrainColumn Sample(int x, int z) => Column(x, z, EditsAt(x, z));
+
+    /// The edits made to a column, or null where there are none.
+    public List<ColumnEdit> EditsAt(int x, int z)
+    {
+        List<ColumnEdit> edits;
+        if (columns.TryGetValue(ColumnKey(x, z), out edits))
+        {
+            return edits;
+        }
+        return null;
+    }
+
+    /// A column's ground, its tree and the edits given for it. It reads nothing else, so a worker thread can use it.
+    public static TerrainColumn Column(int x, int z, List<ColumnEdit> edits)
+    {
+        TerrainColumn column = new TerrainColumn();
+        column.Ground = HeightAt(x, z);
+        column.Edits = edits;
+
+        int gx = Floor(x / (float)TreeSpacing);
+        int gz = Floor(z / (float)TreeSpacing);
+        int seed = Hash(gx, gz, 117);
+        if (seed % 7 >= 3 || (Mathf.Abs(x) < 19 && Mathf.Abs(z) < 19)) return column;
+        int tx = gx * TreeSpacing + 3 + seed % 8;
+        int tz = gz * TreeSpacing + 3 + (seed / 11) % 8;
+        int dx = (int)Mathf.Abs(tx - x);
+        int dz = (int)Mathf.Abs(tz - z);
+        if (dx > 2 || dz > 2 || dx + dz > 3) return column;
+
+        int baseY = HeightAt(tx, tz) + 1;
+        int trunk = 4 + seed % 3;
+        column.LeavesBottom = baseY + trunk - 2;
+        column.LeavesTop = baseY + trunk + (dx + dz <= 1 ? 1 : dx <= 1 && dz <= 1 ? 0 : -1);
+        if (dx == 0 && dz == 0)
+        {
+            column.TrunkBottom = baseY;
+            column.TrunkTop = baseY + trunk - 1;
+        }
+        return column;
+    }
+
+    public int Read(Vector3 cell) => Sample((int)cell.X, (int)cell.Z).Read((int)cell.Y);
+
+    public void Apply(TerrainEdit edit)
+    {
+        int x = (int)edit.X;
+        int y = (int)edit.Y;
+        int z = (int)edit.Z;
+        if (edit.Material != Blast)
+        {
+            SetColumn(x, z, y, y, (int)edit.Material);
+            return;
+        }
+        for (int dz = -BlastRadius; dz <= BlastRadius; dz++)
+        {
+            for (int dx = -BlastRadius; dx <= BlastRadius; dx++)
+            {
+                int square = BlastRadius * BlastRadius - dx * dx - dz * dz;
+                if (square < 0) continue;
+                int up = Floor(Mathf.Sqrt(square));
+                int down = Floor(Mathf.Sqrt(square) * BlastDepth);
+                SetColumn(x + dx, z + dz, (int)Mathf.Max(Bottom + 1, y - down), (int)Mathf.Min(Ceiling, y + up), 0);
+            }
+        }
+    }
+
+    void SetColumn(int x, int z, int low, int high, int material)
+    {
+        if (low > high) return;
+        Vector3 key = ColumnKey(x, z);
+        List<ColumnEdit> edits;
+        if (!columns.TryGetValue(key, out edits))
+        {
+            edits = new List<ColumnEdit>();
+            columns[key] = edits;
+        }
+        // Superseded ranges can be dropped even when terrain is out of view.
+        for (int i = edits.Count - 1; i >= 0; i--)
+        {
+            ColumnEdit old = edits[i];
+            if (old.Low >= low && old.High <= high) edits.RemoveAt(i);
+        }
+        edits.Add(new ColumnEdit(low, high, material));
+    }
+
+    /// Grid traversal is shared by the local tool and the host. No render chunk needs to be loaded here.
+    public VoxelHit? Cast(Vector3 from, Vector3 to)
+    {
+        Vector3 d = to - from;
+        Vector3 cell = Cell(from);
+        Vector3 step = new Vector3(Mathf.Sign(d.X), Mathf.Sign(d.Y), Mathf.Sign(d.Z));
+        float dx = d.X == 0 ? 1e8 : 1 / Mathf.Abs(d.X);
+        float dy = d.Y == 0 ? 1e8 : 1 / Mathf.Abs(d.Y);
+        float dz = d.Z == 0 ? 1e8 : 1 / Mathf.Abs(d.Z);
+        float tx = (step.X >= 0 ? cell.X + 1 - from.X : from.X - cell.X) * dx;
+        float ty = (step.Y >= 0 ? cell.Y + 1 - from.Y : from.Y - cell.Y) * dy;
+        float tz = (step.Z >= 0 ? cell.Z + 1 - from.Z : from.Z - cell.Z) * dz;
+        bool empty = Read(cell) == 0;
+        for (int i = 0; i < 160; i++)
+        {
+            Vector3 previous = cell;
+            float t;
+            if (tx <= ty && tx <= tz)
+            {
+                t = tx;
+                tx += dx;
+                cell += new Vector3(step.X, 0, 0);
+            }
+            else if (ty <= tz)
+            {
+                t = ty;
+                ty += dy;
+                cell += new Vector3(0, step.Y, 0);
+            }
+            else
+            {
+                t = tz;
+                tz += dz;
+                cell += new Vector3(0, 0, step.Z);
+            }
+            if (t > 1) return null;
+            bool filled = Read(cell) != 0;
+            if (empty && filled)
+            {
+                Vector3 point = Vector3.Lerp(from + d * t, cell + new Vector3(0.5, 0.5, 0.5), 0.015);
+                return new VoxelHit(cell, previous, point);
+            }
+            empty = !filled;
+        }
+        return null;
+    }
+}
