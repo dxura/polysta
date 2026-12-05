@@ -14,6 +14,7 @@
   "model:vehicle-truck-yellow.glb": {"id": "a6b116b5-ac02-489e-99c9-134aefef7ea1"},
   "prefab:Car": {"id": "517f306a-7daa-46e3-ae43-39336059ee8c"},
   "prefab:Smoke": {"id": "23814425-3a80-400c-ac01-2f09c5bdb701"},
+  "scene:main": {"id": "12afd98e-1607-4d36-88b0-3792f6495d61"},
   "script:Race": {"id": "c0cde0ed-952d-41f0-a9fd-4742dcc5a363"},
   "script:RaceUi": {"id": "17b63f76-3aa2-454c-87f3-ceec1c3f61e3"},
   "script:SmokePuff": {"id": "1dc5559b-2b1c-400f-be8a-6fb64769f8d6"},
