@@ -1,0 +1,53 @@
+using Polysta;
+
+/// A ball anyone can kick with E. Whoever owns a body simulates it, so the kicker takes it over first
+/// (`Network.TakeOwnership`: its transfer is `takeover`) and kicks once it's theirs. Over it, who owns it now.
+public class Ball : Component, IPressable
+{
+    public float Kick = 9;
+    public TextComponent? Label;
+    public SoundAsset? Thud;
+
+    bool kicking;
+    Vector3 way;
+
+    public bool Press(IPressable.Event e)
+    {
+        kicking = true;
+        way = e.Ray.Forward;
+        Network.TakeOwnership();
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Ball", "sports_soccer", "Kick");
+
+    protected override void OnFixedUpdate()
+    {
+        if (kicking && !IsProxy)
+        {
+            kicking = false;
+            Vector3 flat = new Vector3(way.X, 0, way.Z).Normalized;
+            GetComponent<Rigidbody>()?.AddVelocity(flat * Kick + Vector3.Up * (Kick * 0.45));
+            Kicked();
+        }
+    }
+
+    [Rpc.Broadcast]
+    void Kicked()
+    {
+        Sound.Play(Thud, new PlayOptions { Follow = Entity, Pitch = 0.9 });
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Label == null)
+        {
+            return;
+        }
+        Connection? owner = Network.Owner;
+        Label.SetText(owner == null ? "Owned by the server" : owner == Connection.Local ? "Yours" : "Owned by " + owner.Name);
+        Label.SetColor(owner == Connection.Local || (owner == null && Networking.IsHost) ? new Color(0.5, 1, 0.6) : new Color(1, 0.85, 0.4));
+        // The label floats over the ball, upright as it rolls.
+        Label.Entity.Transform.Position = Transform.Position + Vector3.Up * 1.1;
+    }
+}

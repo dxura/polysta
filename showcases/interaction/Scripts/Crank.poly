@@ -1,0 +1,59 @@
+using Polysta;
+
+/// A crank: hold E on it and its Lift rises; let go and it sinks. Shows a press that's held: `Press` starts it,
+/// `Pressing` runs every frame while E is held (false lets go), and `Release` ends it. It ticks as it turns.
+public class Crank : Component, IPressable
+{
+    public Lift? Lift;
+    public float TurnSpeed = 360;                  // degrees a second, while held
+    public SoundAsset? Tick;
+
+    bool held;
+    float turned;
+
+    public bool Press(IPressable.Event e)
+    {
+        held = true;
+        Hold(true);
+        return true;
+    }
+
+    /// Every frame while held: it turns. Returning false would let go.
+    public bool Pressing(IPressable.Event e)
+    {
+        return Lift != null;
+    }
+
+    public void Release(IPressable.Event e)
+    {
+        held = false;
+        Hold(false);
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Crank", "settings", held ? "Raising…" : "Hold to raise");
+
+    protected override void OnUpdate(float dt)
+    {
+        if (!held)
+        {
+            return;
+        }
+        Transform.Rotate(0, 0, TurnSpeed * dt);
+        // A ratchet's tick every quarter turn.
+        turned += TurnSpeed * dt;
+        if (turned >= 90)
+        {
+            turned -= 90;
+            Sound.Play(Tick, new PlayOptions { Position = Transform.Position, Volume = 0.5, Pitch = Random.Float(1.3, 1.5) });
+        }
+    }
+
+    [Rpc.Host]
+    void Hold(bool on)
+    {
+        if (Lift != null)
+        {
+            Lift.Rising = on;
+        }
+    }
+}

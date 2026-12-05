@@ -1,0 +1,35 @@
+using Polysta;
+
+/// A mannequin that copies the player who plays here: whatever clip your own body plays (the player controller picks
+/// them as you walk, run, crouch and jump), it plays too, in step with you (`Animator.Clip` and `Time` read yours).
+/// Press C to see yourself in third person beside it.
+public class Mirror : Component
+{
+    public TextComponent? Label;
+
+    Animator? body;
+    string copied = "";
+
+    protected override void OnStart()
+    {
+        body = GetComponentInChildren<Animator>();
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        PlayerController? me = PlayerController.Local;
+        Animator? yours = me == null ? null : me.Entity.GetComponentInChildren<Animator>();
+        if (body == null || yours == null)
+        {
+            return;
+        }
+        string clip = yours.Clip;
+        if (clip != copied && clip != "")
+        {
+            copied = clip;
+            body.Play(clip, 0.2);
+        }
+        body.Time = yours.Time;
+        Label?.SetText("Copying you: " + (copied == "" ? "…" : copied));
+    }
+}

@@ -1,0 +1,8 @@
+using Polysta;
+
+/// Something a Button switches: a door it locks and unlocks, a gate it lowers and raises.
+/// Called on the server, which alone changes what everyone sees.
+public interface ISwitchable
+{
+    void Switch();
+}

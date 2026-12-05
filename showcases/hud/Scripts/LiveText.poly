@@ -1,0 +1,25 @@
+using Polysta;
+
+/// Text in the world that a script rewrites every frame (`TextComponent.SetText`): how long the game has run, and how
+/// far you are from it, going from green near to red far.
+public class LiveText : Component
+{
+    public TextComponent? Label;
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Label == null)
+        {
+            return;
+        }
+        float elapsed = Time.Elapsed;
+        int minutes = (int)(elapsed / 60);
+        int seconds = (int)elapsed - minutes * 60;
+        string clock = minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+        PlayerController? me = PlayerController.Local;
+        float away = me == null ? 0 : Vector3.Distance(me.Entity.Transform.Position, Transform.Position);
+        Label.SetText("Playing for " + clock + "\nYou are " + Mathf.Round(away * 10) / 10 + " m away");
+        float t = Mathf.Clamp01(away / 20);
+        Label.SetColor(new Color(0.4 + t * 0.6, 1 - t * 0.6, 0.45));
+    }
+}

@@ -1,0 +1,50 @@
+using Polysta;
+
+/// One clip on the whole body and another on one part of it, over it (`Animator.PlayOn`): the legs walk on while the
+/// right arm takes a call. E puts the call on and takes it off again (`StopOn`, fading back).
+public class Layered : Component, IPressable
+{
+    public string Body = "Walk_F";
+    public string Gesture = "HandToEar";
+    public BodyPart Part = BodyPart.RightArm;
+    public TextComponent? Label;
+
+    Animator? animator;
+    bool on;
+
+    protected override void OnStart()
+    {
+        animator = GetComponentInChildren<Animator>();
+        if (animator != null)
+        {
+            animator.Play(Body);
+        }
+        Show();
+    }
+
+    public bool Press(IPressable.Event e)
+    {
+        if (animator == null)
+        {
+            return false;
+        }
+        on = !on;
+        if (on)
+        {
+            animator.PlayOn(Part, Gesture, 0.3, 1, false);
+        }
+        else
+        {
+            animator.StopOn(Part, 0.3);
+        }
+        Show();
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Layers", "layers", on ? "Hang up" : "Take a call");
+
+    void Show()
+    {
+        Label?.SetText(Body + " on the body\n" + (on ? Gesture + " on the " + Part : "nothing over it"));
+    }
+}

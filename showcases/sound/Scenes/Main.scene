@@ -1,0 +1,4511 @@
+{
+  "format": 1,
+  "kind": "scene",
+  "entities": [
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [1, 0.25914997, 0.23203498],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 1 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "01db9200-01d2-4417-bf5f-caeec94a8e73",
+      "parent": "db8d6d32-f297-4efc-9035-d51d1c08db55"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Metal Crate Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.18,
+          "Text": "Metal"
+        },
+        "Transform": {
+          "Position": [-1.6, 1.75, -57],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "03959759-734b-40fd-9b77-bff32fc0d708"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.95, 0.6, 0.2],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Effects Quieter Cap"
+        },
+        "Transform": {
+          "Position": [0, 0, 0.02],
+          "Rotation": [89.98022, 0, 0],
+          "Scale": [0.22, 0.07, 0.22]
+        }
+      },
+      "id": "04fd0ef3-f806-4956-9964-871ad01483a1",
+      "parent": "71f05d2c-1c09-4d5c-a130-520df4af181a"
+    },
+    {
+      "components": {
+        "MixerDisplay": {
+          "Bus": "Effects",
+          "Label": {
+            "entity": "0feafcba-551e-4f09-b997-b61289b2b109"
+          }
+        },
+        "Name": {
+          "Name": "Mixer"
+        },
+        "Transform": {
+          "Position": [0, 2.6, -44.9],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "05b84e4b-9f20-4042-86d5-4ee07c2f56bc"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Arch Right Trim"
+        },
+        "Transform": {
+          "Position": [3.4, 2.2, 2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.74, 4, 0.2]
+        }
+      },
+      "id": "05d106db-bfcb-4bde-a332-96200b24b1d5"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 2 How"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.14,
+          "Text": "Step on the pads: one sound, pitched up a major scale\nPlayOptions.Pitch: 2 is an octave up"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -15.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "05e7dc7b-27b3-4644-a638-53fc0c3ee1de"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.8535616, 0.63951373, 0.01203081],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 2 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "061226fb-7880-4d84-a5b9-c006207d2d1e",
+      "parent": "c2189fba-4a64-46f9-a53d-91e0b3c9cc88"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 1 Left Light"
+        },
+        "Transform": {
+          "Position": [-8.5, 3.35, -2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "06993fc7-fcb7-461b-b535-2aae0d23a1d8"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 4"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 5,
+          "Top": {
+            "entity": "9663fa5b-b638-41d7-8016-a2f0b4d55871"
+          }
+        },
+        "Transform": {
+          "Position": [-0.75, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "07b6c6ca-0487-4f49-9828-0c7bb30ca744"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Glass",
+          "Size": [0.55, 0.55, 0.55]
+        },
+        "Name": {
+          "Name": "Glass Crate"
+        },
+        "Rigidbody": {
+          "AngularDamping": 0.05,
+          "AngularVelocity": [0, 0, 0],
+          "Bounciness": 0.1,
+          "Friction": 0.6,
+          "GravityScale": 1,
+          "Kinematic": false,
+          "LinearDamping": 0.05,
+          "Mass": 1,
+          "Velocity": [0, 0, 0]
+        },
+        "Transform": {
+          "Position": [1.6, 1.2, -57],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "0a5919f0-a189-4495-b246-93f4169bbef7",
+      "network": {
+        "mode": "object",
+        "transfer": "takeover"
+      }
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Snow",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.92, 0.94, 0.97],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Snow"
+        },
+        "Transform": {
+          "Position": [2.25, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "0e85377c-dd19-40a6-a045-42d39e4b23d1"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Mixer Screen"
+        },
+        "Text": {
+          "Color": [0.6, 1, 0.7],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.2,
+          "Text": "Effects  100%"
+        },
+        "Transform": {
+          "Position": [0, 2, -44.78],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "0feafcba-551e-4f09-b997-b61289b2b109"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [0.6, 0.9, 0.5]
+        },
+        "Metronome": {
+          "Arm": {
+            "entity": "f6bf7bf2-a514-4860-b456-403b71375f9f"
+          },
+          "Tempo": 100
+        },
+        "Name": {
+          "Name": "Metronome"
+        },
+        "SoundPoint": {
+          "Bus": "Effects",
+          "Loop": false,
+          "MaxDistance": 20,
+          "MinDistance": 2,
+          "Pitch": 1,
+          "PlayOnStart": false,
+          "Sound": {
+            "asset": "Wood impact 1"
+          },
+          "Spatial": true,
+          "Volume": 1
+        },
+        "Transform": {
+          "Position": [0, 1.45, -33],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "127c6d3d-fb28-4726-ae98-a1ed008dd87e"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 5 Post"
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -51.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "1653c8f4-e0e3-408d-8bd6-1961f1d467c0"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0, 0.7408907, 0.76792586],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 5 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "1846a971-2628-44ed-a068-13da1cfd07be",
+      "parent": "642a3a7b-0da5-4685-95e6-8e041a250e0c"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 1 Post"
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -3.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "193dd800-e81d-4f1c-a3b8-bfb8fa89257b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Metal Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Metal"
+        },
+        "Transform": {
+          "Position": [-5.25, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "199ce375-113e-44dc-9d45-8447a8c85dee"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.9, 0.25, 0.22],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Effects Mute Cap"
+        },
+        "Transform": {
+          "Position": [0, 0, 0.02],
+          "Rotation": [89.98022, 0, 0],
+          "Scale": [0.22, 0.07, 0.22]
+        }
+      },
+      "id": "1d185b30-f316-4932-ad3b-7c8ce099c20f",
+      "parent": "78e103b4-1bae-4bfc-8a2f-a35c1cc7d540"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Wood Crate Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.18,
+          "Text": "Wood"
+        },
+        "Transform": {
+          "Position": [0, 1.75, -57],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "1d1f7084-7b25-4487-849c-2134c057d867"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.93, 0.9, 0.82],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metronome Face"
+        },
+        "Transform": {
+          "Position": [0, 0, 0.2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.4, 0.75, 0.02]
+        }
+      },
+      "id": "221e8f53-4423-4ae3-b619-a7abb66e8ad1",
+      "parent": "127c6d3d-fb28-4726-ae98-a1ed008dd87e"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 4 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "22eede2f-eeb3-49d4-8c8a-26838d5ed28f",
+      "parent": "07b6c6ca-0487-4f49-9828-0c7bb30ca744"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.392, 0.259, 0.154],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Wood Crate Strap"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.561, 0.077, 0.561]
+        }
+      },
+      "id": "2457c47e-27cf-4bda-8d97-89c2bff02dea",
+      "parent": "7908d8c0-bdfb-4a5c-99f0-7a0510604740"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Effects Quieter Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "−"
+        },
+        "Transform": {
+          "Position": [-1, 1.12, -44.77],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "25715168-47bf-43ea-96df-88d9ab3707f7"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 3 Stripe"
+        },
+        "Transform": {
+          "Position": [-7.2, 3.16, -27.355],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 0.08, 0.01]
+        }
+      },
+      "id": "28bf5b47-43d8-40ef-a6ae-241ecb5c3038"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 2 Stripe"
+        },
+        "Transform": {
+          "Position": [-7.2, 3.16, -15.355],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 0.08, 0.01]
+        }
+      },
+      "id": "294bdebc-7345-4802-97ec-5709ac1ce20c"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Line"
+        },
+        "Transform": {
+          "Position": [0, 0.03, -27],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.16, 0.02, 69]
+        }
+      },
+      "id": "2cc932af-05dc-4e51-b33c-e97c9ff40e76"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.66, 0.7, 0.76],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metal Crate Box"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.55, 0.55, 0.55]
+        }
+      },
+      "id": "2e359287-3876-4918-bfea-2c298f24d05c",
+      "parent": "fa546262-09e5-495a-8bbe-42cf220ddf67"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 5 Title"
+        },
+        "Text": {
+          "Color": [0.72, 0.48, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.3,
+          "Text": "05  Impacts"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -51.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "2f9f9173-c30f-4c2f-a0fa-ef25604507ca"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 3 Right"
+        },
+        "Transform": {
+          "Position": [8.5, 1.6, -26],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "323220fa-9414-42a4-9475-b423a82c7a06"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Arch Left"
+        },
+        "Transform": {
+          "Position": [-3.4, 2.2, 2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.7, 4.4, 0.7]
+        }
+      },
+      "id": "32fadbcf-2663-45c0-bfa8-59cd20ed0d42"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.462, 0.48999998, 0.532],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metal Crate Strap"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.561, 0.077, 0.561]
+        }
+      },
+      "id": "34525b4c-742a-4e2e-9802-06cce69a3320",
+      "parent": "fa546262-09e5-495a-8bbe-42cf220ddf67"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.1464057, 0.36053076, 0.987959],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 6 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "35ff1c0e-3622-46dd-b620-26425f48ba61",
+      "parent": "77645cba-e06c-4258-a26c-5e8dd2990fff"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 5 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "39712e01-a493-49b1-a1e3-6da45819a00f",
+      "parent": "642a3a7b-0da5-4685-95e6-8e041a250e0c"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Grass",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.32, 0.55, 0.25],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Grass"
+        },
+        "Transform": {
+          "Position": [-0.75, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "3e97dff1-e3aa-45bb-89ba-112595e50901"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 3 Board"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -27.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "3f059409-72f2-4ed9-8c73-6e6939a63b89"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Metal",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.66, 0.7, 0.76],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Metal"
+        },
+        "Transform": {
+          "Position": [-5.25, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "40fb61f3-2066-49d3-be16-545cfb121e7f"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 5 Left"
+        },
+        "Transform": {
+          "Position": [-8.5, 1.6, -50],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "4488b0dc-f44e-4496-9b93-df30bd65925b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Sun"
+        },
+        "Sun": {
+          "Ambient": 0.6,
+          "Color": [1, 0.96, 0.88],
+          "Intensity": 1.1
+        },
+        "Transform": {
+          "Position": [-40, 85, 75],
+          "Rotation": [-45, -28.072489, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "47159d0d-850b-496a-bfbc-0f28098f0a68"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Arch Beam"
+        },
+        "Transform": {
+          "Position": [0, 4.7, 2],
+          "Rotation": [0, 0, 0],
+          "Scale": [7.5, 0.7, 0.7]
+        }
+      },
+      "id": "48794551-ad55-4dfc-aa8c-aa62f3b40282"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 3 How"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.14,
+          "Text": "A Sound point ticks on every beat: walk away and it\nfades, turn and it moves from ear to ear. E stops it"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -27.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "4c4a1cbc-9f02-4d6f-9e99-b1df685f5a59"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 8"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 12,
+          "Top": {
+            "entity": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+          }
+        },
+        "Transform": {
+          "Position": [5.25, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "4e2486e3-daa2-483e-ba79-8b1f73660136"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "End Wall"
+        },
+        "Transform": {
+          "Position": [0, 2, -62.2],
+          "Rotation": [0, 0, 0],
+          "Scale": [18.8, 4, 0.4]
+        }
+      },
+      "id": "4ebbffcc-d5f1-49b5-b50b-609cf586a96b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Grass Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Grass"
+        },
+        "Transform": {
+          "Position": [-0.75, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "5207317b-166c-4ccf-b6a1-8a5ea0388c93"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 5 Right Light"
+        },
+        "Transform": {
+          "Position": [8.5, 3.35, -50],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "529abd89-ee05-4fc1-81f1-1277c22eb93b"
+    },
+    {
+      "components": {
+        "Camera": {
+          "CullMask": 2147483647,
+          "Far": 8000,
+          "FieldOfView": 75,
+          "Near": 0.2,
+          "ShadowDistance": 50
+        },
+        "Name": {
+          "Name": "Camera"
+        },
+        "SoundListener": {},
+        "Transform": {
+          "Position": [0, 6, 14],
+          "Rotation": [-23.198587, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "533e5223-036a-4aab-bca3-4907458b14d4"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.462, 0.48999998, 0.532],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metal Crate Strap Across"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.077, 0.561, 0.561]
+        }
+      },
+      "id": "54244572-c6dc-4929-bcdd-8cec691b0b1c",
+      "parent": "fa546262-09e5-495a-8bbe-42cf220ddf67"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Snow Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Snow"
+        },
+        "Transform": {
+          "Position": [2.25, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "54db2430-025e-4479-9c88-12ebf2ac5fc4"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 2 Post"
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -15.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "5523344c-b686-42f8-973e-4d1ca915518f"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 4 Title"
+        },
+        "Text": {
+          "Color": [0.72, 0.48, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.3,
+          "Text": "04  Mixer"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -39.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "574b8c0b-03fa-49f1-9bed-6ed820f568b1"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 1 Right Light"
+        },
+        "Transform": {
+          "Position": [8.5, 3.35, -2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "59cdaed7-fa89-4db7-bfd4-7e76b0d71cdb"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Arch Title"
+        },
+        "Text": {
+          "Color": [0.72, 0.48, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.6,
+          "Text": "Sound"
+        },
+        "Transform": {
+          "Position": [0, 5.15, 2.4],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "5a232826-3c40-4e13-90b9-f7612f5255d0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Arch About"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.17,
+          "Text": "Built-in sounds: footsteps and impacts for every physics material\n3D sound, pitch and the mixer's buses"
+        },
+        "Transform": {
+          "Position": [0, 3.45, 2.4],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "5f5a4886-6999-40b7-8006-51f007f182fc"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.2, 0.72, 0.35],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Effects Louder Cap"
+        },
+        "Transform": {
+          "Position": [0, 0, 0.02],
+          "Rotation": [89.98022, 0, 0],
+          "Scale": [0.22, 0.07, 0.22]
+        }
+      },
+      "id": "600f6e94-9c65-4fd7-afff-ee5eae6d4c29",
+      "parent": "cb897bc8-72b5-448d-82a8-977b85810702"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 3 Left Light"
+        },
+        "Transform": {
+          "Position": [-8.5, 3.35, -26],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "6213de74-dab9-4cdf-9a52-48e637fae8cd"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 4 Left Light"
+        },
+        "Transform": {
+          "Position": [-8.5, 3.35, -38],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "629fe3c6-5c26-4d98-905b-46adde935f3f"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 5"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 7,
+          "Top": {
+            "entity": "1846a971-2628-44ed-a068-13da1cfd07be"
+          }
+        },
+        "Transform": {
+          "Position": [0.75, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "642a3a7b-0da5-4685-95e6-8e041a250e0c"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 3 Left"
+        },
+        "Transform": {
+          "Position": [-8.5, 1.6, -26],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "65e9958d-ced4-48e0-8914-2349c9c75e44"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Effects Mute Plate"
+        },
+        "Transform": {
+          "Position": [0, 0, -0.03],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.38, 0.38, 0.04]
+        }
+      },
+      "id": "673fa515-2ce5-43ea-855b-71ef5b31da31",
+      "parent": "78e103b4-1bae-4bfc-8a2f-a35c1cc7d540"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 4 Right"
+        },
+        "Transform": {
+          "Position": [8.5, 1.6, -38],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "6857ff27-04b5-46b2-88d4-e02cf55a86ab"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 2 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "68cb3920-c667-4e8f-9a8d-4b1cff42f317",
+      "parent": "c2189fba-4a64-46f9-a53d-91e0b3c9cc88"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.31, 0.33, 0.38],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 4 Plate"
+        },
+        "Transform": {
+          "Position": [0, 0.01, -44],
+          "Rotation": [0, 0, 0],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "698020d9-c9cb-4107-8146-c7cd11ead14a"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 2 Left Light"
+        },
+        "Transform": {
+          "Position": [-8.5, 3.35, -14],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "6bb5364d-0021-472f-8cbe-a9494e7a111c"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 1 Board"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -3.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "6f35f5e8-4cf0-4867-9937-156cefbd1208"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Wood",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.6, 0.42, 0.26],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Wood"
+        },
+        "Transform": {
+          "Position": [-3.75, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "719a604f-87f3-40fe-987e-76e089a6cb98"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [0.3, 0.3, 0.1]
+        },
+        "MixerButton": {
+          "Bus": "Effects",
+          "Click": {
+            "asset": "Metal impact 1"
+          },
+          "Mute": false,
+          "Step": -0.25
+        },
+        "Name": {
+          "Name": "Effects Quieter"
+        },
+        "Transform": {
+          "Position": [-1, 1.5, -44.77],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "71f05d2c-1c09-4d5c-a130-520df4af181a"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 5 Right"
+        },
+        "Transform": {
+          "Position": [8.5, 1.6, -50],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "722fb856-44fe-425f-9b5b-87453b955110"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.34, 0.36, 0.41],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 5 Plate"
+        },
+        "Transform": {
+          "Position": [0, 0.01, -56],
+          "Rotation": [0, 0, 0],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "727c5f21-e024-43fc-b828-0b3676c3acfb"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Arch Left Trim"
+        },
+        "Transform": {
+          "Position": [-3.4, 2.2, 2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.74, 4, 0.2]
+        }
+      },
+      "id": "73efaee1-cb1b-4487-9c56-a677bb4289d7"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 4 Board"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -39.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "74ead5c6-b823-4163-a19f-7a3c05ff9edf"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "End Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.25,
+          "Text": "End of the line\nFile › New project… opens another showcase"
+        },
+        "Transform": {
+          "Position": [0, 2, -61.9],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "755b9a90-e793-437a-bcaf-e866e387db77"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Effects Louder Plate"
+        },
+        "Transform": {
+          "Position": [0, 0, -0.03],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.38, 0.38, 0.04]
+        }
+      },
+      "id": "76e89817-f2d2-4df5-b342-29ca2033f16c",
+      "parent": "cb897bc8-72b5-448d-82a8-977b85810702"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.34, 0.36, 0.41],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 1 Plate"
+        },
+        "Transform": {
+          "Position": [0, 0.01, -8],
+          "Rotation": [0, 0, 0],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "7742be3f-8a51-4362-a83b-16026425b268"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 6"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 9,
+          "Top": {
+            "entity": "35ff1c0e-3622-46dd-b620-26425f48ba61"
+          }
+        },
+        "Transform": {
+          "Position": [2.25, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "77645cba-e06c-4258-a26c-5e8dd2990fff"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 1 Right"
+        },
+        "Transform": {
+          "Position": [8.5, 1.6, -2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "777f17f1-da59-4886-a89a-2dd80966715f"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.31, 0.33, 0.38],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 2 Plate"
+        },
+        "Transform": {
+          "Position": [0, 0.01, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "77b2c7a4-31c8-4d70-a8cf-6e5fdbcb497d"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 1 Left"
+        },
+        "Transform": {
+          "Position": [-8.5, 1.6, -2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "78a67967-f038-40e8-a64b-b6f5371781fd"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [0.3, 0.3, 0.1]
+        },
+        "MixerButton": {
+          "Bus": "Effects",
+          "Click": {
+            "asset": "Metal impact 1"
+          },
+          "Mute": true,
+          "Step": 0
+        },
+        "Name": {
+          "Name": "Effects Mute"
+        },
+        "Transform": {
+          "Position": [0, 1.5, -44.77],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "78e103b4-1bae-4bfc-8a2f-a35c1cc7d540"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Wood",
+          "Size": [0.55, 0.55, 0.55]
+        },
+        "Name": {
+          "Name": "Wood Crate"
+        },
+        "Rigidbody": {
+          "AngularDamping": 0.05,
+          "AngularVelocity": [0, 0, 0],
+          "Bounciness": 0.1,
+          "Friction": 0.6,
+          "GravityScale": 1,
+          "Kinematic": false,
+          "LinearDamping": 0.05,
+          "Mass": 1,
+          "Velocity": [0, 0, 0]
+        },
+        "Transform": {
+          "Position": [0, 1.2, -57],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "7908d8c0-bdfb-4a5c-99f0-7a0510604740",
+      "network": {
+        "mode": "object",
+        "transfer": "takeover"
+      }
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.49993038, 0.06186542, 0.9221685],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 7 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "7abde3ff-8e8f-462b-bbbb-cbb83431251f",
+      "parent": "fe3e85ed-90f3-4069-b2cd-42fdc36be66f"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.56, 0.37, 0.22],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metronome Case"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.55, 0.9, 0.4]
+        }
+      },
+      "id": "7d096ad0-b5f0-41f7-bd58-b49eb2fcfd0c",
+      "parent": "127c6d3d-fb28-4726-ae98-a1ed008dd87e"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 3"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 4,
+          "Top": {
+            "entity": "a151f54c-ce92-4eaa-8096-eabc1eb4dbb6"
+          }
+        },
+        "Transform": {
+          "Position": [-2.25, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "7ecc2dbd-fae8-413c-bdd3-e8aa9453d8de"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 3 Right Light"
+        },
+        "Transform": {
+          "Position": [8.5, 3.35, -26],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 2 Right Light"
+        },
+        "Transform": {
+          "Position": [8.5, 3.35, -14],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "878f862f-2049-4f1d-afe6-29c995e69028"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Tile",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.75, 0.72, 0.68],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Tile"
+        },
+        "Transform": {
+          "Position": [3.75, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "883f82c0-b4c3-4e50-b996-752f3956974b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Glass Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Glass"
+        },
+        "Transform": {
+          "Position": [5.25, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "8d90e3e3-8f14-49f5-898e-605ca5bed792"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 5 Board"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -51.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "90caa16b-6ea1-4678-a51d-b38b21873f01"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 3 Post"
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -27.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "917ee70b-b094-4931-bbff-f3e8f78aa8a6"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 5 Left Light"
+        },
+        "Transform": {
+          "Position": [-8.5, 3.35, -50],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "9187b6c1-828c-4196-b318-5029b0ea49ae"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metronome Stand"
+        },
+        "Transform": {
+          "Position": [0, 0.5, -33],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.8, 1, 0.8]
+        }
+      },
+      "id": "94e1a478-89bf-4614-9d34-edbdae4cef1a"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Dirt Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Dirt"
+        },
+        "Transform": {
+          "Position": [-2.25, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "95feceec-ad96-464f-bc97-d5c52c20bf4c"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 5 Stripe"
+        },
+        "Transform": {
+          "Position": [-7.2, 3.16, -51.355],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 0.08, 0.01]
+        }
+      },
+      "id": "96588fe6-b7fb-45f1-a1eb-be002a54f27c"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.6, 0.85, 0.92],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Glass Crate Box"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.55, 0.55, 0.55]
+        }
+      },
+      "id": "9661190b-0b21-4322-aa7b-3abd4d4fbacf",
+      "parent": "0a5919f0-a189-4495-b246-93f4169bbef7"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.14647123, 0.980148, 0.39095408],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 4 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "9663fa5b-b638-41d7-8016-a2f0b4d55871",
+      "parent": "07b6c6ca-0487-4f49-9828-0c7bb30ca744"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Effects Quieter Plate"
+        },
+        "Transform": {
+          "Position": [0, 0, -0.03],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.38, 0.38, 0.04]
+        }
+      },
+      "id": "99b4568a-d896-4c93-804e-26dcb1e5bce9",
+      "parent": "71f05d2c-1c09-4d5c-a130-520df4af181a"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 1 How"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.14,
+          "Text": "Walk down each lane: its physics material\ndecides what your steps sound like"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -3.3000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "a03bf486-5ac7-4909-b5cf-95cfcb679d51"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Concrete",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.55, 0.55],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Concrete"
+        },
+        "Transform": {
+          "Position": [-6.75, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "a05e7249-4cde-48ec-8737-c66109e25d6e"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Wall Right"
+        },
+        "Transform": {
+          "Position": [9.2, 0.7, -27],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.4, 1.4, 70]
+        }
+      },
+      "id": "a0e6c61f-a6ea-4057-b385-1c18d0a2ab26"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.5000232, 0.9381569, 0.07785633],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 3 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "a151f54c-ce92-4eaa-8096-eabc1eb4dbb6",
+      "parent": "7ecc2dbd-fae8-413c-bdd3-e8aa9453d8de"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Mixer Desk"
+        },
+        "Transform": {
+          "Position": [0, 0.5, -44.6],
+          "Rotation": [0, 0, 0],
+          "Scale": [4, 1, 1]
+        }
+      },
+      "id": "a2e5b0b3-fdea-47d1-80b6-7673e0b2423b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Gravel Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Gravel"
+        },
+        "Transform": {
+          "Position": [0.75, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "a3b85ce9-adf6-42b4-993d-e7f1dc4422a0"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metronome Rod"
+        },
+        "Transform": {
+          "Position": [0, 0.3, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.03, 0.6, 0.02]
+        }
+      },
+      "id": "a74a49e9-55d6-4eea-869b-ff8e906b0a18",
+      "parent": "f6bf7bf2-a514-4860-b456-403b71375f9f"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Dirt",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.32, 0.22],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Dirt"
+        },
+        "Transform": {
+          "Position": [-2.25, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "a9971194-b419-4380-bdd1-8031c373d7e9"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Effects Louder Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "+"
+        },
+        "Transform": {
+          "Position": [1, 1.12, -44.77],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "ad39b861-343e-4caf-b28e-4ff00931e1aa"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.392, 0.259, 0.154],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Wood Crate Strap Across"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.077, 0.561, 0.561]
+        }
+      },
+      "id": "adadca50-b5b2-47aa-b45f-699c267e72a1",
+      "parent": "7908d8c0-bdfb-4a5c-99f0-7a0510604740"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 2 Board"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -15.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "ae08dcee-64ec-4628-b541-28ce15af05d6"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Effects Mute Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "mute"
+        },
+        "Transform": {
+          "Position": [0, 1.12, -44.77],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "af588576-2919-4fc6-b48e-9c47562ef3b4"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 6 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "b33ba515-e9d1-4563-8ade-af460edcc5d7",
+      "parent": "77645cba-e06c-4258-a26c-5e8dd2990fff"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Back Wall"
+        },
+        "Transform": {
+          "Position": [0, 0.7, 8.2],
+          "Rotation": [0, 0, 0],
+          "Scale": [18.8, 1.4, 0.4]
+        }
+      },
+      "id": "b4e01fa7-a203-4423-aa51-c11f7bc83578"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Arch Right"
+        },
+        "Transform": {
+          "Position": [3.4, 2.2, 2],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.7, 4.4, 0.7]
+        }
+      },
+      "id": "b5f70216-074c-42bb-a12c-f3bbcdc19c18"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Tile Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Tile"
+        },
+        "Transform": {
+          "Position": [3.75, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "b833a9f9-d2bc-4cf2-9546-1396ebdb2dd8"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Glass",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.6, 0.8, 0.88],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Glass"
+        },
+        "Transform": {
+          "Position": [5.25, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "b9c5bff3-8fc6-4159-8abc-969c60fc4f60"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.38, 0.24, 0.14],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Shelf"
+        },
+        "Transform": {
+          "Position": [0, 0.45, -57],
+          "Rotation": [0, 0, 0],
+          "Scale": [5, 0.9, 1.2]
+        }
+      },
+      "id": "be67f42a-7a2a-4b71-9d5e-fffa0ee4046d"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 2"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 2,
+          "Top": {
+            "entity": "061226fb-7880-4d84-a5b9-c006207d2d1e"
+          }
+        },
+        "Transform": {
+          "Position": [-3.75, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "c2189fba-4a64-46f9-a53d-91e0b3c9cc88"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42000002, 0.595, 0.644],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Glass Crate Strap"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.561, 0.077, 0.561]
+        }
+      },
+      "id": "c2c85c91-9ee7-4a7c-a1fb-761b104a939e",
+      "parent": "0a5919f0-a189-4495-b246-93f4169bbef7"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 3 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "c4989787-1368-4cf6-bb47-c5bd6149938b",
+      "parent": "7ecc2dbd-fae8-413c-bdd3-e8aa9453d8de"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 4 Stripe"
+        },
+        "Transform": {
+          "Position": [-7.2, 3.16, -39.355],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 0.08, 0.01]
+        }
+      },
+      "id": "c6f1e95c-3d6d-4add-b7b9-32c20b3e006e"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.62, 0.65, 0.7],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metronome Weight"
+        },
+        "Transform": {
+          "Position": [0, 0.42, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.09, 0.08, 0.03]
+        }
+      },
+      "id": "c7b45921-065c-48fa-8e1d-68877dc9ee27",
+      "parent": "f6bf7bf2-a514-4860-b456-403b71375f9f"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 4 How"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.14,
+          "Text": "Every sound plays on a bus: Effects, Music, Ambience, Voice\nTurn Effects down, mute it, and listen"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -39.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "c7d85e12-2275-4873-87fc-5bfbbf37ab73"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Arch Stripe"
+        },
+        "Transform": {
+          "Position": [0, 4.7, 2.36],
+          "Rotation": [0, 0, 0],
+          "Scale": [7.5, 0.12, 0.02]
+        }
+      },
+      "id": "c8724251-c7c4-4cf4-9398-4bbb83dd79e6"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.2, 0.21, 0.24],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Mixer Panel"
+        },
+        "Transform": {
+          "Position": [0, 1.6, -44.9],
+          "Rotation": [0, 0, 0],
+          "Scale": [4, 1.4, 0.15]
+        }
+      },
+      "id": "c93c6c86-ec32-4b83-b1c9-30d84c5e90aa"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 4 Left"
+        },
+        "Transform": {
+          "Position": [-8.5, 1.6, -38],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "c9be5b0e-53f4-489d-a53c-34a80c751a88"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [0.3, 0.3, 0.1]
+        },
+        "MixerButton": {
+          "Bus": "Effects",
+          "Click": {
+            "asset": "Metal impact 1"
+          },
+          "Mute": false,
+          "Step": 0.25
+        },
+        "Name": {
+          "Name": "Effects Louder"
+        },
+        "Transform": {
+          "Position": [1, 1.5, -44.77],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "cb897bc8-72b5-448d-82a8-977b85810702"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Concrete Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Concrete"
+        },
+        "Transform": {
+          "Position": [-6.75, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "d01c9ae3-259d-41d8-9fd5-b78a93d723df"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 5 How"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.14,
+          "Text": "Knock the crates off the shelf, or throw them:\nmetal, wood and glass each sound of their own"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -51.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "d0345ac6-313a-42cd-972c-1b8c400de183"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42000002, 0.595, 0.644],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Glass Crate Strap Across"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.077, 0.561, 0.561]
+        }
+      },
+      "id": "d86910c6-25e2-4800-b317-e51594de8005",
+      "parent": "0a5919f0-a189-4495-b246-93f4169bbef7"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 1"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 0,
+          "Top": {
+            "entity": "01db9200-01d2-4417-bf5f-caeec94a8e73"
+          }
+        },
+        "Transform": {
+          "Position": [-5.25, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "db8d6d32-f297-4efc-9035-d51d1c08db55"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.27, 0.29, 0.33],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Floor"
+        },
+        "Transform": {
+          "Position": [0, -0.5, -27],
+          "Rotation": [0, 0, 0],
+          "Scale": [18, 1, 70]
+        }
+      },
+      "id": "dbe3c9d1-eb00-4f23-91e1-e781071569ce"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.5, 0.4, 0.62],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Metronome Near"
+        },
+        "Transform": {
+          "Position": [0, 0.025, -33],
+          "Rotation": [0, 0, 0],
+          "Scale": [4, 0.01, 4]
+        }
+      },
+      "id": "dbe85592-202c-4d7e-8214-883a24c2ebfb"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 2 Title"
+        },
+        "Text": {
+          "Color": [0.72, 0.48, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.3,
+          "Text": "02  Notes"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -15.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "df0d620e-b62e-4f17-898b-390763ff0734"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Gravel",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.5, 0.48, 0.44],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Gravel"
+        },
+        "Transform": {
+          "Position": [0.75, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "e13949f7-e3cb-4b16-94b6-ad833c8e2ff8"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.56, 0.37, 0.22],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Wood Crate Box"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.55, 0.55, 0.55]
+        }
+      },
+      "id": "e14c578a-4ea5-46eb-ad36-0d93a212d2e5",
+      "parent": "7908d8c0-bdfb-4a5c-99f0-7a0510604740"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Spawn Point"
+        },
+        "SpawnPoint": {
+          "Tag": ""
+        },
+        "Transform": {
+          "Position": [0, 0, 5.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "e28f1677-cc72-4000-8e79-bf63a1bd92ed"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 4 Post"
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -39.4],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "e7e0ea3f-54a1-49e9-97f6-e11f84ce18e4"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.48, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 1 Stripe"
+        },
+        "Transform": {
+          "Position": [-7.2, 3.16, -3.355],
+          "Rotation": [0, 0, 0],
+          "Scale": [3, 0.08, 0.01]
+        }
+      },
+      "id": "e8fa06ae-8e4a-4627-a617-cb881e34b14a"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 2 Right"
+        },
+        "Transform": {
+          "Position": [8.5, 1.6, -14],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "e9420201-8312-489a-9f67-6fccf05f8790"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 1 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "e945e0c1-0d41-4686-b328-ebce44840aa3",
+      "parent": "db8d6d32-f297-4efc-9035-d51d1c08db55"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Glass Crate Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.18,
+          "Text": "Glass"
+        },
+        "Transform": {
+          "Position": [1.6, 1.75, -57],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "eb12dcba-dda5-4faf-828c-68db4559a883"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.34, 0.36, 0.41],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Station 3 Plate"
+        },
+        "Transform": {
+          "Position": [0, 0.01, -32],
+          "Rotation": [0, 0, 0],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "ebdac9b5-1c93-4c8e-945e-ddd59b294390"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 1 Title"
+        },
+        "Text": {
+          "Color": [0.72, 0.48, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.3,
+          "Text": "01  Footsteps"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -3.3000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f0edb869-808a-4e26-a327-e103ede35b9f"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Wall Left"
+        },
+        "Transform": {
+          "Position": [-9.2, 0.7, -27],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.4, 1.4, 70]
+        }
+      },
+      "id": "f1f1076c-4126-4438-b8ed-d0ad5a2508f1"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 8 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "f3c84ffe-2406-473f-b0ca-c6583bef225d",
+      "parent": "4e2486e3-daa2-483e-ba79-8b1f73660136"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 7 Base"
+        },
+        "Transform": {
+          "Position": [0, -0.47, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.35, 0.06, 1.35]
+        }
+      },
+      "id": "f3ec9788-72f1-4cc3-bd0c-a7be6ff09df1",
+      "parent": "fe3e85ed-90f3-4069-b2cd-42fdc36be66f"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.86, 0.74, 1],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 4 Right Light"
+        },
+        "Transform": {
+          "Position": [8.5, 3.35, -38],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.45, 0.45, 0.45]
+        }
+      },
+      "id": "f5403821-2ed9-49a7-ad4e-1284d156fb81"
+    },
+    {
+      "components": {
+        "CapsuleCollider": {
+          "Center": [0, 0, 0],
+          "Height": 1,
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Radius": 0.5
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lamp 2 Left"
+        },
+        "Transform": {
+          "Position": [-8.5, 1.6, -14],
+          "Rotation": [0, 0, 0],
+          "Scale": [0.22, 3.2, 0.22]
+        }
+      },
+      "id": "f5913faf-bc4c-4e20-94ac-929f6c7e1b52"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Metronome Arm"
+        },
+        "Transform": {
+          "Position": [0, -0.3, 0.23],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f6bf7bf2-a514-4860-b456-403b71375f9f",
+      "parent": "127c6d3d-fb28-4726-ae98-a1ed008dd87e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Wood Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Wood"
+        },
+        "Transform": {
+          "Position": [-3.75, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f7cfd286-e39b-4cdf-8263-79d1af3efd60"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Metronome Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.13,
+          "Text": "Full volume inside the circle (Min distance 2 m)"
+        },
+        "Transform": {
+          "Position": [0, 0.1, -30.7],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f7de89b0-7be6-409a-bd94-6b12f28dff5d"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Lane Plastic Text"
+        },
+        "Text": {
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.16,
+          "Text": "Plastic"
+        },
+        "Transform": {
+          "Position": [6.75, 0.25, -3.8000002],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f85fdf0f-050a-4db8-8350-16391433e479"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Plastic",
+          "Size": [1, 1, 1]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.85, 0.35, 0.3],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Lane Plastic"
+        },
+        "Transform": {
+          "Position": [6.75, 0.03, -8.5],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.4, 0.06, 9]
+        }
+      },
+      "id": "f9619f48-825e-408b-8809-0915250d5428"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Metal",
+          "Size": [0.55, 0.55, 0.55]
+        },
+        "Name": {
+          "Name": "Metal Crate"
+        },
+        "Rigidbody": {
+          "AngularDamping": 0.05,
+          "AngularVelocity": [0, 0, 0],
+          "Bounciness": 0.1,
+          "Friction": 0.6,
+          "GravityScale": 1,
+          "Kinematic": false,
+          "LinearDamping": 0.05,
+          "Mass": 1,
+          "Velocity": [0, 0, 0]
+        },
+        "Transform": {
+          "Position": [-1.6, 1.2, -57],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "fa546262-09e5-495a-8bbe-42cf220ddf67",
+      "network": {
+        "mode": "object",
+        "transfer": "takeover"
+      }
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Station 3 Title"
+        },
+        "Text": {
+          "Color": [0.72, 0.48, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.3,
+          "Text": "03  3D sound"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -27.3],
+          "Rotation": [0, 180, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "fda85f1a-ced7-4030-a3da-d3ab0831e2c5"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0, 0],
+          "IsTrigger": true,
+          "PhysicsMaterial": "Default",
+          "Size": [1.3, 1, 1.3]
+        },
+        "Name": {
+          "Name": "Note 7"
+        },
+        "NotePad": {
+          "Note": {
+            "asset": "Metal impact 1"
+          },
+          "Semitones": 11,
+          "Top": {
+            "entity": "7abde3ff-8e8f-462b-bbbb-cbb83431251f"
+          }
+        },
+        "Transform": {
+          "Position": [3.75, 0.5, -20],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "fe3e85ed-90f3-4069-b2cd-42fdc36be66f"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.853496, 0.019839019, 0.60909116],
+          "Visible": true
+        },
+        "Name": {
+          "Name": "Note 8 Top"
+        },
+        "Transform": {
+          "Position": [0, -0.43, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1.15, 0.06, 1.15]
+        }
+      },
+      "id": "ff71d669-2b30-464e-961f-0f3ed2b78c0e",
+      "parent": "4e2486e3-daa2-483e-ba79-8b1f73660136"
+    }
+  ]
+}

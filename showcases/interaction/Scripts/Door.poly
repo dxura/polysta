@@ -1,0 +1,140 @@
+using Polysta;
+
+/// A door on a box. E swings it open away from whoever pressed, E again shuts it, and walking into it shut pushes
+/// it open away from the walker. A Button can lock it (it's an ISwitchable).
+/// Its network mode is `object`, so the server swings it and every player sees it swing. Its sounds play on every
+/// machine: each one hears the `[Sync]` fields change, not the press.
+public class Door : Component, IPressable, ICollisionListener, ISwitchable
+{
+    public float OpenAngle = 90;
+    public float Speed = 240;                      // degrees a second
+    /// Where it turns about, in its own space: -0.5 on X is its left edge.
+    public Vector3 Hinge = new Vector3(-0.5, 0, 0);
+    /// How fast a player must walk into it to push it open (metres a second); 0 for never.
+    public float PushSpeed = 1;
+
+    [Header("Sounds")]
+    public SoundAsset? OpenSound;
+    public SoundAsset? ShutSound;
+    public SoundAsset? LockSound;
+
+    /// The angle it swings to (0 is shut), and whether it's locked: only the server writes them.
+    [Sync(SyncFlags.FromHost)] public float Target;
+    [Sync(SyncFlags.FromHost)] public bool Locked;
+
+    float angle;
+    Vector3 shutAt;
+    Quaternion shutRotation;
+    float heardTarget;
+    bool heardLocked;
+
+    public bool IsOpen => Target != 0;
+
+    protected override void OnStart()
+    {
+        shutAt = Transform.Position;
+        shutRotation = Transform.Rotation;
+        heardTarget = Target;
+        heardLocked = Locked;
+    }
+
+    // ---- Pressing (on the presser's machine)
+
+    public bool CanPress(IPressable.Event e) => !Locked;
+
+    public bool Press(IPressable.Event e)
+    {
+        Toggle(e.Source.EyePosition);
+        return true;
+    }
+
+    /// Shown over it; greyed out while locked.
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e)
+    {
+        if (Locked)
+        {
+            return new IPressable.Tooltip("Door", "lock", "Locked", false);
+        }
+        return new IPressable.Tooltip("Door", "door_front", IsOpen ? "Close" : "Open");
+    }
+
+    // ---- Walking into it (on the walker's machine)
+
+    public void OnCollisionStart(Collision collision)
+    {
+        if (IsOpen || Locked || PushSpeed <= 0 || collision.Speed < PushSpeed || collision.Other == null)
+        {
+            return;
+        }
+        if (collision.Other.GetComponent<PlayerController>() != null)
+        {
+            OpenFrom(collision.Other.Transform.Position);
+        }
+    }
+
+    // ---- On the server
+
+    [Rpc.Host]
+    void Toggle(Vector3 from)
+    {
+        if (!Locked)
+        {
+            Target = IsOpen ? 0 : AwayFrom(from);
+        }
+    }
+
+    [Rpc.Host]
+    void OpenFrom(Vector3 from)
+    {
+        if (!IsOpen && !Locked)
+        {
+            Target = AwayFrom(from);
+        }
+    }
+
+    /// A Button locks it shut, or unlocks it.
+    public void Switch()
+    {
+        Locked = !Locked;
+        if (Locked)
+        {
+            Target = 0;
+        }
+    }
+
+    /// The way to swing so it goes away from `from`.
+    float AwayFrom(Vector3 from)
+    {
+        Vector3 front = shutRotation * Vector3.Forward;
+        return Vector3.Dot(front, from - HingePosition) > 0 ? -OpenAngle : OpenAngle;
+    }
+
+    Vector3 Scaled => new Vector3(Hinge.X * Transform.Scale.X, Hinge.Y * Transform.Scale.Y, Hinge.Z * Transform.Scale.Z);
+
+    Vector3 HingePosition => shutAt + shutRotation * Scaled;
+
+    protected override void OnUpdate(float dt)
+    {
+        // Every machine: what changed is heard where the door is.
+        if (Target != heardTarget)
+        {
+            Sound.Play(Target != 0 ? OpenSound : ShutSound, new PlayOptions { Position = HingePosition, Volume = 0.8 });
+            heardTarget = Target;
+        }
+        if (Locked != heardLocked)
+        {
+            Sound.Play(LockSound, new PlayOptions { Position = HingePosition, Pitch = Locked ? 0.8 : 1.2 });
+            heardLocked = Locked;
+        }
+
+        // Where it has the say, it turns towards its target about its hinge.
+        if (IsProxy)
+        {
+            return;
+        }
+        angle = Mathf.MoveTowards(angle, Target, Speed * dt);
+        Quaternion turned = shutRotation * Quaternion.Euler(0, angle, 0);
+        Transform.Rotation = turned;
+        Transform.Position = HingePosition - turned * Scaled;
+    }
+}

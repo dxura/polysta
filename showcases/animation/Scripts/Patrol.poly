@@ -1,0 +1,84 @@
+using Polysta;
+
+/// Walks between two points and waits a moment at each: the script moves the entity and turns it, and tells the
+/// animator what to play (`Walk_F` while it goes, `Idle` while it waits), fading between them.
+public class Patrol : Component
+{
+    public Entity? From;
+    public Entity? To;
+    public float Speed = 1.6;                      // metres a second: about a walk
+    public float Wait = 2;
+
+    Animator? animator;
+    bool going = true;
+    TimeSince waited = 0;
+    bool waiting = true;
+
+    protected override void OnStart()
+    {
+        animator = GetComponentInChildren<Animator>();
+        if (animator != null)
+        {
+            animator.Play("Idle");
+        }
+        yaw = Transform.Euler.Y;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (From == null || To == null)
+        {
+            return;
+        }
+        Vector3 target = going ? To.Transform.Position : From.Transform.Position;
+        Vector3 here = Transform.Position;
+        Vector3 to = new Vector3(target.X - here.X, 0, target.Z - here.Z);
+        if (waiting)
+        {
+            if (waited > Wait)
+            {
+                waiting = false;
+                if (animator != null)
+                {
+                    animator.Play("Walk_F", 0.3);
+                }
+            }
+            return;
+        }
+        if (to.Length < 0.05)
+        {
+            going = !going;
+            waiting = true;
+            waited = 0;
+            if (animator != null)
+            {
+                animator.Play("Idle", 0.4);
+            }
+            return;
+        }
+        // Turn to face the way, then step along it.
+        yaw = Turn(yaw, Yaw(to), 360 * dt);
+        Transform.Euler = new Vector3(0, yaw, 0);
+        Transform.Position = Vector3.MoveTowards(here, new Vector3(target.X, here.Y, target.Z), Speed * dt);
+    }
+
+    float yaw;
+
+    /// The angle about Y (degrees) that faces a way: forward is -Z.
+    public static float Yaw(Vector3 way) => Mathf.Atan2(-way.X, -way.Z) * 57.29578;
+
+    /// From one angle toward another the short way round, at most `step` degrees.
+    public static float Turn(float from, float to, float step)
+    {
+        float apart = to - from;
+        while (apart > 180)
+        {
+            apart -= 360;
+        }
+        while (apart < -180)
+        {
+            apart += 360;
+        }
+        return from + Mathf.Clamp(apart, -step, step);
+    }
+}

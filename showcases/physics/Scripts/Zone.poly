@@ -1,0 +1,34 @@
+using Polysta;
+
+/// A trigger that counts what is in it, and shows the count on its Label. A chime rises with each that comes in.
+public class Zone : Component, ITriggerListener
+{
+    public TextComponent? Label;
+    public string Title = "Zone";
+    public SoundAsset? Enter;
+
+    int inside;
+
+    protected override void OnStart()
+    {
+        Show();
+    }
+
+    public void OnTriggerEnter(Entity other)
+    {
+        inside++;
+        Show();
+        Sound.Play(Enter, new PlayOptions { Position = Transform.Position, Pitch = 1 + Mathf.Min((float)inside, 8) * 0.08 });
+    }
+
+    public void OnTriggerExit(Entity other)
+    {
+        inside--;
+        Show();
+    }
+
+    void Show()
+    {
+        Label?.SetText(Title + "\n" + inside + " inside");
+    }
+}

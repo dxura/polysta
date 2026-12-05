@@ -1,0 +1,37 @@
+using Polysta;
+
+/// A medkit on the wall: E heals whoever pressed it. It can't be pressed at full health, and the hint says so.
+public class Medkit : Component, IPressable
+{
+    public float Amount = 50;
+    public SoundAsset? Heal;
+
+    public bool CanPress(IPressable.Event e)
+    {
+        HealthComponent? health = e.Source.Entity.GetComponent<HealthComponent>();
+        return health != null && health.IsAlive && health.Value < health.Max;
+    }
+
+    public bool Press(IPressable.Event e)
+    {
+        Sound.Play(Heal, new PlayOptions { Position = Transform.Position, Pitch = 1.5 });
+        Mend(e.Source.Entity);
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e)
+    {
+        bool can = CanPress(e);
+        return new IPressable.Tooltip("Medkit", "medical_services", can ? "Heal " + Mathf.Round(Amount) : "Full health", can);
+    }
+
+    [Rpc.Host]
+    void Mend(Entity player)
+    {
+        HealthComponent? health = player.GetComponent<HealthComponent>();
+        if (health != null)
+        {
+            health.Heal(Amount);
+        }
+    }
+}

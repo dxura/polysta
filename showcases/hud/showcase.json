@@ -1,0 +1,6 @@
+{
+  "title": "HUD",
+  "description": "Labels, a race clock, coins",
+  "icon": "dashboard",
+  "order": 6
+}

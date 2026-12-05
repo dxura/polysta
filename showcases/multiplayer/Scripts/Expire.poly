@@ -1,0 +1,23 @@
+using Polysta;
+
+/// On a spawned crate: the server takes it away after a while, so the floor doesn't fill up. What the server destroys
+/// goes from every machine.
+public class Expire : Component
+{
+    public float Lifetime = 30;
+
+    TimeSince born;
+
+    protected override void OnStart()
+    {
+        born = 0;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Networking.IsHost && born > Lifetime)
+        {
+            Entity.Destroy();
+        }
+    }
+}

@@ -1,0 +1,19 @@
+using Polysta;
+
+/// A gate of the time trial: a trigger that tells its Race when the player who plays here goes through.
+public class Checkpoint : Component, ITriggerListener
+{
+    public Race? Race;
+    /// 0 for the start and finish line, then 1, 2, 3 in order.
+    public int Index;
+
+    public void OnTriggerEnter(Entity other)
+    {
+        PlayerController? player = other.GetComponent<PlayerController>();
+        // Only for the player this machine plays: the others are someone else's (`IsProxy`).
+        if (player != null && !player.IsProxy)
+        {
+            Race?.Reached(Index);
+        }
+    }
+}

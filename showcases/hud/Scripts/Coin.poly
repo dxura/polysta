@@ -1,0 +1,56 @@
+using Polysta;
+
+/// A coin to pick up by walking through it: it spins (the built-in Spin behaviour), bobs, and when the player who
+/// plays here touches it, it's counted (a static, shared by every coin) and hidden for a while. Each player collects
+/// their own.
+public class Coin : Component, ITriggerListener
+{
+    public Entity? Body;
+    public float Back = 20;                        // seconds until it shows again
+    public SoundAsset? Pickup;
+
+    /// How many have been picked up, and how many there are: every coin's.
+    public static int Collected;
+    public static int Total;
+
+    Vector3 rest;
+    bool taken;
+    TimeSince takenAt;
+
+    protected override void OnStart()
+    {
+        Total++;
+        if (Body != null)
+        {
+            rest = Body.Transform.Position;
+        }
+    }
+
+    public void OnTriggerEnter(Entity other)
+    {
+        PlayerController? player = other.GetComponent<PlayerController>();
+        if (taken || player == null || player.IsProxy)
+        {
+            return;
+        }
+        taken = true;
+        takenAt = 0;
+        Collected++;
+        Sound.Play(Pickup, new PlayOptions { Pitch = 1.8 + (float)(Collected % 5) * 0.1, Volume = 0.7 });
+        Body!.Enabled = false;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Body == null)
+        {
+            return;
+        }
+        if (taken && takenAt > Back)
+        {
+            taken = false;
+            Body.Enabled = true;
+        }
+        Body.Transform.Position = rest + Vector3.Up * (Mathf.Sin(Time.Elapsed * 2.5 + rest.X) * 0.12);
+    }
+}

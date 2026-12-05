@@ -1,0 +1,48 @@
+using Polysta;
+
+/// A speaker on a post that ticks on every beat, through the Sound point on its entity (`GetComponent<SoundPoint>()`):
+/// a 3D sound, full up to its Min distance and fading out to its Max, and heard from its side as you turn. Its arm
+/// swings with the beat. E stops and starts it, for this player.
+public class Metronome : Component, IPressable
+{
+    public float Tempo = 100;                      // beats a minute
+    public Entity? Arm;
+
+    SoundPoint? speaker;
+    TimeSince beat;
+    bool running = true;
+    int count;
+
+    protected override void OnStart()
+    {
+        speaker = GetComponent<SoundPoint>();
+    }
+
+    public bool Press(IPressable.Event e)
+    {
+        running = !running;
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Metronome", "timer", running ? "Stop" : "Start");
+
+    protected override void OnUpdate(float dt)
+    {
+        float period = 60 / Mathf.Max(Tempo, 1);
+        if (running && beat > period)
+        {
+            beat = 0;
+            count++;
+            if (speaker != null)
+            {
+                speaker.Play();
+            }
+        }
+        if (Arm != null)
+        {
+            float phase = running ? beat / period : 0.5;
+            float side = count % 2 == 0 ? 1 : -1;
+            Arm.Transform.Euler = new Vector3(0, 0, side * (30 - phase * 60));
+        }
+    }
+}

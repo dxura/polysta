@@ -1,0 +1,73 @@
+using Polysta;
+
+/// A board of who's playing: each connection's number, name and ping (`Networking.GetConnection`), rewritten every
+/// frame on every machine. On the server it hears who comes and goes (`INetworkListener`) and tells everyone, which
+/// shows on the HUD for a few seconds.
+public class Lobby : Component, INetworkListener
+{
+    public TextComponent? Board;
+    public SoundAsset? Joined;
+
+    [Sync(SyncFlags.FromHost)] public string News = "";
+    [Sync(SyncFlags.FromHost)] public int Arrivals;
+
+    int heard;
+    TimeSince shown = 10;
+
+    public void OnConnected(Connection connection)
+    {
+        Log.Info(connection.Name + " is joining");
+    }
+
+    public void OnActive(Connection connection)
+    {
+        News = connection.Name + " joined";
+        Arrivals++;
+    }
+
+    public void OnDisconnected(Connection connection)
+    {
+        News = connection.Name + " left";
+        Arrivals++;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Board != null)
+        {
+            string text = "Playing now\n";
+            int count = Networking.ConnectionCount;
+            for (int i = 0; i < count; i++)
+            {
+                Connection? who = Networking.GetConnection(i);
+                if (who == null)
+                {
+                    continue;
+                }
+                text = text + "\n#" + who.Id + "  " + who.Name + (who.IsHost ? "  (server)" : "") + (who == Connection.Local ? "  ← you" : "");
+            }
+            if (count == 0)
+            {
+                text = text + "\nJust you, offline";
+            }
+            text = text + "\n\nYour ping: " + Mathf.Round(Connection.Local.Ping) + " ms";
+            Board.SetText(text);
+        }
+
+        // Every machine: a change of the news shows for a while.
+        if (Arrivals != heard)
+        {
+            heard = Arrivals;
+            shown = 0;
+            Sound.Play(Joined, new PlayOptions { Pitch = 1.6, Volume = 0.6 });
+        }
+        if (shown < 4 && News != "")
+        {
+            float fade = 1 - Mathf.Clamp01((shown - 3) / 1);
+            Vector2 size = Hud.MeasureText(News, 28);
+            float x = Hud.Width / 2;
+            Hud.DrawRect(x - size.X / 2 - 24, 40, size.X + 48, size.Y + 24, new Color(0.05, 0.4, 0.38, 0.85 * fade), 14);
+            Hud.DrawText(News, x, 52, new Color(1, 1, 1, fade), 28, 0.5, 0);
+        }
+    }
+}

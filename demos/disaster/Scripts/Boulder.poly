@@ -1,0 +1,116 @@
+using Polysta;
+
+/// A boulder rolling across the town. The one parked below the map is the template; clones roll the
+/// way the DisasterManager aims them, shove loose props aside and shatter on buildings.
+public class Boulder : Component
+{
+    public SoundAsset SmashSound;
+    [Range(2, 30)] public float Speed = 11;
+    [Range(0.5, 4)] public float Radius = 1.3;
+    [Range(0, 100)] public float Damage = 45;
+
+    bool active;
+    Vector3 direction;
+    Vector3 axis;
+    float rolled;
+    float travelled;
+    TimeSince lastHit = 5;
+    TimeSince lastDust = 0;
+
+    protected override void OnStart()
+    {
+        active = Transform.Position.Y > -50;
+        DisasterManager game = DisasterManager.Instance;
+        if (!active || game == null)
+        {
+            return;
+        }
+        direction = game.NextBoulderDirection;
+        axis = Vector3.Cross(direction, Vector3.Up).Normalized;
+        Speed = Speed * Random.Float(0.85, 1.2);
+    }
+
+    protected override void OnFixedUpdate()
+    {
+        if (!active)
+        {
+            return;
+        }
+
+        float dt = Time.FixedDelta;
+        DisasterManager game = DisasterManager.Instance;
+        Vector3 at = Transform.Position;
+        float step = Speed * dt;
+
+        SceneTraceResult ahead = Scene.Trace.Ray(at, at + direction * (Radius + step + 0.2)).IgnoreEntityHierarchy(Entity).WithoutPlayers().Run();
+        if (ahead.Hit && ahead.Entity != null)
+        {
+            Prop prop = ahead.Entity.GetComponent<Prop>();
+            Rigidbody body = ahead.Entity.GetComponent<Rigidbody>();
+            if (prop != null && prop.Loose && body != null)
+            {
+                body.AddVelocity(direction * Speed * 0.8 + Vector3.Up * 4);
+            }
+            else if (prop != null && prop.Breakable && !prop.IsBroken && Speed > 5)
+            {
+                // Ploughs through walls, slowing down.
+                prop.Break(direction * Speed * 0.9 + Vector3.Up * 4 + Random.VectorInSphere(2));
+                Speed = Speed * 0.88;
+            }
+            else if (prop != null && prop.IsBroken)
+            {
+                prop.Break(direction * Speed * 0.6 + Vector3.Up * 3);
+            }
+            else
+            {
+                Smash();
+                return;
+            }
+        }
+
+        Transform.Position = at + direction * step;
+        travelled = travelled + step;
+        rolled = rolled - step / Radius * Mathf.Rad2Deg;
+        Transform.Rotation = Quaternion.AngleAxis(rolled, axis);
+
+        if (game != null && lastDust > 0.12)
+        {
+            lastDust = 0;
+            game.Spawn(game.DustFx, new Vector3(at.X, 0.3, at.Z) - direction * Radius);
+        }
+
+        PlayerController player = PlayerController.Local;
+        if (player != null && game != null && lastHit > 1)
+        {
+            Vector3 off = player.Transform.Position + Vector3.Up - at;
+            if (off.Length < Radius + 0.7)
+            {
+                lastHit = 0;
+                game.HurtPlayer(Damage, "Flattened by a boulder!");
+                player.Punch(direction * 12 + Vector3.Up * 6);
+            }
+        }
+
+        if (travelled > 140)
+        {
+            Entity.Destroy();
+        }
+    }
+
+    void Smash()
+    {
+        active = false;
+        Vector3 at = Transform.Position;
+        Sound.Play(SmashSound, new PlayOptions { Position = at, MaxDistance = 70, Pitch = Random.Float(0.6, 0.8) });
+        DisasterManager game = DisasterManager.Instance;
+        if (game != null)
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                game.Spawn(game.DebrisFx, at + Random.VectorInSphere(Radius));
+            }
+            game.Spawn(game.DustFx, at);
+        }
+        Entity.Destroy();
+    }
+}

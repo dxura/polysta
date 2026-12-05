@@ -1,0 +1,33 @@
+using Polysta;
+
+/// A trigger that throws up what comes into it: players (`PlayerController.Punch`, where each is played) and bodies
+/// (on the server, which simulates them). Every machine is told of the trigger; each acts on what it moves, and each
+/// plays the sound itself.
+public class JumpPad : Component, ITriggerListener
+{
+    public float Strength = 12;                    // metres a second, upwards
+    public SoundAsset? Launch;
+
+    public void OnTriggerEnter(Entity other)
+    {
+        PlayerController? player = other.GetComponent<PlayerController>();
+        Rigidbody? body = other.GetComponent<Rigidbody>();
+        if (player == null && body == null)
+        {
+            return;
+        }
+        Sound.Play(Launch, new PlayOptions { Position = Transform.Position, Pitch = Random.Float(1.6, 1.8), Volume = 0.8 });
+        if (player != null)
+        {
+            if (!player.IsProxy)
+            {
+                player.Punch(new Vector3(0, Strength, 0));
+            }
+            return;
+        }
+        if (Networking.IsHost)
+        {
+            body!.Velocity = new Vector3(body.Velocity.X, Strength, body.Velocity.Z);
+        }
+    }
+}

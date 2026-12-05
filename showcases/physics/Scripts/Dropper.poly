@@ -1,0 +1,55 @@
+using Polysta;
+
+/// A lever that lifts three blocks up and lets them fall together: one that doesn't bounce, one that does a little
+/// and one that does a lot (each Rigidbody's Bounciness). The server moves them, since it owns them.
+public class Dropper : Component, IPressable
+{
+    public Entity? First;
+    public Entity? Second;
+    public Entity? Third;
+    public float Height = 4;
+    public SoundAsset? Click;
+
+    Vector3 first;
+    Vector3 second;
+    Vector3 third;
+
+    protected override void OnStart()
+    {
+        first = First == null ? Vector3.Zero : First.Transform.Position;
+        second = Second == null ? Vector3.Zero : Second.Transform.Position;
+        third = Third == null ? Vector3.Zero : Third.Transform.Position;
+    }
+
+    public bool Press(IPressable.Event e)
+    {
+        Sound.Play(Click, new PlayOptions { Position = Transform.Position, Pitch = 1.4 });
+        Drop();
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Drop test", "arrow_downward", "Drop them");
+
+    [Rpc.Host]
+    void Drop()
+    {
+        Lift(First, first);
+        Lift(Second, second);
+        Lift(Third, third);
+    }
+
+    void Lift(Entity? block, Vector3 rest)
+    {
+        if (block == null)
+        {
+            return;
+        }
+        block.Transform.Position = rest + new Vector3(0, Height, 0);
+        block.Transform.Rotation = Quaternion.Identity;
+        Rigidbody? body = block.GetComponent<Rigidbody>();
+        if (body != null)
+        {
+            body.Velocity = Vector3.Zero;
+        }
+    }
+}

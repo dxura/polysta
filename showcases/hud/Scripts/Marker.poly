@@ -1,0 +1,41 @@
+using Polysta;
+
+/// A label over its entity on the HUD, as names over heads are drawn: where it is on the screen (`Hud.ToScreen`),
+/// only while it's in front of the camera (`Hud.InFront`), with how far away it is. Closer, it's bigger; looked at,
+/// it lights up.
+public class Marker : Component
+{
+    public string Title = "Target";
+    public Color Tint = new Color(1, 0.8, 0.3);
+    public float Height = 1.4;                     // metres over the entity
+
+    protected override void OnUpdate(float dt)
+    {
+        PlayerController? me = PlayerController.Local;
+        Vector3 at = Transform.Position + Vector3.Up * Height;
+        if (me == null || !Hud.InFront(at))
+        {
+            return;
+        }
+        float away = Vector3.Distance(me.EyePosition, at);
+        if (away > 40)
+        {
+            return;
+        }
+        // Looked at: the eyes' ray passes close by.
+        Ray eyes = me.EyeRay;
+        Vector3 along = eyes.Project(Vector3.Dot(at - eyes.Position, eyes.Forward));
+        bool aimed = Vector3.Distance(along, at) < 0.8;
+
+        Vector2 spot = Hud.ToScreen(at);
+        float size = Mathf.Clamp(36 - away, 16, 30);
+        string text = Title + "  " + Mathf.Round(away) + " m";
+        Vector2 measured = Hud.MeasureText(text, size);
+        float pad = 10;
+        Color back = aimed ? new Color(Tint.R, Tint.G, Tint.B, 0.9) : new Color(0.06, 0.07, 0.09, 0.7);
+        Hud.DrawRect(spot.X - measured.X / 2 - pad, spot.Y - measured.Y - pad * 2, measured.X + pad * 2, measured.Y + pad, back, 8);
+        Hud.DrawText(text, spot.X, spot.Y - pad * 1.5, aimed ? new Color(0.05, 0.05, 0.06) : Color.White, size, 0.5, 1);
+        // A pointer down to it.
+        Hud.DrawCircle(spot.X, spot.Y - pad * 0.5, 4, aimed ? Tint : Color.White);
+    }
+}

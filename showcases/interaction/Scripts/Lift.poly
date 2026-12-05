@@ -1,0 +1,36 @@
+using Polysta;
+
+/// A platform a Crank raises while it's held, and that sinks back when it's let go. It clanks as it starts and stops,
+/// on every machine.
+public class Lift : Component
+{
+    public float Height = 4;
+    public float Speed = 1.5;                      // metres a second
+    public SoundAsset? Clank;
+
+    [Sync(SyncFlags.FromHost)] public bool Rising;
+
+    Vector3 bottom;
+    float height;
+    bool heard;
+
+    protected override void OnStart()
+    {
+        bottom = Transform.Position;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Rising != heard)
+        {
+            heard = Rising;
+            Sound.Play(Clank, new PlayOptions { Follow = Entity, Pitch = Rising ? 0.9 : 0.7 });
+        }
+        if (IsProxy)
+        {
+            return;
+        }
+        height = Mathf.MoveTowards(height, Rising ? Height : 0, Speed * dt);
+        Transform.Position = bottom + new Vector3(0, height, 0);
+    }
+}

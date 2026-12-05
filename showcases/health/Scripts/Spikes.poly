@@ -1,0 +1,27 @@
+using Polysta;
+
+/// A trigger that hurts each player who steps in (on the server) and throws them back up (where they are played).
+public class Spikes : Component, ITriggerListener
+{
+    public float Damage = 25;
+    public float Bounce = 7;
+    public SoundAsset? Stab;
+
+    public void OnTriggerEnter(Entity other)
+    {
+        PlayerController? player = other.GetComponent<PlayerController>();
+        if (player == null)
+        {
+            return;
+        }
+        Sound.Play(Stab, new PlayOptions { Position = other.Transform.Position, Pitch = Random.Float(0.9, 1.1) });
+        if (Networking.IsHost)
+        {
+            other.TakeDamage(Damage, Entity);
+        }
+        if (!player.IsProxy)
+        {
+            player.Punch(new Vector3(0, Bounce, 0));
+        }
+    }
+}

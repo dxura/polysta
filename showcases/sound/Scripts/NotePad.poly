@@ -1,0 +1,44 @@
+using Polysta;
+
+/// A pad on the floor that plays a note when a player steps on it: one sound, pitched (`PlayOptions.Pitch`: 2 is an
+/// octave up). A row of them is a scale. It bobs down as it plays. Each machine hears its own trigger, so everyone
+/// hears everyone's steps without anything being sent.
+public class NotePad : Component, ITriggerListener
+{
+    public SoundAsset? Note;
+    /// Semitones above the sound as recorded: 0, 2, 4, 5, 7, 9, 11, 12 is a major scale.
+    public float Semitones = 0;
+    public Entity? Top;
+
+    TimeSince played = 10;
+    Vector3 rest;
+
+    protected override void OnStart()
+    {
+        if (Top != null)
+        {
+            rest = Top.Transform.Position;
+        }
+    }
+
+    public void OnTriggerEnter(Entity other)
+    {
+        if (other.GetComponent<PlayerController>() == null && other.GetComponent<Rigidbody>() == null)
+        {
+            return;
+        }
+        played = 0;
+        Sound.Play(Note, new PlayOptions { Position = Transform.Position, Pitch = Mathf.Pow(2, Semitones / 12), MinDistance = 4 });
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Top == null)
+        {
+            return;
+        }
+        float t = played;
+        float dip = t < 0.3 ? Mathf.Sin(t / 0.3 * 3.14159) * 0.06 : 0;
+        Top.Transform.Position = rest - new Vector3(0, dip, 0);
+    }
+}

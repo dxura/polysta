@@ -1,0 +1,21 @@
+using Polysta;
+
+/// Plays one clip on the humanoid under it, looping: the animation library's clips play on any humanoid, retargeted
+/// (`Animator.Play`). Its Label says which.
+public class Pose : Component
+{
+    public string Clip = "Idle";
+    public float Speed = 1;
+    public TextComponent? Label;
+
+    protected override void OnStart()
+    {
+        Animator? body = GetComponentInChildren<Animator>();
+        bool found = body != null && body.Play(Clip, 0, Speed, true);
+        if (!found)
+        {
+            Log.Warn(Entity.Name + ": no clip " + Clip);
+        }
+        Label?.SetText(Clip);
+    }
+}

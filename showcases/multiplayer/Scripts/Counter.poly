@@ -1,0 +1,39 @@
+using Polysta;
+
+/// A counter everyone shares. E asks the server to add one (`[Rpc.Host]`); the server writes the count and who pressed
+/// last (`[Sync(SyncFlags.FromHost)]`, which only it can write) and every machine shows what it's sent.
+public class Counter : Component, IPressable
+{
+    public TextComponent? Label;
+    public SoundAsset? Click;
+
+    [Sync(SyncFlags.FromHost)] public int Count;
+    [Sync(SyncFlags.FromHost)] public string Last = "";
+
+    int heard;
+
+    public bool Press(IPressable.Event e)
+    {
+        Add();
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Counter", "add_circle", "Add one");
+
+    [Rpc.Host]
+    void Add()
+    {
+        Count++;
+        Last = Rpc.Caller.Name;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Count != heard)
+        {
+            heard = Count;
+            Sound.Play(Click, new PlayOptions { Position = Transform.Position, Pitch = 1.2 + (float)(Count % 8) * 0.05 });
+        }
+        Label?.SetText("" + Count + (Last == "" ? "\nPress E" : "\nlast: " + Last));
+    }
+}

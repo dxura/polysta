@@ -1,0 +1,94 @@
+using Polysta;
+
+/// A falling meteor. The one parked below the map is the template the DisasterManager clones; clones
+/// above it streak down along the shower's angle, mark where they'll land, and burst on what they hit.
+public class Meteor : Component
+{
+    public SoundAsset ImpactSound;
+    [Range(1, 10)] public float BlastRadius = 3;
+    [Range(0, 100)] public float Damage = 70;
+    [Range(5, 80)] public float Speed = 30;
+
+    bool active;
+    Vector3 velocity;
+    Entity marker;
+    TimeSince lastEmber = 0;
+
+    protected override void OnStart()
+    {
+        active = Transform.Position.Y > -50;
+        DisasterManager game = DisasterManager.Instance;
+        if (!active || game == null)
+        {
+            return;
+        }
+
+        velocity = game.MeteorDirection * Speed;
+
+        // Show where it will land, so it can be dodged.
+        Vector3 from = Transform.Position;
+        SceneTraceResult landing = Scene.Trace.Ray(from, from + game.MeteorDirection * 200).WithoutPlayers().Run();
+        if (landing.Hit)
+        {
+            marker = game.Spawn(game.MarkerFx, landing.HitPosition + Vector3.Up * 0.06);
+        }
+    }
+
+    protected override void OnFixedUpdate()
+    {
+        if (!active)
+        {
+            return;
+        }
+
+        float dt = Time.FixedDelta;
+        Vector3 from = Transform.Position;
+        Vector3 to = from + velocity * dt;
+
+        SceneTraceResult hit = Scene.Trace.Ray(from, to).IgnoreEntityHierarchy(Entity).Run();
+        if (hit.Hit)
+        {
+            Transform.Position = hit.HitPosition;
+            Explode();
+            return;
+        }
+
+        Transform.Position = to;
+        Transform.Rotate(320 * dt, 170 * dt, 40 * dt);
+
+        DisasterManager game = DisasterManager.Instance;
+        if (game != null && lastEmber > 0.035)
+        {
+            lastEmber = 0;
+            game.Spawn(game.EmberFx, from + Random.VectorInSphere(0.5));
+        }
+
+        if (to.Y < -5)
+        {
+            marker?.Destroy();
+            Entity.Destroy();
+        }
+    }
+
+    void Explode()
+    {
+        active = false;
+        Vector3 at = Transform.Position;
+        Sound.Play(ImpactSound, new PlayOptions { Position = at, MaxDistance = 90, Pitch = Random.Float(0.5, 0.75) });
+
+        DisasterManager game = DisasterManager.Instance;
+        if (game != null)
+        {
+            game.Spawn(game.BlastFx, at);
+            for (int i = 0; i < 7; i++)
+            {
+                game.Spawn(game.DebrisFx, at + Vector3.Up * 0.3);
+            }
+            game.Spawn(game.DustFx, at);
+            game.Blast(at, BlastRadius, Damage, 12, "Squashed by a meteor!");
+        }
+
+        marker?.Destroy();
+        Entity.Destroy();
+    }
+}

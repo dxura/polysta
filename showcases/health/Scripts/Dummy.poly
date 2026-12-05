@@ -1,0 +1,70 @@
+using Polysta;
+
+/// A target to shoot: a humanoid with Health (added in the inspector). Hits land on its Hitbox, an entity under it
+/// with a collider, and hurt the Health above. At none left it goes limp (every humanoid with health does), its
+/// Hitbox is put away so the body falls freely, and a few seconds later the server gives it its health back and it
+/// gets up. Its Label, over its head, reads the health every machine is sent.
+public class Dummy : Component, IDamageable
+{
+    public TextComponent? Label;
+    public Entity? Hitbox;
+    public float RespawnTime = 4;
+    public SoundAsset? Down;
+
+    HealthComponent? health;
+    TimeSince died;
+    bool dead;
+    bool wasDead;
+
+    protected override void OnStart()
+    {
+        health = GetComponent<HealthComponent>();
+    }
+
+    public void OnDamage(DamageInfo damage)
+    {
+        Log.Info(Entity.Name + " took " + damage.Damage + (damage.Attacker == null ? "" : " from " + damage.Attacker.Name));
+    }
+
+    public void OnKilled(DamageInfo damage)
+    {
+        dead = true;
+        died = 0;
+        if (Hitbox != null)
+        {
+            Hitbox.Enabled = false;
+        }
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (health == null)
+        {
+            return;
+        }
+        if (dead && Networking.IsHost && died > RespawnTime)
+        {
+            dead = false;
+            health.Value = health.Max;
+        }
+        // Every machine, from the health it's sent: the hitbox, the fall's sound, the label.
+        if (health.IsDead != wasDead)
+        {
+            wasDead = health.IsDead;
+            if (wasDead)
+            {
+                Sound.Play(Down, new PlayOptions { Position = Transform.Position, Pitch = 0.8 });
+            }
+        }
+        if (Hitbox != null)
+        {
+            Hitbox.Enabled = health.IsAlive;
+        }
+        if (Label != null)
+        {
+            Label.SetText(health.IsDead ? "Down!" : Mathf.Round(health.Value) + " / " + Mathf.Round(health.Max));
+            float left = health.Max > 0 ? health.Value / health.Max : 0;
+            Label.SetColor(new Color(1, 0.35 + left * 0.65, 0.35 + left * 0.65));
+        }
+    }
+}

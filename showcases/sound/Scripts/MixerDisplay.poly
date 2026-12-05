@@ -1,0 +1,25 @@
+using Polysta;
+
+/// The mixing desk's screen: a bus's volume as a percentage and a bar of blocks, on a Text in the world.
+public class MixerDisplay : Component
+{
+    public string Bus = "Effects";
+    public TextComponent? Label;
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Label == null)
+        {
+            return;
+        }
+        float volume = Sound.Volume(Bus);
+        int blocks = (int)Mathf.Round(volume * 8);
+        string bar = "";
+        for (int i = 0; i < 8; i++)
+        {
+            bar = bar + (i < blocks ? "•" : "·");
+        }
+        Label.SetText(Bus + "  " + Mathf.Round(volume * 100) + "%\n" + bar);
+        Label.SetColor(volume > 0 ? new Color(0.6, 1, 0.7) : new Color(1, 0.45, 0.4));
+    }
+}

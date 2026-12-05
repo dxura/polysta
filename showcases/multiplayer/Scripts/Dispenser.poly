@@ -1,0 +1,49 @@
+using Polysta;
+
+/// A machine that drops a crate when pressed. Only the server spawns networked objects, so a player asks it
+/// (`[Rpc.Host]`); it makes an instance of the prefab (`PrefabAsset.Spawn`) and gives it to every player
+/// (`Networking.Spawn`). The crate's prefab is an `object` that anyone can take over, so whoever picks it up moves it.
+public class Dispenser : Component, IPressable
+{
+    public PrefabAsset? Crate;
+    public Entity? Mouth;
+    public SoundAsset? Clunk;
+    public float Cooldown = 0.5;
+
+    [Sync(SyncFlags.FromHost)] public int Made;
+
+    TimeSince last = 10;
+    int heard;
+
+    public bool Press(IPressable.Event e)
+    {
+        Make();
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Dispenser", "deployed_code", "Drop a crate");
+
+    [Rpc.Host]
+    void Make()
+    {
+        if (Crate == null || last < Cooldown)
+        {
+            return;
+        }
+        last = 0;
+        Vector3 at = Mouth == null ? Transform.Position + Vector3.Up : Mouth.Transform.Position;
+        Entity made = Crate.Spawn(at, Random.Rotation());
+        Networking.Spawn(made);
+        Made++;
+        Log.Info(Rpc.Caller.Name + " made crate " + Made);
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Made != heard)
+        {
+            heard = Made;
+            Sound.Play(Clunk, new PlayOptions { Position = Transform.Position, Pitch = 0.8 });
+        }
+    }
+}

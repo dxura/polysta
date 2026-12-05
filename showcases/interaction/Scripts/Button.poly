@@ -1,0 +1,56 @@
+using Polysta;
+
+/// A button on the wall: E switches its Target (anything with an ISwitchable component), on the server. It sinks in
+/// as it's pressed and clicks, for everyone.
+public class Button : Component, IPressable
+{
+    /// What it switches: picked in the inspector.
+    public Entity? Target;
+    /// What the hint over it says.
+    public string Action = "Switch";
+    public SoundAsset? Click;
+    /// How far it sinks in, in metres.
+    public float Travel = 0.04;
+
+    Vector3 rest;
+    TimeSince pushed = 10;
+
+    protected override void OnStart()
+    {
+        rest = Transform.Position;
+    }
+
+    public bool Press(IPressable.Event e)
+    {
+        Pushed();
+        Clicked();
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Button", "radio_button_checked", Action);
+
+    [Rpc.Host]
+    void Pushed()
+    {
+        if (Target != null && Target.GetComponent("ISwitchable") is ISwitchable switchable)
+        {
+            switchable.Switch();
+        }
+    }
+
+    /// On every machine: the click, and the button going in.
+    [Rpc.Broadcast(NetFlags.Anyone)]
+    void Clicked()
+    {
+        pushed = 0;
+        Sound.Play(Click, new PlayOptions { Position = Transform.Position, Pitch = 1.4, Volume = 0.7 });
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        // In for a tenth of a second, then back out over the next fifth.
+        float t = pushed;
+        float depth = t < 0.1 ? 1 : Mathf.Clamp01(1 - (t - 0.1) / 0.2);
+        Transform.Position = rest + Transform.Forward * (Travel * depth);
+    }
+}

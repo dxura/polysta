@@ -1,0 +1,46 @@
+using Polysta;
+
+/// A gate a Button lowers and raises. Lowered, it sinks out of the way by Offset (into the floor). It rumbles as it
+/// starts to move, on every machine.
+public class Gate : Component, ISwitchable
+{
+    public Vector3 Offset = new Vector3(0, -3, 0);
+    public float Speed = 3;                        // metres a second
+    public SoundAsset? MoveSound;
+
+    [Sync(SyncFlags.FromHost)] public bool Raised = true;
+
+    Vector3 up;
+    float along;                                   // 0 lowered, 1 raised
+    bool heard;
+
+    protected override void OnStart()
+    {
+        up = Transform.Position;
+        along = Raised ? 1 : 0;
+        heard = Raised;
+        Transform.Position = up + Offset * (1 - along);
+    }
+
+    public void Switch()
+    {
+        Raised = !Raised;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (Raised != heard)
+        {
+            heard = Raised;
+            Sound.Play(MoveSound, new PlayOptions { Position = up, Pitch = 0.6, MinDistance = 3 });
+        }
+        if (IsProxy)
+        {
+            return;
+        }
+        float length = Offset.Length;
+        float step = length > 0 ? Speed * dt / length : 1;
+        along = Mathf.MoveTowards(along, Raised ? 1 : 0, step);
+        Transform.Position = up + Offset * (1 - along);
+    }
+}

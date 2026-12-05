@@ -1,0 +1,1244 @@
+{
+  "format": 1,
+  "kind": "prefab",
+  "entities": [
+    {
+      "components": {
+        "BoxCollider": {
+          "Center": [0, 0.9, 0],
+          "IsTrigger": false,
+          "PhysicsMaterial": "Default",
+          "Size": [0.7, 1.8, 0.5]
+        },
+        "Name": {
+          "Name": "Mannequin"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "01db9200-01d2-4417-bf5f-caeec94a8e73"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:Spine1_03"
+        },
+        "Transform": {
+          "Position": [0, 11.198032, -1.7288912e-8],
+          "Rotation": [-4.2615287e-7, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "05d106db-bfcb-4bde-a332-96200b24b1d5",
+      "parent": "32fadbcf-2663-45c0-bfa8-59cd20ed0d42"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandPinky4_055"
+        },
+        "Transform": {
+          "Position": [0.0030831827, 2.2520273, 9.366687e-9],
+          "Rotation": [0.0000033669146, -3.1805547e-15, 3.1805547e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "05e7dc7b-27b3-4644-a638-53fc0c3ee1de",
+      "parent": "883f82c0-b4c3-4e50-b996-752f3956974b"
+    },
+    {
+      "components": {
+        "Animator": {
+          "Clip": {
+            "asset": "Animations",
+            "index": 0,
+            "part": "Idle"
+          },
+          "Loop": true,
+          "PlayOnStart": true,
+          "Speed": 1
+        },
+        "Name": {
+          "Name": "Player"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "061226fb-7880-4d84-a5b9-c006207d2d1e",
+      "parent": "01db9200-01d2-4417-bf5f-caeec94a8e73"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightShoulder_032"
+        },
+        "Transform": {
+          "Position": [-7.2948217, 11.595373, -0.18738379],
+          "Rotation": [69.88668, 88.49179, 179.90633],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "06993fc7-fcb7-461b-b535-2aae0d23a1d8",
+      "parent": "5a232826-3c40-4e13-90b9-f7612f5255d0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandMiddle3_046"
+        },
+        "Transform": {
+          "Position": [-0.0014858353, 3.5628712, -1.4459744e-8],
+          "Rotation": [10.493355, -2.9454973e-16, -1.6173255e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "0e85377c-dd19-40a6-a045-42d39e4b23d1",
+      "parent": "40fb61f3-2066-49d3-be16-545cfb121e7f"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_7"
+        },
+        "SkinnedModelRenderer": {
+          "$make": {
+            "asset": "Player",
+            "index": 0,
+            "part": "Head_Material_0"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Player",
+            "index": 0,
+            "part": "Head_Material_0"
+          },
+          "Tint": [1, 1, 1],
+          "Visible": true
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "0feafcba-551e-4f09-b997-b61289b2b109",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "2edb9d3f569340ec94d865a0a16eeac8.fbx"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [90, 0, 0],
+          "Scale": [0.01, 0.01, 0.01]
+        }
+      },
+      "id": "1846a971-2628-44ed-a068-13da1cfd07be",
+      "parent": "9663fa5b-b638-41d7-8016-a2f0b4d55871"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandThumb2_013"
+        },
+        "Transform": {
+          "Position": [-0.25607502, 3.352803, -8.814803e-8],
+          "Rotation": [-5.8266773, 6.0690927e-15, -1.2788288e-14],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "193dd800-e81d-4f1c-a3b8-bfb8fa89257b",
+      "parent": "698020d9-c9cb-4107-8146-c7cd11ead14a"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandRing2_049"
+        },
+        "Transform": {
+          "Position": [-0.005663359, 3.7136858, -1.289888e-8],
+          "Rotation": [13.214483, -2.2470041e-15, 4.0838283e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "199ce375-113e-44dc-9d45-8447a8c85dee",
+      "parent": "722fb856-44fe-425f-9b5b-87453b955110"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandMiddle4_047"
+        },
+        "Transform": {
+          "Position": [0.0040173195, 3.0044014, -6.4980526e-8],
+          "Rotation": [4.5312615e-7, -7.951387e-16, -7.951387e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "294bdebc-7345-4802-97ec-5709ac1ce20c",
+      "parent": "0e85377c-dd19-40a6-a045-42d39e4b23d1"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_8"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [-89.98022, 0, 0],
+          "Scale": [100, 100, 100]
+        }
+      },
+      "id": "2cc932af-05dc-4e51-b33c-e97c9ff40e76",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHand_011"
+        },
+        "Transform": {
+          "Position": [2.0574687e-8, 27.186317, 9.178535e-9],
+          "Rotation": [5.963016, -1.3929067, 4.7122445],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "323220fa-9414-42a4-9475-b423a82c7a06",
+      "parent": "65e9958d-ced4-48e0-8914-2349c9c75e44"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:Spine_02"
+        },
+        "Transform": {
+          "Position": [0, 9.581825, -0.56260395],
+          "Rotation": [-3.360309, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "32fadbcf-2663-45c0-bfa8-59cd20ed0d42",
+      "parent": "755b9a90-e793-437a-bcaf-e866e387db77"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_2"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "35ff1c0e-3622-46dd-b620-26425f48ba61",
+      "parent": "1846a971-2628-44ed-a068-13da1cfd07be"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandRing3_026"
+        },
+        "Transform": {
+          "Position": [-0.0017870312, 3.506859, 2.9281466e-9],
+          "Rotation": [9.504064, -1.7233962e-15, -8.062049e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "3e97dff1-e3aa-45bb-89ba-112595e50901",
+      "parent": "f0edb869-808a-4e26-a327-e103ede35b9f"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandMiddle2_045"
+        },
+        "Transform": {
+          "Position": [-0.002531491, 3.764205, -2.0839934e-9],
+          "Rotation": [1.513982, 1.5797696e-15, -3.977082e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "40fb61f3-2066-49d3-be16-545cfb121e7f",
+      "parent": "9187b6c1-828c-4196-b318-5029b0ea49ae"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandIndex1_040"
+        },
+        "Transform": {
+          "Position": [3.7996173, 8.997073, 0.18684383],
+          "Rotation": [-2.011292, 0.089160144, -2.5387645],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "4488b0dc-f44e-4496-9b93-df30bd65925b",
+      "parent": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_11"
+        },
+        "SkinnedModelRenderer": {
+          "$make": {
+            "asset": "Player",
+            "index": 2,
+            "part": "body_Material.001_0"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Player",
+            "index": 2,
+            "part": "body_Material.001_0"
+          },
+          "Tint": [1, 1, 1],
+          "Visible": true
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "47159d0d-850b-496a-bfbc-0f28098f0a68",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftLeg_057"
+        },
+        "Transform": {
+          "Position": [-3.6244085e-8, 47.448437, -2.755669e-9],
+          "Rotation": [2.4124804, -0.039789956, -0.9451949],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "48794551-ad55-4dfc-aa8c-aa62f3b40282",
+      "parent": "73efaee1-cb1b-4487-9c56-a677bb4289d7"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "body"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [-89.98022, 0, 0],
+          "Scale": [100, 100, 100]
+        }
+      },
+      "id": "4ebbffcc-d5f1-49b5-b50b-609cf586a96b",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandPinky3_030"
+        },
+        "Transform": {
+          "Position": [-0.0022967197, 2.5687597, -1.7930489e-8],
+          "Rotation": [2.5060482, -1.5206763e-15, 1.5917998e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "5207317b-166c-4ccf-b6a1-8a5ea0388c93",
+      "parent": "a03bf486-5ac7-4909-b5cf-95cfcb679d51"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandPinky1_052"
+        },
+        "Transform": {
+          "Position": [-3.5132945, 7.859207, 0.18784258],
+          "Rotation": [-1.714355, -0.24684645, 8.194844],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "529abd89-ee05-4fc1-81f1-1277c22eb93b",
+      "parent": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_9"
+        },
+        "SkinnedModelRenderer": {
+          "$make": {
+            "asset": "Player",
+            "index": 1,
+            "part": "items_Material.002_0"
+          },
+          "CastShadows": true,
+          "Layers": 1,
+          "Material": null,
+          "Model": {
+            "asset": "Player",
+            "index": 1,
+            "part": "items_Material.002_0"
+          },
+          "Tint": [1, 1, 1],
+          "Visible": true
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "533e5223-036a-4aab-bca3-4907458b14d4",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandRing3_050"
+        },
+        "Transform": {
+          "Position": [0.0012218048, 3.3453686, -8.318864e-9],
+          "Rotation": [5.3635445, 3.3671857e-15, 1.9965888e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "54db2430-025e-4479-9c88-12ebf2ac5fc4",
+      "parent": "199ce375-113e-44dc-9d45-8447a8c85dee"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandThumb4_039"
+        },
+        "Transform": {
+          "Position": [0.1236094, 3.5434873, -9.144679e-8],
+          "Rotation": [-5.910905e-7, 5.565971e-15, 1.2722219e-14],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "5523344c-b686-42f8-973e-4d1ca915518f",
+      "parent": "e13949f7-e3cb-4b16-94b6-ad833c8e2ff8"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightToeBase_063"
+        },
+        "Transform": {
+          "Position": [1.721852e-8, 15.774598, -1.9708268e-7],
+          "Rotation": [32.253548, 9.576345, 5.047765e-7],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "59cdaed7-fa89-4db7-bfd4-7e76b0d71cdb",
+      "parent": "e28f1677-cc72-4000-8e79-bf63a1bd92ed"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:Spine2_04"
+        },
+        "Transform": {
+          "Position": [0, 12.79776, -2.55134e-8],
+          "Rotation": [-3.9756934e-16, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "5a232826-3c40-4e13-90b9-f7612f5255d0",
+      "parent": "05d106db-bfcb-4bde-a332-96200b24b1d5"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftFoot_058"
+        },
+        "Transform": {
+          "Position": [-2.4282405e-8, 43.55345, 1.5528778e-8],
+          "Rotation": [56.42107, -2.4965653, -1.9295712e-7],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "5f5a4886-6999-40b7-8006-51f007f182fc",
+      "parent": "48794551-ad55-4dfc-aa8c-aa62f3b40282"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightForeArm_034"
+        },
+        "Transform": {
+          "Position": [-3.7607137e-8, 22.469807, -4.7932218e-8],
+          "Rotation": [2.261687, 0.28942016, 7.294258],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "6213de74-dab9-4cdf-9a52-48e637fae8cd",
+      "parent": "6bb5364d-0021-472f-8cbe-a9494e7a111c"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandMiddle1_020"
+        },
+        "Transform": {
+          "Position": [-1.0311321, 8.409909, -0.07314041],
+          "Rotation": [-2.1426287, 0.030282568, -0.80991495],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "629fe3c6-5c26-4d98-905b-46adde935f3f",
+      "parent": "323220fa-9414-42a4-9475-b423a82c7a06"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftForeArm_010"
+        },
+        "Transform": {
+          "Position": [-6.7871326e-8, 22.429852, -4.2892566e-8],
+          "Rotation": [0.12480802, -0.013091505, -5.9882517],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "65e9958d-ced4-48e0-8914-2349c9c75e44",
+      "parent": "f5913faf-bc4c-4e20-94ac-929f6c7e1b52"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandRing1_024"
+        },
+        "Transform": {
+          "Position": [1.2515249, 8.249008, 0.03478241],
+          "Rotation": [-4.2065334, 0.5143316, -6.977321],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "6857ff27-04b5-46b2-88d4-e02cf55a86ab",
+      "parent": "323220fa-9414-42a4-9475-b423a82c7a06"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandThumb1_012"
+        },
+        "Transform": {
+          "Position": [-2.9307342, 2.421495, 1.7927653],
+          "Rotation": [17.413683, 18.68336, 48.49125],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "698020d9-c9cb-4107-8146-c7cd11ead14a",
+      "parent": "323220fa-9414-42a4-9475-b423a82c7a06"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightArm_033"
+        },
+        "Transform": {
+          "Position": [4.3093102e-9, 15.818853, -2.5125956e-8],
+          "Rotation": [-23.672031, -16.881693, -2.3305279e-7],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "6bb5364d-0021-472f-8cbe-a9494e7a111c",
+      "parent": "06993fc7-fcb7-461b-b535-2aae0d23a1d8"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandIndex2_017"
+        },
+        "Transform": {
+          "Position": [0.0024949678, 3.806168, -3.8587302e-9],
+          "Rotation": [4.6656785, 7.302459e-16, -7.9778243e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "6f35f5e8-4cf0-4867-9937-156cefbd1208",
+      "parent": "c9be5b0e-53f4-489d-a53c-34a80c751a88"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandPinky2_053"
+        },
+        "Transform": {
+          "Position": [-0.003468287, 3.1293776, -3.3283527e-9],
+          "Rotation": [6.5666504, -9.15317e-17, -8.0038965e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "719a604f-87f3-40fe-987e-76e089a6cb98",
+      "parent": "529abd89-ee05-4fc1-81f1-1277c22eb93b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandRing1_048"
+        },
+        "Transform": {
+          "Position": [-1.2930758, 8.760563, 0.04115403],
+          "Rotation": [-5.212816, -0.4573841, 5.0214176],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "722fb856-44fe-425f-9b5b-87453b955110",
+      "parent": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandThumb1_036"
+        },
+        "Transform": {
+          "Position": [2.7128208, 2.413553, 1.822408],
+          "Rotation": [17.85921, -20.126534, -50.076103],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "727c5f21-e024-43fc-b828-0b3676c3acfb",
+      "parent": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftUpLeg_056"
+        },
+        "Transform": {
+          "Position": [8.435256, -5.329216, -0.27849817],
+          "Rotation": [0.6898581, -1.6676476e-9, -177.25754],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "73efaee1-cb1b-4487-9c56-a677bb4289d7",
+      "parent": "755b9a90-e793-437a-bcaf-e866e387db77"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:Hips_01"
+        },
+        "Transform": {
+          "Position": [0.1877683, 104.24208, -1.2891457],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "755b9a90-e793-437a-bcaf-e866e387db77",
+      "parent": "f6bf7bf2-a514-4860-b456-403b71375f9f"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:Neck_05"
+        },
+        "Transform": {
+          "Position": [0, 14.39748, 6.2582126e-7],
+          "Rotation": [3.3603094, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "7742be3f-8a51-4362-a83b-16026425b268",
+      "parent": "5a232826-3c40-4e13-90b9-f7612f5255d0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftToeBase_00"
+        },
+        "Transform": {
+          "Position": [1.9517577e-8, 16.02334, -4.3806978e-7],
+          "Rotation": [31.710424, -10.0131035, -0.0000010035948],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "777f17f1-da59-4886-a89a-2dd80966715f",
+      "parent": "5f5a4886-6999-40b7-8006-51f007f182fc"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:Head_06"
+        },
+        "Transform": {
+          "Position": [0, 4.553055, 0.8781786],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "77b2c7a4-31c8-4d70-a8cf-6e5fdbcb497d",
+      "parent": "7742be3f-8a51-4362-a83b-16026425b268"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftShoulder_08"
+        },
+        "Transform": {
+          "Position": [7.2948217, 11.592698, -0.14182845],
+          "Rotation": [69.86604, -88.85313, -179.91571],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "78a67967-f038-40e8-a64b-b6f5371781fd",
+      "parent": "5a232826-3c40-4e13-90b9-f7612f5255d0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "RootNode"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "7abde3ff-8e8f-462b-bbbb-cbb83431251f",
+      "parent": "35ff1c0e-3622-46dd-b620-26425f48ba61"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHand_035"
+        },
+        "Transform": {
+          "Position": [-2.7350637e-9, 27.192972, -5.3392284e-8],
+          "Rotation": [5.733242, 19.717827, -3.5962124],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0",
+      "parent": "6213de74-dab9-4cdf-9a52-48e637fae8cd"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightToe_End_064"
+        },
+        "Transform": {
+          "Position": [-3.729003e-9, 7.25571, -2.8370502e-9],
+          "Rotation": [-3.3310975e-8, -4.6465915e-15, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "878f862f-2049-4f1d-afe6-29c995e69028",
+      "parent": "59cdaed7-fa89-4db7-bfd4-7e76b0d71cdb"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandPinky3_054"
+        },
+        "Transform": {
+          "Position": [0.00038517444, 2.607143, -4.334737e-8],
+          "Rotation": [5.0507083, 7.027478e-17, 7.982381e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "883f82c0-b4c3-4e50-b996-752f3956974b",
+      "parent": "719a604f-87f3-40fe-987e-76e089a6cb98"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandMiddle4_023"
+        },
+        "Transform": {
+          "Position": [0.0042336825, 3.3227398, -9.8231965e-9],
+          "Rotation": [-0.0000012084771, 6.3611094e-15, -5.96354e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "8d90e3e3-8f14-49f5-898e-605ca5bed792",
+      "parent": "95feceec-ad96-464f-bc97-d5c52c20bf4c"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandMiddle1_044"
+        },
+        "Transform": {
+          "Position": [1.0067531, 9.108586, -0.07434806],
+          "Rotation": [-1.8122073, 0.028889399, -0.9134419],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "9187b6c1-828c-4196-b318-5029b0ea49ae",
+      "parent": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandMiddle3_022"
+        },
+        "Transform": {
+          "Position": [-0.0039884606, 3.7079134, 1.9307066e-8],
+          "Rotation": [-6.894905, 5.547621e-16, 2.0023272e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "95feceec-ad96-464f-bc97-d5c52c20bf4c",
+      "parent": "e8fa06ae-8e4a-4627-a617-cb881e34b14a"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Sketchfab_model"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [-90, -180, 0],
+          "Scale": [0.90909094, 0.90909106, 0.90909106]
+        }
+      },
+      "id": "9663fa5b-b638-41d7-8016-a2f0b4d55871",
+      "parent": "061226fb-7880-4d84-a5b9-c006207d2d1e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandPinky2_029"
+        },
+        "Transform": {
+          "Position": [0.0051139393, 3.2516408, 3.6433107e-8],
+          "Rotation": [6.2515025, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "a03bf486-5ac7-4909-b5cf-95cfcb679d51",
+      "parent": "f5403821-2ed9-49a7-ad4e-1284d156fb81"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandThumb2_037"
+        },
+        "Transform": {
+          "Position": [0.07398839, 3.2493408, 4.4125585e-8],
+          "Rotation": [-7.5055346, -5.189873e-15, 3.2080405e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "a05e7249-4cde-48ec-8737-c66109e25d6e",
+      "parent": "727c5f21-e024-43fc-b828-0b3676c3acfb"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Head"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [-89.98022, 0, 0],
+          "Scale": [100, 100, 100]
+        }
+      },
+      "id": "a0e6c61f-a6ea-4057-b385-1c18d0a2ab26",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Label"
+        },
+        "Text": {
+          "Billboard": "Upright",
+          "Color": [1, 1, 1],
+          "Layers": 1,
+          "Opacity": 1,
+          "Outline": true,
+          "Size": 0.18,
+          "Text": ""
+        },
+        "Transform": {
+          "Position": [0, 2.05, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "a151f54c-ce92-4eaa-8096-eabc1eb4dbb6",
+      "parent": "01db9200-01d2-4417-bf5f-caeec94a8e73"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandIndex3_042"
+        },
+        "Transform": {
+          "Position": [0.0032499111, 3.372469, 1.8377762e-8],
+          "Rotation": [-9.16266, -1.4620247e-15, -8.0541547e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "a3b85ce9-adf6-42b4-993d-e7f1dc4422a0",
+      "parent": "d01c9ae3-259d-41d8-9fd5-b78a93d723df"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandIndex3_018"
+        },
+        "Transform": {
+          "Position": [-0.0041051833, 3.4863021, 1.5916129e-8],
+          "Rotation": [-4.2824607, -7.3559666e-16, -7.973649e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "a9971194-b419-4380-bdd1-8031c373d7e9",
+      "parent": "6f35f5e8-4cf0-4867-9937-156cefbd1208"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandIndex4_043"
+        },
+        "Transform": {
+          "Position": [-0.001996036, 3.0364892, -1.9354616e-9],
+          "Rotation": [0.0000017465437, -6.3611094e-15, 1.5902774e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "ae08dcee-64ec-4628-b541-28ce15af05d6",
+      "parent": "a3b85ce9-adf6-42b4-993d-e7f1dc4422a0"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "items"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [-89.98022, 0, 0],
+          "Scale": [100, 100, 100]
+        }
+      },
+      "id": "b4e01fa7-a203-4423-aa51-c11f7bc83578",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightUpLeg_060"
+        },
+        "Transform": {
+          "Position": [-8.435256, -5.329216, -0.02482307],
+          "Rotation": [2.040532, 1.0011508e-8, 177.25906],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "b5f70216-074c-42bb-a12c-f3bbcdc19c18",
+      "parent": "755b9a90-e793-437a-bcaf-e866e387db77"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandThumb4_015"
+        },
+        "Transform": {
+          "Position": [0.05686931, 3.1811037, -3.4047417e-8],
+          "Rotation": [-4.8406514e-7, 4.1744782e-15, -1.5902774e-14],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "b833a9f9-d2bc-4cf2-9546-1396ebdb2dd8",
+      "parent": "f7cfd286-e39b-4cdf-8263-79d1af3efd60"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandIndex4_019"
+        },
+        "Transform": {
+          "Position": [0.0016101396, 3.1683195, -2.0671393e-9],
+          "Rotation": [-0.0000041928724, -5.565971e-15, 3.9756936e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "b9c5bff3-8fc6-4159-8abc-969c60fc4f60",
+      "parent": "a9971194-b419-4380-bdd1-8031c373d7e9"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightLeg_061"
+        },
+        "Transform": {
+          "Position": [-1.2164801e-8, 47.47504, 6.393408e-8],
+          "Rotation": [5.3046846, 0.08717634, 0.9428518],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "c8724251-c7c4-4cf4-9398-4bbb83dd79e6",
+      "parent": "b5f70216-074c-42bb-a12c-f3bbcdc19c18"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandIndex1_016"
+        },
+        "Transform": {
+          "Position": [-3.6103446, 8.331665, 0.17820466],
+          "Rotation": [-1.75173, -0.111138605, 3.6308749],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "c9be5b0e-53f4-489d-a53c-34a80c751a88",
+      "parent": "323220fa-9414-42a4-9475-b423a82c7a06"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandIndex2_041"
+        },
+        "Transform": {
+          "Position": [-0.0012539197, 3.6948059, 2.6540192e-10],
+          "Rotation": [7.4372344, 1.03795967e-16, 8.0188466e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "d01c9ae3-259d-41d8-9fd5-b78a93d723df",
+      "parent": "4488b0dc-f44e-4496-9b93-df30bd65925b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_6"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [-89.98022, 0, 0],
+          "Scale": [100, 100, 100]
+        }
+      },
+      "id": "dbe3c9d1-eb00-4f23-91e1-e781071569ce",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandRing4_051"
+        },
+        "Transform": {
+          "Position": [0.00444159, 2.9942477, -2.128877e-8],
+          "Rotation": [-8.96788e-7, -4.770832e-15, 9.939234e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "df0d620e-b62e-4f17-898b-390763ff0734",
+      "parent": "54db2430-025e-4479-9c88-12ebf2ac5fc4"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightHandThumb3_038"
+        },
+        "Transform": {
+          "Position": [-0.1975979, 3.8248365, -2.2774259e-8],
+          "Rotation": [-0.6979494, -7.176469e-16, -6.3615812e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "e13949f7-e3cb-4b16-94b6-ad833c8e2ff8",
+      "parent": "a05e7249-4cde-48ec-8737-c66109e25d6e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:RightFoot_062"
+        },
+        "Transform": {
+          "Position": [7.576134e-8, 43.60437, 1.1660584e-7],
+          "Rotation": [54.320057, 2.6427274, 1.8297546e-7],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "e28f1677-cc72-4000-8e79-bf63a1bd92ed",
+      "parent": "c8724251-c7c4-4cf4-9398-4bbb83dd79e6"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandMiddle2_021"
+        },
+        "Transform": {
+          "Position": [-0.00024517137, 3.95715, 7.270927e-9],
+          "Rotation": [2.6949959, 7.577107e-16, -7.960193e-16],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "e8fa06ae-8e4a-4627-a617-cb881e34b14a",
+      "parent": "629fe3c6-5c26-4d98-905b-46adde935f3f"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftToe_End_059"
+        },
+        "Transform": {
+          "Position": [4.492965e-8, 7.2086625, -3.7918273e-9],
+          "Rotation": [-7.999648e-9, -7.404729e-15, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "e9420201-8312-489a-9f67-6fccf05f8790",
+      "parent": "777f17f1-da59-4886-a89a-2dd80966715f"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:HeadTop_End_07"
+        },
+        "Transform": {
+          "Position": [0, 24.835983, 4.790284],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "ebdac9b5-1c93-4c8e-945e-ddd59b294390",
+      "parent": "77b2c7a4-31c8-4d70-a8cf-6e5fdbcb497d"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandRing2_025"
+        },
+        "Transform": {
+          "Position": [0.012241034, 3.53617, 1.0154508e-9],
+          "Rotation": [9.968601, 3.7587323e-16, -2.4219812e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f0edb869-808a-4e26-a327-e103ede35b9f",
+      "parent": "6857ff27-04b5-46b2-88d4-e02cf55a86ab"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_10"
+        },
+        "Transform": {
+          "Position": [1.4210855e-14, -5.684342e-14, 4.440892e-15],
+          "Rotation": [-89.98022, 6.3611056e-17, 0],
+          "Scale": [100, 100, 100]
+        }
+      },
+      "id": "f1f1076c-4126-4438-b8ed-d0ad5a2508f1",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandPinky1_028"
+        },
+        "Transform": {
+          "Position": [3.3899522, 7.3991375, 0.120158136],
+          "Rotation": [0.006412743, -0.0014519746, -12.761339],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f5403821-2ed9-49a7-ad4e-1284d156fb81",
+      "parent": "323220fa-9414-42a4-9475-b423a82c7a06"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftArm_09"
+        },
+        "Transform": {
+          "Position": [5.823537e-9, 15.818854, 8.8339306e-8],
+          "Rotation": [-22.651434, -2.2878556, 5.9225454],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f5913faf-bc4c-4e20-94ac-929f6c7e1b52",
+      "parent": "78a67967-f038-40e8-a64b-b6f5371781fd"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "_rootJoint"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f6bf7bf2-a514-4860-b456-403b71375f9f",
+      "parent": "ff71d669-2b30-464e-961f-0f3ed2b78c0e"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandThumb3_014"
+        },
+        "Transform": {
+          "Position": [0.19920573, 3.741225, -6.4855556e-8],
+          "Rotation": [-13.520293, -2.3246891e-15, 6.542418e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f7cfd286-e39b-4cdf-8263-79d1af3efd60",
+      "parent": "193dd800-e81d-4f1c-a3b8-bfb8fa89257b"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandPinky4_031"
+        },
+        "Transform": {
+          "Position": [-0.0028170508, 2.3393955, 2.7694625e-8],
+          "Rotation": [-0.0000012710328, 1.5902774e-15, -3.1805547e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f85fdf0f-050a-4db8-8350-16391433e479",
+      "parent": "5207317b-166c-4ccf-b6a1-8a5ea0388c93"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "mixamorig:LeftHandRing4_027"
+        },
+        "Transform": {
+          "Position": [-0.01045397, 2.970792, 5.527579e-8],
+          "Rotation": [-0.0000020672178, 3.1805547e-15, 2.98177e-15],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "f9619f48-825e-408b-8809-0915250d5428",
+      "parent": "3e97dff1-e3aa-45bb-89ba-112595e50901"
+    },
+    {
+      "components": {
+        "Name": {
+          "Name": "Object_4"
+        },
+        "Transform": {
+          "Position": [0, 0, 0],
+          "Rotation": [0, 0, 0],
+          "Scale": [1, 1, 1]
+        }
+      },
+      "id": "ff71d669-2b30-464e-961f-0f3ed2b78c0e",
+      "parent": "7abde3ff-8e8f-462b-bbbb-cbb83431251f"
+    }
+  ],
+  "root": "01db9200-01d2-4417-bf5f-caeec94a8e73"
+}

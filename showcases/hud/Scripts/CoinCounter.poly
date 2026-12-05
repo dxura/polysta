@@ -1,0 +1,19 @@
+using Polysta;
+
+/// The coins picked up, bottom right: a gold disc, the count, and a bar that fills. Reads `Coin`'s statics.
+public class CoinCounter : Component
+{
+    protected override void OnUpdate(float dt)
+    {
+        float right = Hud.Width - 40;
+        float top = Hud.Height - 130;
+        float width = 260;
+        Hud.DrawRect(right - width, top, width, 90, new Color(0.05, 0.06, 0.08, 0.72), 16);
+        Hud.DrawCircle(right - width + 45, top + 45, 24, new Color(1, 0.78, 0.2));
+        Hud.DrawCircle(right - width + 45, top + 45, 16, new Color(0.95, 0.62, 0.1));
+        Hud.DrawText(Coin.Collected + " / " + Coin.Total, right - width + 85, top + 18, Color.White, 32);
+        float filled = Coin.Total > 0 ? Mathf.Clamp01((float)Coin.Collected / Coin.Total) : 0;
+        Hud.DrawRect(right - width + 85, top + 62, 150, 8, new Color(1, 1, 1, 0.15), 4);
+        Hud.DrawRect(right - width + 85, top + 62, 150 * filled, 8, new Color(1, 0.78, 0.2), 4);
+    }
+}

@@ -1,0 +1,40 @@
+using Polysta;
+
+/// A sign that notices being looked at: `Hover` and `Blur` change its text, `Press` counts. Nothing is sent: each
+/// player sees their own.
+public class Sign : Component, IPressable
+{
+    public TextComponent? Label;
+    public string Idle = "Look at me";
+    public string Seen = "Hello! Press E";
+    public SoundAsset? Chime;
+
+    int presses;
+
+    protected override void OnStart()
+    {
+        Label?.SetText(Idle);
+    }
+
+    public void Hover(IPressable.Event e)
+    {
+        Label?.SetText(Seen);
+        Label?.SetColor(new Color(1, 0.85, 0.35));
+    }
+
+    public void Blur(IPressable.Event e)
+    {
+        Label?.SetText(Idle);
+        Label?.SetColor(Color.White);
+    }
+
+    public bool Press(IPressable.Event e)
+    {
+        presses++;
+        Label?.SetText("Pressed " + presses + (presses == 1 ? " time" : " times"));
+        Sound.Play(Chime, new PlayOptions { Position = Transform.Position, Pitch = 1 + (float)(presses % 4) * 0.12 });
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Sign", "info", "Read");
+}

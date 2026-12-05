@@ -1,0 +1,34 @@
+using Polysta;
+
+/// A trigger under the world: a body that falls into it is put back at Spawn, still (on the server).
+/// A player falling in is put back too, by the machine that moves it.
+public class Respawner : Component, ITriggerListener
+{
+    public Entity? Spawn;
+    public SoundAsset? Back;
+
+    public void OnTriggerEnter(Entity other)
+    {
+        Vector3 at = Spawn == null ? new Vector3(0, 3, 0) : Spawn.Transform.Position;
+        PlayerController? player = other.GetComponent<PlayerController>();
+        if (player != null)
+        {
+            if (!player.IsProxy)
+            {
+                other.Transform.Position = at;
+            }
+            Sound.Play(Back, new PlayOptions { Position = at, Pitch = 0.7 });
+            return;
+        }
+        Rigidbody? body = other.GetComponent<Rigidbody>();
+        if (body != null && Networking.IsHost)
+        {
+            other.Transform.Position = at;
+            body.Velocity = Vector3.Zero;
+        }
+        if (body != null)
+        {
+            Sound.Play(Back, new PlayOptions { Position = at, Pitch = 1.3, Volume = 0.6 });
+        }
+    }
+}

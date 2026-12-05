@@ -1,0 +1,73 @@
+using Polysta;
+
+/// Follows the player who plays here, keeping a little way off: it walks when you're a bit away and runs when you're
+/// far, idles when it's close, and always turns to you. E sends it back to where it started.
+public class Follower : Component, IPressable
+{
+    public float Near = 2.5;                       // it stops this close
+    public float Far = 7;                          // past this it runs
+    public float WalkSpeed = 1.6;
+    public float RunSpeed = 4.5;
+    /// How far it may stray from where it started.
+    public float Leash = 9;
+
+    Animator? animator;
+    Vector3 home;
+    float yaw;
+    string playing = "";
+
+    protected override void OnStart()
+    {
+        animator = GetComponentInChildren<Animator>();
+        home = Transform.Position;
+        yaw = Transform.Euler.Y;
+        Play("Idle");
+    }
+
+    public bool Press(IPressable.Event e)
+    {
+        Transform.Position = home;
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Follower", "directions_walk", "Stay");
+
+    protected override void OnUpdate(float dt)
+    {
+        PlayerController? me = PlayerController.Local;
+        if (me == null)
+        {
+            return;
+        }
+        Vector3 here = Transform.Position;
+        Vector3 you = me.Entity.Transform.Position;
+        Vector3 to = new Vector3(you.X - here.X, 0, you.Z - here.Z);
+        float away = to.Length;
+        yaw = Patrol.Turn(yaw, Patrol.Yaw(to), 300 * dt);
+        Transform.Euler = new Vector3(0, yaw, 0);
+
+        // Where to stop: short of you, and never past its leash.
+        float speed = away > Far ? RunSpeed : away > Near ? WalkSpeed : 0;
+        Vector3 next = here + (away > 0.01 ? to / away : Vector3.Zero) * (speed * dt);
+        Vector3 fromHome = new Vector3(next.X - home.X, 0, next.Z - home.Z);
+        if (fromHome.Length > Leash)
+        {
+            speed = 0;
+            next = here;
+        }
+        Transform.Position = next;
+        Play(speed == 0 ? "Idle" : speed > WalkSpeed ? "Run_F" : "Walk_F");
+    }
+
+    void Play(string clip)
+    {
+        if (clip != playing)
+        {
+            playing = clip;
+            if (animator != null)
+            {
+                animator.Play(clip, 0.25);
+            }
+        }
+    }
+}

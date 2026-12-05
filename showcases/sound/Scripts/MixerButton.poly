@@ -1,0 +1,49 @@
+using Polysta;
+
+/// A button of the mixing desk: E turns a bus (`Sound.SetVolume`) up or down by Step, or mutes it and back with Mute.
+/// The buses are Master, Music, Effects, Ambience and Voice; what a game sets is put back when it stops. It's this
+/// player's own mix: nothing is sent.
+public class MixerButton : Component, IPressable
+{
+    public string Bus = "Effects";
+    /// Added to the bus's volume (0 to 1) on each press: below zero turns it down.
+    public float Step = 0.25;
+    /// Mutes the bus, or gives it back what it had.
+    public bool Mute;
+    public SoundAsset? Click;
+
+    float before = 1;
+
+    public bool Press(IPressable.Event e)
+    {
+        float now = Sound.Volume(Bus);
+        if (Mute)
+        {
+            if (now > 0)
+            {
+                before = now;
+                Sound.SetVolume(Bus, 0);
+            }
+            else
+            {
+                Sound.SetVolume(Bus, before);
+            }
+        }
+        else
+        {
+            Sound.SetVolume(Bus, Mathf.Clamp(now + Step, 0, 1));
+        }
+        // On Effects itself, so you hear the new level.
+        Sound.Play(Click, new PlayOptions { Position = Transform.Position, Pitch = 1.3 });
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e)
+    {
+        if (Mute)
+        {
+            return new IPressable.Tooltip(Bus, "volume_off", Sound.Volume(Bus) > 0 ? "Mute " + Bus : "Unmute " + Bus);
+        }
+        return new IPressable.Tooltip(Bus, Step > 0 ? "volume_up" : "volume_down", (Step > 0 ? "Louder" : "Quieter") + " " + Bus);
+    }
+}

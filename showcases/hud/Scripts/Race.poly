@@ -1,0 +1,116 @@
+using Polysta;
+
+/// A time trial, drawn on the HUD: cross the line to start the clock, go through the gates in order, and cross the
+/// line again to finish. The clock sits at the top of the screen, with the gates passed and your best lap; a marker
+/// floats over the next gate. Each player races on their own: nothing is sent.
+public class Race : Component
+{
+    /// The start and finish line (gate 0), then the gates in order. Each has a Checkpoint telling this.
+    public Entity? Line;
+    public Entity? Gate1;
+    public Entity? Gate2;
+    public Entity? Gate3;
+    public SoundAsset? Beep;
+
+    int next = -1;                                 // -1 not racing; 1..3 a gate; 0 the line to finish
+    TimeSince started;
+    float last;
+    float best;
+    TimeSince flashed = 10;
+    string flash = "";
+
+    /// A Checkpoint was crossed by the player who plays here.
+    public void Reached(int gate)
+    {
+        if (gate == 0 && next == -1)
+        {
+            next = 1;
+            started = 0;
+            Say("Go!", 1.6);
+            return;
+        }
+        if (gate != next)
+        {
+            return;
+        }
+        if (gate == 0)
+        {
+            last = started;
+            bool record = best == 0 || last < best;
+            if (record)
+            {
+                best = last;
+            }
+            next = -1;
+            Log.Info("Lap " + Clock(last) + (record ? ", a new best" : ""));
+            Say(record ? "New best!  " + Clock(last) : "Lap  " + Clock(last), 2);
+            return;
+        }
+        next = gate == 3 ? 0 : gate + 1;
+        Say("Gate " + gate + "  " + Clock(started), 1.3);
+    }
+
+    void Say(string text, float pitch)
+    {
+        flash = text;
+        flashed = 0;
+        Sound.Play(Beep, new PlayOptions { Pitch = pitch, Volume = 0.6 });
+    }
+
+    /// Seconds as 12.34.
+    public static string Clock(float seconds)
+    {
+        int whole = (int)seconds;
+        int hundredths = (int)((seconds - whole) * 100);
+        return whole + "." + (hundredths < 10 ? "0" : "") + hundredths;
+    }
+
+    Entity? Target()
+    {
+        switch (next)
+        {
+            case 0: return Line;
+            case 1: return Gate1;
+            case 2: return Gate2;
+            case 3: return Gate3;
+            default: return Line;
+        }
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        float cx = Hud.Width / 2;
+        // The clock panel.
+        Hud.DrawRect(cx - 170, 24, 340, 104, new Color(0.05, 0.06, 0.08, 0.72), 16);
+        Hud.DrawText(next == -1 ? (last > 0 ? Clock(last) : "0.00") : Clock(started), cx, 34, Color.White, 54, 0.5, 0);
+        string under = next == -1 ? "Cross the line to start" : next == 0 ? "To the line!" : "Gate " + next + " of 3";
+        if (best > 0)
+        {
+            under = under + "   •   Best " + Clock(best);
+        }
+        Hud.DrawText(under, cx, 96, new Color(0.75, 0.8, 0.9), 20, 0.5, 0);
+
+        // A word in the middle when something happens, fading.
+        if (flashed < 1.5)
+        {
+            float fade = 1 - Mathf.Clamp01((flashed - 1) / 0.5);
+            Hud.DrawText(flash, cx, Hud.Height * 0.3, new Color(1, 0.85, 0.3, fade), 64, 0.5, 0.5);
+        }
+
+        // The marker over what's next.
+        Entity? target = Target();
+        if (target != null)
+        {
+            Vector3 over = target.Transform.Position + Vector3.Up * 3.4;
+            if (Hud.InFront(over))
+            {
+                Vector2 at = Hud.ToScreen(over);
+                Color gold = new Color(1, 0.8, 0.2);
+                Hud.DrawCircle(at.X, at.Y, 18, new Color(0, 0, 0, 0.5));
+                Hud.DrawCircle(at.X, at.Y, 12, gold);
+                Hud.DrawLine(at.X, at.Y + 18, at.X, at.Y + 46, gold, 4);
+                Hud.DrawText(next == -1 ? "START" : next == 0 ? "FINISH" : "" + next, at.X, at.Y - 26, gold, 22, 0.5, 1);
+            }
+        }
+    }
+}

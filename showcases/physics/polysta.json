@@ -1,0 +1,19 @@
+{
+  "input": {
+    "actions": [
+      {"name": "forward", "keys": ["KeyW", "ArrowUp"]},
+      {"name": "back", "keys": ["KeyS", "ArrowDown"]},
+      {"name": "left", "keys": ["KeyA", "ArrowLeft"]},
+      {"name": "right", "keys": ["KeyD", "ArrowRight"]},
+      {"name": "jump", "keys": ["Space"]},
+      {"name": "crouch", "keys": ["ControlLeft", "ControlRight"]},
+      {"name": "sprint", "keys": ["ShiftLeft", "ShiftRight"]},
+      {"name": "voice", "keys": ["KeyV"]},
+      {"name": "view", "keys": ["KeyC"]},
+      {"name": "use", "keys": ["KeyE"]},
+      {"name": "attack1", "keys": ["Mouse0"]},
+      {"name": "attack2", "keys": ["Mouse2"]}
+    ]
+  },
+  "network": {"type": "multiplayer"}
+}
