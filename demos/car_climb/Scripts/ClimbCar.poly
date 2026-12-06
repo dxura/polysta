@@ -1,0 +1,381 @@
+using Polysta;
+
+public class ClimbCar : Component
+{
+    public Entity FrontLeft;
+    public Entity FrontRight;
+    public Entity RearLeft;
+    public Entity RearRight;
+    public SoundAsset IdleSound;
+    public SoundAsset ThrottleSound;
+    public SoundAsset HornSound;
+
+    public static ClimbCar Local { get; private set; }
+    public int ResetCount { get; private set; }
+    public float Speed => Mathf.Abs(RollSpeed);
+
+    [Sync] float RollSpeed;
+    [Sync] float Steering;
+    [Sync] float Revs;
+
+    // Lengths in metres. Each mount is above the wheel centre at full droop.
+    const float TireRadius = 0.483f;
+    const float MountHeight = -0.07f;
+    const float RestTravel = 0.38f;
+    const float MaxTravel = 0.58f;
+    const float MinTravel = 0.08f;
+    const float WheelTrack = 0.91f;
+    const float FrontAxle = -1.08f;
+    const float RearAxle = 1.07f;
+
+    Rigidbody body;
+    SoundVoice idleVoice;
+    SoundVoice throttleVoice;
+    SoundVoice hornVoice;
+    float spin;
+    float boost = 1;
+    bool boosting;
+    bool boostDepleted;
+    bool hopRequested;
+    bool resetRequested;
+    bool restartRequested;
+    TimeSince sinceHop = 5;
+    TimeSince sinceHorn = 5;
+
+    Quaternion chassis;
+    Vector3 centre;
+    Vector3 velocity;
+    Vector3 angular;
+    Vector3 linearChange;
+    Vector3 angularChange;
+    int contacts;
+
+    Vector3 start;
+    Quaternion startRotation;
+    Vector3 previous;
+    ClimbGate gate;
+    ClimbGate savedGate;
+    float elapsed;
+    bool timing;
+    bool finished;
+    float bestTime;
+
+    protected override void OnStart()
+    {
+        body = Entity.GetComponent<Rigidbody>();
+        if (body == null)
+        {
+            Log.Error("ClimbCar needs a Rigidbody on its prefab root.");
+            return;
+        }
+
+        if (!IsProxy)
+        {
+            Local = this;
+            start = Transform.WorldPosition;
+            startRotation = Transform.WorldRotation;
+            previous = start;
+            gate = Scene.Find("Gate 1")?.GetComponent<ClimbGate>();
+        }
+
+        idleVoice = Sound.Play(IdleSound, new PlayOptions { Follow = Entity, Loop = true, Volume = 0.16f, MinDistance = 9, MaxDistance = 45 });
+        throttleVoice = Sound.Play(ThrottleSound, new PlayOptions { Follow = Entity, Loop = true, Volume = 0, MinDistance = 9, MaxDistance = 45 });
+    }
+
+    protected override void OnDestroy()
+    {
+        idleVoice?.Stop();
+        throttleVoice?.Stop();
+        hornVoice?.Stop();
+        if (Local == this)
+        {
+            Local = null;
+        }
+    }
+
+    protected override void OnFixedUpdate()
+    {
+        if (IsProxy || body == null)
+        {
+            return;
+        }
+
+        centre = Transform.WorldPosition;
+        if (restartRequested || resetRequested || centre.Y < -12)
+        {
+            Recover(restartRequested);
+            return;
+        }
+
+        float dt = Time.FixedDelta;
+        chassis = Transform.WorldRotation;
+        velocity = body.Velocity;
+        angular = body.AngularVelocity;
+        linearChange = Vector3.Zero;
+        angularChange = Vector3.Zero;
+        contacts = 0;
+
+        float throttle = Game.Paused ? 0 : Input.Axis("back", "forward");
+        float steer = Game.Paused ? 0 : Input.Axis("right", "left");
+        bool handbrake = !Game.Paused && Input.Held("handbrake");
+        RollSpeed = Vector3.Dot(velocity, chassis * Vector3.Forward);
+        Steering = Mathf.Lerp(Steering, steer * Mathf.Lerp(34, 14, Mathf.Clamp01(Speed / 23)), 1 - Mathf.Exp(-9 * dt));
+
+        bool boostHeld = !Game.Paused && Input.Held("sprint");
+        if (!boostHeld)
+        {
+            boostDepleted = false;
+        }
+        bool wantsBoost = boostHeld && !boostDepleted && throttle > 0 && boost > 0;
+        bool braking = throttle * RollSpeed < -0.9f;
+        float pace = throttle < 0 ? 9 : wantsBoost ? 29 : 23;
+        float pull = Mathf.Clamp01((pace - Speed) / 6);
+        float drive = throttle * (braking ? 5.9f : (wantsBoost ? 6.2f : 4.15f) * pull);
+
+        ApplyWheel(-WheelTrack, FrontAxle, Steering, drive, throttle, false, dt);
+        ApplyWheel(WheelTrack, FrontAxle, Steering, drive, throttle, false, dt);
+        ApplyWheel(-WheelTrack, RearAxle, 0, drive, throttle, handbrake, dt);
+        ApplyWheel(WheelTrack, RearAxle, 0, drive, throttle, handbrake, dt);
+
+        boosting = wantsBoost && !braking && contacts > 0;
+        boost = Mathf.Clamp01(boost + (boosting ? -0.44f : 0.155f) * dt);
+        if (boost <= 0)
+        {
+            boostDepleted = true;
+        }
+        Revs = Mathf.Lerp(Revs, Mathf.Clamp01(Speed / 31 + Mathf.Abs(throttle) * 0.29f), 1 - Mathf.Exp(-5 * dt));
+
+        if (hopRequested && contacts >= 2 && sinceHop > 0.75f)
+        {
+            sinceHop = 0;
+            linearChange += Vector3.Up * 3.65f + (chassis * Vector3.Forward) * 0.4f;
+            angularChange += chassis * Vector3.Right * 0.45f;
+        }
+        hopRequested = false;
+
+        body.Velocity = velocity + linearChange;
+        body.AngularVelocity = angular + angularChange;
+
+        if (!timing && throttle != 0)
+        {
+            timing = true;
+        }
+        if (timing && !finished)
+        {
+            elapsed += dt;
+            AdvanceRoute();
+        }
+        previous = centre;
+    }
+
+    SceneTraceResult Contact(Vector3 at, Quaternion rotation, float x, float z)
+    {
+        Vector3 up = rotation * Vector3.Up;
+        // Start just above the mount so the ray still sees the ground on hard landings.
+        Vector3 origin = at + rotation * new Vector3(x, MountHeight + 0.18f, z);
+        return Scene.Trace.Ray(origin, origin - up * (MaxTravel + TireRadius + 0.18f))
+            .IgnoreEntityHierarchy(Entity).WithoutPlayers().Run();
+    }
+
+    void ApplyWheel(float x, float z, float turn, float drive, float throttle, bool slide, float dt)
+    {
+        SceneTraceResult hit = Contact(centre, chassis, x, z);
+        if (!hit.Hit || Vector3.Dot(hit.Normal, chassis * Vector3.Up) < 0.32f || hit.Normal.Y < 0.2f)
+        {
+            return;
+        }
+
+        contacts += 1;
+        Vector3 arm = chassis * new Vector3(x, MountHeight, z);
+        Vector3 pointVelocity = velocity + Vector3.Cross(angular, arm);
+        float travel = hit.Distance - 0.18f - TireRadius;
+        float compression = RestTravel - travel;
+        float normalSpeed = Vector3.Dot(pointVelocity, hit.Normal);
+        float load = Mathf.Clamp(compression * 42 - normalSpeed * 4.4f, 0, 19);
+
+        Vector3 facing = chassis * (Quaternion.Euler(0, turn, 0) * Vector3.Forward);
+        Vector3 forward = (facing - hit.Normal * Vector3.Dot(facing, hit.Normal)).Normalized;
+        Vector3 side = Vector3.Cross(forward, hit.Normal);
+        float along = Vector3.Dot(pointVelocity, forward);
+        float across = Vector3.Dot(pointVelocity, side);
+        float resistance = throttle == 0 ? 1.85f : 0.16f;
+        float traction = slide ? 0.43f : 1.55f;
+        float longitudinal = slide ? -along * 1.8f : drive - along * resistance;
+        float lateral = -across * (slide ? 0.8f : 4.7f);
+        Vector3 tire = forward * longitudinal + side * lateral;
+        float tireLimit = load * traction;
+        if (tire.LengthSquared > tireLimit * tireLimit)
+        {
+            tire = tire.Normalized * tireLimit;
+        }
+
+        Vector3 impulse = (hit.Normal * load + tire) * dt;
+        linearChange += impulse;
+        Vector3 torque = chassis.Inverse * Vector3.Cross(arm, impulse);
+        // Chassis inertia per unit mass. Roll and pitch stay free over jumps and bumps.
+        angularChange += chassis * new Vector3(torque.X * 0.84f, torque.Y * 0.74f, torque.Z * 2.1f);
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (body == null)
+        {
+            return;
+        }
+
+        spin = (spin - RollSpeed * dt / TireRadius * Mathf.Rad2Deg) % 360;
+        UpdateWheel(FrontLeft, -WheelTrack, FrontAxle, Steering, dt);
+        UpdateWheel(FrontRight, WheelTrack, FrontAxle, Steering, dt);
+        UpdateWheel(RearLeft, -WheelTrack, RearAxle, 0, dt);
+        UpdateWheel(RearRight, WheelTrack, RearAxle, 0, dt);
+        idleVoice?.SetPitch(0.8f + Revs * 0.7f);
+        idleVoice?.SetVolume(0.17f - Revs * 0.12f);
+        throttleVoice?.SetPitch(0.65f + Revs * 0.94f);
+        throttleVoice?.SetVolume(Revs * 0.22f);
+
+        if (IsProxy)
+        {
+            return;
+        }
+        if (!Game.Paused)
+        {
+            hopRequested = hopRequested || Input.Pressed("jump");
+            resetRequested = resetRequested || Input.Pressed("resetcar");
+            restartRequested = restartRequested || Input.Pressed("restartclimb");
+            if (Input.Pressed("horn") && sinceHorn > 0.45f)
+            {
+                sinceHorn = 0;
+                Honk();
+            }
+        }
+        DrawHud();
+    }
+
+    void UpdateWheel(Entity wheel, float x, float z, float turn, float dt)
+    {
+        if (wheel == null)
+        {
+            return;
+        }
+
+        Quaternion rotation = Transform.WorldRotation;
+        SceneTraceResult hit = Contact(Transform.WorldPosition, rotation, x, z);
+        float travel = MaxTravel;
+        if (hit.Hit && Vector3.Dot(hit.Normal, rotation * Vector3.Up) > 0.32f)
+        {
+            travel = Mathf.Clamp(hit.Distance - 0.18f - TireRadius, MinTravel, MaxTravel);
+        }
+        float y = Mathf.Lerp(wheel.Transform.Position.Y, MountHeight - travel, 1 - Mathf.Exp(-22 * dt));
+        wheel.Transform.Position = new Vector3(x, y, z);
+        wheel.Transform.Rotation = Quaternion.Euler(0, turn, 0) * Quaternion.Euler(spin, 0, 0);
+    }
+
+    [Rpc.Broadcast(NetFlags.Unreliable)]
+    void Honk()
+    {
+        hornVoice?.Stop();
+        hornVoice = Sound.Play(HornSound, new PlayOptions { Follow = Entity, Volume = 0.72f, MinDistance = 12, MaxDistance = 70 });
+    }
+
+    void AdvanceRoute()
+    {
+        if (gate == null || !gate.Crossed(previous, centre))
+        {
+            return;
+        }
+
+        savedGate = gate;
+        Entity next = gate.Next;
+        gate = next?.GetComponent<ClimbGate>();
+        if (gate == null)
+        {
+            finished = true;
+            if (bestTime == 0 || elapsed < bestTime)
+            {
+                bestTime = elapsed;
+            }
+        }
+    }
+
+    void Recover(bool restart)
+    {
+        restartRequested = false;
+        resetRequested = false;
+        hopRequested = false;
+        if (restart)
+        {
+            savedGate = null;
+            gate = Scene.Find("Gate 1")?.GetComponent<ClimbGate>();
+            timing = false;
+            elapsed = 0;
+            finished = false;
+        }
+
+        Vector3 point = start;
+        Quaternion rotation = startRotation;
+        if (savedGate != null)
+        {
+            rotation = savedGate.Transform.WorldRotation;
+            point = savedGate.Transform.WorldPosition - rotation * Vector3.Forward * 2.65f + Vector3.Up * 0.25f;
+        }
+
+        Transform.WorldRotation = rotation;
+        Transform.WorldPosition = point;
+        body.Velocity = Vector3.Zero;
+        body.AngularVelocity = Vector3.Zero;
+        previous = point;
+        ResetCount += 1;
+        Steering = 0;
+        RollSpeed = 0;
+        boost = 1;
+        boosting = false;
+        boostDepleted = false;
+    }
+
+    void DrawHud()
+    {
+        Color panel = new Color(0.036f, 0.082f, 0.115f, 0.92f);
+        Color cream = new Color(1, 0.96f, 0.84f);
+        Color accent = new Color(1, 0.76f, 0.28f);
+        float left = 25;
+        Hud.DrawRect(left, 25, 282, 116, panel, 12);
+        Hud.DrawText("CAR CLIMB", left + 16, 35, accent, 22);
+        string objective = finished ? "Summit reached" : gate == null ? "Find the summit" : gate.Number + " / 5   " + gate.Title;
+        Hud.DrawText(objective, left + 16, 64, cream, 26);
+        int tenths = (int)(elapsed * 10);
+        string time = tenths / 10 + "." + tenths % 10 + " s";
+        if (bestTime > 0)
+        {
+            int best = (int)(bestTime * 10);
+            time += "   •   Best " + best / 10 + "." + best % 10 + " s";
+        }
+        Hud.DrawText(time, left + 16, 105, cream, 18);
+
+        float right = Hud.Width - 212;
+        Hud.DrawRect(right, 936, 187, 112, panel, 12);
+        Hud.DrawText((int)(Speed * 3.6f) + " km/h", right + 15, 947, cream, 31);
+        Hud.DrawText("BOOST", right + 16, 991, boosting ? accent : cream, 15);
+        Hud.DrawRect(right + 15, 1017, 157, 8, new Color(0.3f, 0.36f, 0.37f), 4);
+        if (boost > 0)
+        {
+            Hud.DrawRect(right + 15, 1017, 157 * boost, 8, accent, 4);
+        }
+
+        Hud.DrawRect(left, 985, 465, 63, panel, 10);
+        Hud.DrawText("WASD  Drive     Shift  Boost     X  Drift     Space  Hop", left + 14, 993, cream, 18);
+        Hud.DrawText("R  Checkpoint     T  Restart     H  Horn", left + 14, 1020, cream, 17);
+
+        if (gate == null)
+        {
+            return;
+        }
+        Vector3 point = gate.Transform.WorldPosition + Vector3.Up * 4.8f;
+        if (Hud.InFront(point))
+        {
+            Vector2 mark = Hud.ToScreen(point);
+            string metres = (int)((point - Transform.WorldPosition).Length) + " m";
+            Hud.DrawRect(mark.X - 45, mark.Y - 15, 90, 30, panel, 6);
+            Hud.DrawText(metres, mark.X, mark.Y, accent, 18, 0.5f, 0.5f);
+        }
+    }
+}

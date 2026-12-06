@@ -1,0 +1,139 @@
+{
+  "format": 2,
+  "kind": "prefab",
+  "root": "de4cad13-3258-5930-b7b7-8721b229ced1",
+  "entities": [
+    {
+      "id": "de4cad13-3258-5930-b7b7-8721b229ced1",
+      "name": "Trail Buggy",
+      "components": {
+        "Transform": {},
+        "Rigidbody": {
+          "Mass": 520,
+          "GravityScale": 1,
+          "Friction": 0.32,
+          "Bounciness": 0.13,
+          "LinearDamping": 0.085,
+          "AngularDamping": 0.4
+        },
+        "BoxCollider": {
+          "Size": [1.57, 0.66, 3.2],
+          "Center": [0, 0.06, 0],
+          "PhysicsMaterial": "Default"
+        },
+        "ClimbCar": {
+          "$script": "936bb141-8d0f-42a8-a7c0-27130f7f6698",
+          "IdleSound": {
+            "asset": "3366b343-abeb-4a17-80a8-130a6ad39004"
+          },
+          "ThrottleSound": {
+            "asset": "c36d7cf4-55fa-441b-8219-44a238cc7b31"
+          },
+          "HornSound": {
+            "asset": "58df72c8-34aa-4cb4-8b5a-ab933f1abbca"
+          },
+          "FrontLeft": {
+            "entity": "04233f3b-0197-5839-b1f0-2b9319a165bd"
+          },
+          "FrontRight": {
+            "entity": "71d794ce-b4fc-5966-9b8c-5f692c529c5c"
+          },
+          "RearLeft": {
+            "entity": "ab225008-d5af-59c1-87f1-2ebe5aa7ad54"
+          },
+          "RearRight": {
+            "entity": "02331f4c-dcd5-5b7d-9d99-1a48aec511a1"
+          }
+        }
+      },
+      "network": {
+        "mode": "object",
+        "orphaned": "destroy",
+        "transfer": "fixed"
+      }
+    },
+    {
+      "id": "7f2ab71d-cac9-501e-a7a8-b8f099dd82b9",
+      "name": "Buggy shell",
+      "components": {
+        "Transform": {},
+        "ModelRenderer": {
+          "$make": {
+            "asset": "b4476cec-b403-4d92-8f7b-e057e17a202a",
+            "part": "Trail Buggy",
+            "index": 0
+          }
+        }
+      },
+      "parent": "de4cad13-3258-5930-b7b7-8721b229ced1"
+    },
+    {
+      "id": "04233f3b-0197-5839-b1f0-2b9319a165bd",
+      "name": "Front Left",
+      "components": {
+        "Transform": {
+          "Position": [-0.91, -0.39, -1.08]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "f2e081ba-35aa-4400-87c8-eeea9608e92f",
+            "part": "All-Terrain Wheel",
+            "index": 0
+          }
+        }
+      },
+      "parent": "de4cad13-3258-5930-b7b7-8721b229ced1"
+    },
+    {
+      "id": "71d794ce-b4fc-5966-9b8c-5f692c529c5c",
+      "name": "Front Right",
+      "components": {
+        "Transform": {
+          "Position": [0.91, -0.39, -1.08]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "f2e081ba-35aa-4400-87c8-eeea9608e92f",
+            "part": "All-Terrain Wheel",
+            "index": 0
+          }
+        }
+      },
+      "parent": "de4cad13-3258-5930-b7b7-8721b229ced1"
+    },
+    {
+      "id": "ab225008-d5af-59c1-87f1-2ebe5aa7ad54",
+      "name": "Rear Left",
+      "components": {
+        "Transform": {
+          "Position": [-0.91, -0.39, 1.07]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "f2e081ba-35aa-4400-87c8-eeea9608e92f",
+            "part": "All-Terrain Wheel",
+            "index": 0
+          }
+        }
+      },
+      "parent": "de4cad13-3258-5930-b7b7-8721b229ced1"
+    },
+    {
+      "id": "02331f4c-dcd5-5b7d-9d99-1a48aec511a1",
+      "name": "Rear Right",
+      "components": {
+        "Transform": {
+          "Position": [0.91, -0.39, 1.07]
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "f2e081ba-35aa-4400-87c8-eeea9608e92f",
+            "part": "All-Terrain Wheel",
+            "index": 0
+          }
+        }
+      },
+      "parent": "de4cad13-3258-5930-b7b7-8721b229ced1"
+    }
+  ]
+}

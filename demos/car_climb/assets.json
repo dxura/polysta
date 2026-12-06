@@ -1,0 +1,53 @@
+{
+  "material:Studs": {
+    "id": "d2eece26-732c-479d-9ea5-ae0e79208d41"
+  },
+  "material:Studs - Large": {
+    "id": "f35263d1-ec21-4682-9644-756b96f18a98"
+  },
+  "material:Studs - Small": {
+    "id": "81fa2514-661a-4074-9307-9854cc09cb9d"
+  },
+  "material:Studs - Terrain": {
+    "id": "de948ce7-1bbd-4c22-bf5d-72fde4b83549"
+  },
+  "model:All-Terrain Wheel.glb": {
+    "id": "f2e081ba-35aa-4400-87c8-eeea9608e92f"
+  },
+  "model:Cliff Brushwork.glb": {
+    "id": "44765bf6-0f80-47f8-a4dc-0083b5c38d7b"
+  },
+  "model:Trail Buggy.glb": {
+    "id": "b4476cec-b403-4d92-8f7b-e057e17a202a"
+  },
+  "model:Trees Rocks and Bushes.glb": {
+    "id": "0b55e00d-3fa2-4a21-9140-0c24aebf228d"
+  },
+  "model:Valley Brushwork.glb": {
+    "id": "baa12d7e-907c-5373-ae49-8ae47f825586"
+  },
+  "prefab:Trail Buggy": {
+    "id": "c057b1f8-6562-45b9-b9e8-f9d45bda2e2a"
+  },
+  "scene:Main": {
+    "id": "9b95f703-e386-5f5e-bf36-60f36ac3a458"
+  },
+  "script:ClimbCamera": {
+    "id": "6558f7d0-6302-4c0e-b9e2-19dafbab80ec"
+  },
+  "script:ClimbCar": {
+    "id": "936bb141-8d0f-42a8-a7c0-27130f7f6698"
+  },
+  "script:ClimbGate": {
+    "id": "3b15f312-7bdc-4060-a960-538238d7b88c"
+  },
+  "sound:Engine Idle.mp3": {
+    "id": "3366b343-abeb-4a17-80a8-130a6ad39004"
+  },
+  "sound:Engine Pull.mp3": {
+    "id": "c36d7cf4-55fa-441b-8219-44a238cc7b31"
+  },
+  "sound:Horn.mp3": {
+    "id": "58df72c8-34aa-4cb4-8b5a-ab933f1abbca"
+  }
+}

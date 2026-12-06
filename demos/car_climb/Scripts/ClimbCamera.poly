@@ -1,0 +1,45 @@
+using Polysta;
+
+public class ClimbCamera : Component
+{
+    ClimbCar following;
+    int lastReset;
+    Vector3 position;
+    Vector3 forward = Vector3.Forward;
+
+    protected override void OnUpdate(float dt)
+    {
+        ClimbCar car = ClimbCar.Local;
+        if (car == null)
+        {
+            following = null;
+            return;
+        }
+
+        Vector3 at = car.Transform.WorldPosition;
+        Vector3 heading = car.Transform.WorldRotation * Vector3.Forward;
+        Vector3 flat = new Vector3(heading.X, 0, heading.Z);
+        Vector3 desiredForward = flat.LengthSquared > 0.02f ? flat.Normalized : forward;
+        bool snap = following != car || lastReset != car.ResetCount;
+        float blend = snap ? 1 : 1 - Mathf.Exp(-5 * dt);
+        forward = Vector3.Slerp(forward, desiredForward, blend);
+        float pace = Mathf.Clamp01(car.Speed / 25);
+        float climb = Mathf.Clamp(heading.Y, -0.25f, 0.5f);
+        Vector3 aim = at + Vector3.Up * 0.9f;
+        Vector3 look = aim + forward * 2.6f + Vector3.Up * (climb * 3);
+        Vector3 desired = aim - forward * (6.1f + pace * 1.7f) + Vector3.Up * (2.25f - climb * 2);
+        // Ease the camera, then shorten the arm if terrain comes between it and the car.
+        Vector3 eased = Vector3.Lerp(position, desired, blend);
+        SceneTraceResult hit = Scene.Trace.Ray(aim, eased).IgnoreEntityHierarchy(car.Entity).WithoutPlayers().Run();
+        if (hit.Hit)
+        {
+            eased = hit.HitPosition + (aim - eased).Normalized * 0.3f + hit.Normal * 0.1f;
+        }
+
+        position = eased;
+        Transform.WorldPosition = position;
+        Transform.WorldRotation = Quaternion.LookRotation(look - position);
+        following = car;
+        lastReset = car.ResetCount;
+    }
+}

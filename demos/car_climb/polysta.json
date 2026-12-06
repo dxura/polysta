@@ -1,0 +1,83 @@
+{
+  "physics": {
+    "gravity": [0, -11, 0]
+  },
+  "network": {
+    "type": "multiplayer",
+    "maxPlayers": 8,
+    "playerPrefab": "c057b1f8-6562-45b9-b9e8-f9d45bda2e2a",
+    "fallDamage": false,
+    "healthHud": false,
+    "deathHud": false,
+    "killPlane": false
+  },
+  "input": {
+    "actions": [
+      {
+        "name": "forward",
+        "keys": [
+          "KeyW",
+          "ArrowUp"
+        ]
+      },
+      {
+        "name": "back",
+        "keys": [
+          "KeyS",
+          "ArrowDown"
+        ]
+      },
+      {
+        "name": "left",
+        "keys": [
+          "KeyA",
+          "ArrowLeft"
+        ]
+      },
+      {
+        "name": "right",
+        "keys": [
+          "KeyD",
+          "ArrowRight"
+        ]
+      },
+      {
+        "name": "jump",
+        "keys": [
+          "Space"
+        ]
+      },
+      {
+        "name": "sprint",
+        "keys": [
+          "ShiftLeft",
+          "ShiftRight"
+        ]
+      },
+      {
+        "name": "handbrake",
+        "keys": [
+          "KeyX"
+        ]
+      },
+      {
+        "name": "resetcar",
+        "keys": [
+          "KeyR"
+        ]
+      },
+      {
+        "name": "restartclimb",
+        "keys": [
+          "KeyT"
+        ]
+      },
+      {
+        "name": "horn",
+        "keys": [
+          "KeyH"
+        ]
+      }
+    ]
+  }
+}

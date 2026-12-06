@@ -1,0 +1,22 @@
+using Polysta;
+
+public class ClimbGate : Component
+{
+    public string Title = "";
+    public int Number = 1;
+    public float Width = 10;
+    public Entity Next;
+
+    public bool Crossed(Vector3 from, Vector3 to)
+    {
+        Vector3 a = Transform.InverseTransformPoint(from);
+        Vector3 b = Transform.InverseTransformPoint(to);
+        if (a.Z <= 0 || b.Z > 0)
+        {
+            return false;
+        }
+
+        Vector3 crossing = Vector3.Lerp(a, b, a.Z / (a.Z - b.Z));
+        return Mathf.Abs(crossing.X) <= Width * 0.5f && crossing.Y > -1.1f && crossing.Y < 4;
+    }
+}
