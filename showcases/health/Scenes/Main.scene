@@ -20,28 +20,6 @@
       }
     },
     {
-      "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [-8.5, 1.6, -2],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "05d106db-bfcb-4bde-a332-96200b24b1d5",
-      "name": "Lamp 1 Left"
-    },
-    {
       "changes": {
         "a151f54c-ce92-4eaa-8096-eabc1eb4dbb6": {
           "components": {
@@ -57,24 +35,6 @@
       "prefab": {
         "asset": "6a1d9c52-3f0e-4b7a-9d21-0c5e8f1a7b01"
       }
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [8.5, 3.35, -14],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "06993fc7-fcb7-461b-b535-2aae0d23a1d8",
-      "name": "Lamp 2 Right Light"
     },
     {
       "components": {
@@ -261,6 +221,21 @@
     },
     {
       "components": {
+        "ParticleEmitter": {
+          "Effect": {
+            "asset": "a0753eff-b322-4dbb-895d-1d5820fe9886"
+          }
+        },
+        "Transform": {
+          "Position": [0, -0.25, 0.15]
+        }
+      },
+      "id": "d5cf692a-191a-4fb8-96d5-ccef8e709013",
+      "name": "Medkit Glow",
+      "parent": "294bdebc-7345-4802-97ec-5709ac1ce20c"
+    },
+    {
+      "components": {
         "ModelRenderer": {
           "$make": {
             "asset": "Cube",
@@ -316,29 +291,17 @@
     },
     {
       "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.95, 0.32, 0.3]
-        },
-        "Transform": {
-          "Position": [-3.4, 2.2, 2],
-          "Scale": [0.74, 4, 0.2]
-        }
-      },
-      "id": "2cc932af-05dc-4e51-b33c-e97c9ff40e76",
-      "name": "Arch Left Trim"
-    },
-    {
-      "components": {
         "Blaster": {
           "Cooldown": 0.25,
           "Damage": 20,
           "Hit": {
             "asset": "Body impact 2"
+          },
+          "Hole": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000003"
+          },
+          "Impact": {
+            "asset": "090e3aaa-4e9d-4c70-a5d1-36d4633f1295"
           },
           "Range": 60,
           "Shot": {
@@ -463,24 +426,6 @@
     },
     {
       "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [-8.5, 3.35, -2],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "48794551-ad55-4dfc-aa8c-aa62f3b40282",
-      "name": "Lamp 1 Left Light"
-    },
-    {
-      "components": {
         "BoxCollider": {
           "PhysicsMaterial": "Default"
         },
@@ -520,42 +465,6 @@
       },
       "id": "4e2486e3-daa2-483e-ba79-8b1f73660136",
       "name": "Step 8"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.95, 0.32, 0.3]
-        },
-        "Transform": {
-          "Position": [0, 4.7, 2.36],
-          "Scale": [7.5, 0.12, 0.02]
-        }
-      },
-      "id": "4ebbffcc-d5f1-49b5-b50b-609cf586a96b",
-      "name": "Arch Stripe"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.95, 0.32, 0.3]
-        },
-        "Transform": {
-          "Position": [-7.2, 3.16, -15.355],
-          "Scale": [3, 0.08, 0.01]
-        }
-      },
-      "id": "529abd89-ee05-4fc1-81f1-1277c22eb93b",
-      "name": "Station 2 Stripe"
     },
     {
       "components": {
@@ -608,46 +517,6 @@
     },
     {
       "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [-8.5, 1.6, -26],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "59cdaed7-fa89-4db7-bfd4-7e76b0d71cdb",
-      "name": "Lamp 3 Left"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [8.5, 3.35, -2],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "5a232826-3c40-4e13-90b9-f7612f5255d0",
-      "name": "Lamp 1 Right Light"
-    },
-    {
-      "components": {
         "ModelRenderer": {
           "$make": {
             "asset": "Cube",
@@ -663,24 +532,6 @@
       },
       "id": "5f5a4886-6999-40b7-8006-51f007f182fc",
       "name": "Station 2 Plate"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [8.5, 3.35, -38],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "6213de74-dab9-4cdf-9a52-48e637fae8cd",
-      "name": "Lamp 4 Right Light"
     },
     {
       "components": {
@@ -717,28 +568,6 @@
       },
       "id": "642a3a7b-0da5-4685-95e6-8e041a250e0c",
       "name": "Step 2"
-    },
-    {
-      "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [8.5, 1.6, -38],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "65e9958d-ced4-48e0-8914-2349c9c75e44",
-      "name": "Lamp 4 Right"
     },
     {
       "components": {
@@ -798,24 +627,6 @@
     },
     {
       "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [8.5, 3.35, -26],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "6bb5364d-0021-472f-8cbe-a9494e7a111c",
-      "name": "Lamp 3 Right Light"
-    },
-    {
-      "components": {
         "Text": {
           "Size": 0.14,
           "Text": "Step on them: 25 damage, and they throw you up\nOnly the server hurts; your machine bounces you"
@@ -827,6 +638,22 @@
       },
       "id": "6f35f5e8-4cf0-4867-9937-156cefbd1208",
       "name": "Station 2 How"
+    },
+    {
+      "components": {
+        "PostProcessVolume": {
+          "BlendDistance": 2.5,
+          "PostProcessing": "{\"colorGrading\":{\"enabled\":true,\"postExposure\":0,\"contrast\":0.15,\"saturation\":-0.3,\"temperature\":0.7},\"vignette\":{\"enabled\":true,\"intensity\":0.55,\"smoothness\":0.3,\"roundness\":1},\"chromaticAberration\":{\"enabled\":true,\"intensity\":2.5,\"distortion\":0.5}}",
+          "Priority": 0,
+          "Size": [4, 4, 4],
+          "Weight": 1
+        },
+        "Transform": {
+          "Position": [0, 2, -20]
+        }
+      },
+      "id": "70d25ab1-f930-4c0d-a48e-2c2203234b67",
+      "name": "Spikes Danger"
     },
     {
       "components": {
@@ -918,24 +745,6 @@
     },
     {
       "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [-8.5, 3.35, -14],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "7742be3f-8a51-4362-a83b-16026425b268",
-      "name": "Lamp 2 Left Light"
-    },
-    {
-      "components": {
         "BoxCollider": {
           "PhysicsMaterial": "Default"
         },
@@ -972,46 +781,6 @@
       },
       "id": "777f17f1-da59-4886-a89a-2dd80966715f",
       "name": "Station 3 Plate"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [-8.5, 3.35, -26],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "77b2c7a4-31c8-4d70-a8cf-6e5fdbcb497d",
-      "name": "Lamp 3 Left Light"
-    },
-    {
-      "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [8.5, 1.6, -14],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "78a67967-f038-40e8-a64b-b6f5371781fd",
-      "name": "Lamp 2 Right"
     },
     {
       "components": {
@@ -1056,24 +825,6 @@
       "components": {
         "ModelRenderer": {
           "$make": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.95, 0.32, 0.3]
-        },
-        "Transform": {
-          "Position": [-7.2, 3.16, -39.355],
-          "Scale": [3, 0.08, 0.01]
-        }
-      },
-      "id": "7ecc2dbd-fae8-413c-bdd3-e8aa9453d8de",
-      "name": "Station 4 Stripe"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
             "asset": "Cylinder",
             "index": 0,
             "part": "Cylinder"
@@ -1087,28 +838,6 @@
       },
       "id": "86ba0e9f-5f9b-42ba-ad08-7d36b6b36ca0",
       "name": "Station 1 Post"
-    },
-    {
-      "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [-8.5, 1.6, -38],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "878f862f-2049-4f1d-afe6-29c995e69028",
-      "name": "Lamp 4 Left"
     },
     {
       "components": {
@@ -1202,24 +931,6 @@
       },
       "id": "9663fa5b-b638-41d7-8016-a2f0b4d55871",
       "name": "Camera"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.95, 0.32, 0.3]
-        },
-        "Transform": {
-          "Position": [3.4, 2.2, 2],
-          "Scale": [0.74, 4, 0.2]
-        }
-      },
-      "id": "a0e6c61f-a6ea-4057-b385-1c18d0a2ab26",
-      "name": "Arch Right Trim"
     },
     {
       "changes": {
@@ -1428,46 +1139,6 @@
     },
     {
       "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [8.5, 1.6, -2],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "c8724251-c7c4-4cf4-9398-4bbb83dd79e6",
-      "name": "Lamp 1 Right"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.95, 0.32, 0.3]
-        },
-        "Transform": {
-          "Position": [-7.2, 3.16, -3.355],
-          "Scale": [3, 0.08, 0.01]
-        }
-      },
-      "id": "c9be5b0e-53f4-489d-a53c-34a80c751a88",
-      "name": "Station 1 Stripe"
-    },
-    {
-      "components": {
         "BoxCollider": {
           "PhysicsMaterial": "Default"
         },
@@ -1507,28 +1178,6 @@
       },
       "id": "dbe85592-202c-4d7e-8214-883a24c2ebfb",
       "name": "Step 21"
-    },
-    {
-      "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [-8.5, 1.6, -14],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "e28f1677-cc72-4000-8e79-bf63a1bd92ed",
-      "name": "Lamp 2 Left"
     },
     {
       "components": {
@@ -1950,24 +1599,6 @@
     },
     {
       "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Sphere",
-            "index": 0,
-            "part": "Sphere"
-          },
-          "Tint": [0.975, 0.66, 0.65]
-        },
-        "Transform": {
-          "Position": [-8.5, 3.35, -38],
-          "Scale": [0.45, 0.45, 0.45]
-        }
-      },
-      "id": "ebdac9b5-1c93-4c8e-945e-ddd59b294390",
-      "name": "Lamp 4 Left Light"
-    },
-    {
-      "components": {
         "BoxCollider": {
           "PhysicsMaterial": "Default"
         },
@@ -2052,28 +1683,6 @@
     },
     {
       "components": {
-        "CapsuleCollider": {
-          "Height": 1,
-          "PhysicsMaterial": "Default"
-        },
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cylinder",
-            "index": 0,
-            "part": "Cylinder"
-          },
-          "Tint": [0.13, 0.14, 0.16]
-        },
-        "Transform": {
-          "Position": [8.5, 1.6, -26],
-          "Scale": [0.22, 3.2, 0.22]
-        }
-      },
-      "id": "f5913faf-bc4c-4e20-94ac-929f6c7e1b52",
-      "name": "Lamp 3 Right"
-    },
-    {
-      "components": {
         "BoxCollider": {
           "PhysicsMaterial": "Default"
         },
@@ -2128,24 +1737,6 @@
       },
       "id": "f85fdf0f-050a-4db8-8350-16391433e479",
       "name": "Station 3 Title"
-    },
-    {
-      "components": {
-        "ModelRenderer": {
-          "$make": {
-            "asset": "Cube",
-            "index": 0,
-            "part": "Cube"
-          },
-          "Tint": [0.95, 0.32, 0.3]
-        },
-        "Transform": {
-          "Position": [-7.2, 3.16, -27.355],
-          "Scale": [3, 0.08, 0.01]
-        }
-      },
-      "id": "f9619f48-825e-408b-8809-0915250d5428",
-      "name": "Station 3 Stripe"
     },
     {
       "components": {

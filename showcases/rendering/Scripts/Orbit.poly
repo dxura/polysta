@@ -1,0 +1,24 @@
+using Polysta;
+
+/// Circles round where it started, level, bobbing a little: a light that moves, to show what moving light does to
+/// shadows and colour.
+public class Orbit : Component
+{
+    public float Radius = 2;
+    public float Speed = 40;                       // degrees a second
+    public float Phase;                            // degrees, so several on one ring spread out
+    public float Bob = 0.3;
+
+    Vector3 centre;
+
+    protected override void OnStart()
+    {
+        centre = Transform.Position;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        float angle = (Time.Elapsed * Speed + Phase) * Mathf.Deg2Rad;
+        Transform.Position = centre + new Vector3(Mathf.Cos(angle) * Radius, Mathf.Sin(angle * 2) * Bob, Mathf.Sin(angle) * Radius);
+    }
+}

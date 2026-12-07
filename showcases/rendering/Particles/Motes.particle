@@ -1,0 +1,183 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 4,
+      "emitters": [
+        {
+          "bursts": [],
+          "enabled": true,
+          "id": "motes-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "rateOverDistance": 0,
+          "rateOverTime": 24,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            8,
+            3,
+            8
+          ],
+          "type": "box"
+        }
+      ],
+      "enabled": true,
+      "id": "motes-9",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "motes-2",
+          "type": "lifetime",
+          "value": {
+            "max": 7,
+            "min": 4,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "motes-3",
+          "type": "size",
+          "value": {
+            "max": 0.045,
+            "min": 0.02,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "motes-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0.04,
+            0
+          ],
+          "randomSpeed": 0.5,
+          "speed": {
+            "max": 0.08,
+            "min": 0.02,
+            "mode": "range"
+          },
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "motes-5",
+          "type": "color",
+          "value": [
+            1,
+            0.95,
+            0.85,
+            1
+          ]
+        }
+      ],
+      "loop": true,
+      "maxParticles": 256,
+      "modifiers": [
+        {
+          "enabled": true,
+          "frequency": 0.5,
+          "id": "motes-6",
+          "scrollSpeed": 0.2,
+          "strength": 0.25,
+          "type": "curlNoise"
+        },
+        {
+          "alpha": 1,
+          "brightness": 1.4,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                0.2,
+                [
+                  1,
+                  1,
+                  1,
+                  0.8
+                ]
+              ],
+              [
+                0.8,
+                [
+                  1,
+                  1,
+                  1,
+                  0.8
+                ]
+              ],
+              [
+                1,
+                [
+                  1,
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "motes-7",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Motes",
+      "prewarm": 4,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1.2,
+          "id": "motes-8",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

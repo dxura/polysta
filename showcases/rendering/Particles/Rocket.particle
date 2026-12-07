@@ -1,0 +1,297 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 1,
+      "emitters": [
+        {
+          "bursts": [
+            {
+              "count": [
+                1,
+                1
+              ],
+              "time": 0
+            }
+          ],
+          "enabled": true,
+          "id": "rocket-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "rateOverDistance": 0,
+          "rateOverTime": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "point"
+        }
+      ],
+      "enabled": true,
+      "id": "rocket-7",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "rocket-2",
+          "type": "lifetime",
+          "value": 0.9
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "rocket-3",
+          "type": "size",
+          "value": 0.25
+        },
+        {
+          "enabled": true,
+          "id": "rocket-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            10,
+            0
+          ],
+          "randomSpeed": 0,
+          "speed": 0,
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "rocket-5",
+          "type": "color",
+          "value": [
+            1,
+            0.9,
+            0.7,
+            1
+          ]
+        }
+      ],
+      "loop": false,
+      "maxParticles": 4,
+      "modifiers": [],
+      "name": "Rocket",
+      "prewarm": 0,
+      "renderers": [
+        {
+          "alignment": "stretchedBillboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 3,
+          "id": "rocket-6",
+          "maxStretch": 6,
+          "minStretch": 1.2,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    },
+    {
+      "delay": 0,
+      "duration": 1,
+      "emitters": [
+        {
+          "angle": 3,
+          "bursts": [
+            {
+              "count": [
+                40,
+                50
+              ],
+              "time": 0
+            }
+          ],
+          "enabled": true,
+          "id": "rocket-8",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.02,
+          "rateOverDistance": 0,
+          "rateOverTime": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "cone"
+        }
+      ],
+      "enabled": true,
+      "id": "rocket-17",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "rocket-9",
+          "type": "lifetime",
+          "value": {
+            "max": 0.9,
+            "min": 0.3,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "rocket-10",
+          "type": "size",
+          "value": {
+            "max": 0.07,
+            "min": 0.04,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "rocket-11",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0,
+            0
+          ],
+          "randomSpeed": 0,
+          "speed": {
+            "max": 10,
+            "min": 1,
+            "mode": "range"
+          },
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "rocket-12",
+          "type": "color",
+          "value": [
+            1,
+            0.75,
+            0.4,
+            1
+          ]
+        }
+      ],
+      "loop": false,
+      "maxParticles": 96,
+      "modifiers": [
+        {
+          "drag": 0.5,
+          "enabled": true,
+          "id": "rocket-13",
+          "type": "drag"
+        },
+        {
+          "enabled": true,
+          "id": "rocket-14",
+          "scale": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0.2
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  0.85,
+                  0.5,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  1,
+                  0.3,
+                  0.05,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "rocket-15",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Trail",
+      "prewarm": 0,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 2,
+          "id": "rocket-16",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

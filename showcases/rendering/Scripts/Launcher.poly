@@ -1,0 +1,48 @@
+using Polysta;
+
+/// A launch pad for one-shot effects: E sends a firework up, which bursts at the top. Nothing stays in the scene:
+/// each part is `Particles.PlayAt`, a single cycle of the effect, freed once its particles are gone.
+public class Launcher : Component, IPressable
+{
+    public ParticleAsset? Trail;
+    public ParticleAsset? Burst;
+    public float Height = 9;
+    public float Flight = 0.9;                     // seconds to the top
+    public SoundAsset? Launch;
+    public SoundAsset? Bang;
+
+    TimeSince launched = 100;
+    bool burst = true;
+    int shots;
+
+    public bool CanPress(IPressable.Event e) => burst;
+
+    public bool Press(IPressable.Event e)
+    {
+        Fire(Random.Int(0, 10000));
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) => new IPressable.Tooltip("Launcher", "celebration", "Launch");
+
+    [Rpc.Broadcast(NetFlags.Anyone)]
+    void Fire(int seed)
+    {
+        shots = seed;
+        launched = 0;
+        burst = false;
+        Particles.PlayAt(Trail, Transform.Position, Quaternion.Identity, seed);
+        Sound.Play(Launch, new PlayOptions { Position = Transform.Position, Pitch = 1.8, Volume = 0.6 });
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        if (!burst && launched > Flight)
+        {
+            burst = true;
+            Vector3 top = Transform.Position + Vector3.Up * Height;
+            Particles.PlayAt(Burst, top, Quaternion.Identity, shots);
+            Sound.Play(Bang, new PlayOptions { Position = top, Pitch = 0.6, Volume = 0.9 });
+        }
+    }
+}

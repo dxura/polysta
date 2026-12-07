@@ -1,0 +1,378 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 2,
+      "emitters": [
+        {
+          "bursts": [
+            {
+              "count": [
+                160,
+                200
+              ],
+              "time": 0
+            }
+          ],
+          "enabled": true,
+          "id": "firework-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.1,
+          "rateOverDistance": 0,
+          "rateOverTime": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "sphere"
+        }
+      ],
+      "enabled": true,
+      "id": "firework-11",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "firework-2",
+          "type": "lifetime",
+          "value": {
+            "max": 1.9,
+            "min": 1.2,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "firework-3",
+          "type": "size",
+          "value": {
+            "max": 0.1,
+            "min": 0.06,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "firework-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0,
+            0
+          ],
+          "randomSpeed": 0.1,
+          "speed": {
+            "max": 7.5,
+            "min": 5,
+            "mode": "range"
+          },
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "firework-5",
+          "type": "color",
+          "value": {
+            "a": [
+              1,
+              0.35,
+              0.5,
+              1
+            ],
+            "b": [
+              0.4,
+              0.8,
+              1,
+              1
+            ],
+            "mode": "range"
+          }
+        }
+      ],
+      "loop": false,
+      "maxParticles": 512,
+      "modifiers": [
+        {
+          "drag": 1.4,
+          "enabled": true,
+          "id": "firework-6",
+          "type": "drag"
+        },
+        {
+          "enabled": true,
+          "force": [
+            0,
+            -2.5,
+            0
+          ],
+          "id": "firework-7",
+          "space": "world",
+          "type": "force"
+        },
+        {
+          "enabled": true,
+          "id": "firework-8",
+          "scale": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                0.8,
+                0.8
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2.6,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                0.7,
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  1,
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "firework-9",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Burst",
+      "prewarm": 0,
+      "renderers": [
+        {
+          "alignment": "stretchedBillboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 2.5,
+          "id": "firework-10",
+          "maxStretch": 5,
+          "minStretch": 1.2,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.06
+        }
+      ],
+      "space": "world"
+    },
+    {
+      "delay": 0,
+      "duration": 0.3,
+      "emitters": [
+        {
+          "bursts": [
+            {
+              "count": [
+                1,
+                1
+              ],
+              "time": 0
+            }
+          ],
+          "enabled": true,
+          "id": "firework-12",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "rateOverDistance": 0,
+          "rateOverTime": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "point"
+        }
+      ],
+      "enabled": true,
+      "id": "firework-20",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "firework-13",
+          "type": "lifetime",
+          "value": 0.25
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "firework-14",
+          "type": "size",
+          "value": 2.5
+        },
+        {
+          "enabled": true,
+          "id": "firework-15",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0,
+            0
+          ],
+          "randomSpeed": 0,
+          "speed": 0,
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "firework-16",
+          "type": "color",
+          "value": [
+            1,
+            0.95,
+            0.85,
+            1
+          ]
+        }
+      ],
+      "loop": false,
+      "maxParticles": 2,
+      "modifiers": [
+        {
+          "enabled": true,
+          "id": "firework-17",
+          "scale": {
+            "keys": [
+              [
+                0,
+                0.4
+              ],
+              [
+                1,
+                1.4
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 3,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  1,
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "firework-18",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Flash",
+      "prewarm": 0,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 3,
+          "id": "firework-19",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

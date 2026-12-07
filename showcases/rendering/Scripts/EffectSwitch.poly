@@ -1,0 +1,48 @@
+using Polysta;
+
+/// A switch by a particle effect: E stops its emitter, and E again starts it. Stopped, what is already in the air
+/// finishes its life (`Stop(false)`); started, it carries on from where it was. Whether it's on is synced, so a
+/// player who joins later sees it the same.
+public class EffectSwitch : Component, IPressable
+{
+    /// What has the effect: an entity with a ParticleEmitter.
+    public Entity? Target;
+    public string Effect = "Effect";
+
+    [Sync(SyncFlags.FromHost)] public bool On = true;
+
+    bool shown = true;
+
+    public bool Press(IPressable.Event e)
+    {
+        Toggle();
+        return true;
+    }
+
+    public IPressable.Tooltip? GetTooltip(IPressable.Event e) =>
+        new IPressable.Tooltip(Effect, On ? "toggle_on" : "toggle_off", On ? "Stop" : "Start");
+
+    [Rpc.Host]
+    void Toggle()
+    {
+        On = !On;
+    }
+
+    protected override void OnUpdate(float dt)
+    {
+        ParticleEmitter? emitter = Target?.GetComponent<ParticleEmitter>();
+        if (emitter == null || On == shown)
+        {
+            return;
+        }
+        shown = On;
+        if (On)
+        {
+            emitter.Play();
+        }
+        else
+        {
+            emitter.Stop();
+        }
+    }
+}

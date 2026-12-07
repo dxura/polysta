@@ -1,0 +1,223 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 3,
+      "emitters": [
+        {
+          "arc": 360,
+          "bursts": [],
+          "enabled": true,
+          "id": "vortex-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 1,
+          "rateOverDistance": 0,
+          "rateOverTime": 90,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "thickness": 0.1,
+          "type": "ring"
+        }
+      ],
+      "enabled": true,
+      "id": "vortex-11",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "vortex-2",
+          "type": "lifetime",
+          "value": {
+            "max": 2,
+            "min": 1.2,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "vortex-3",
+          "type": "size",
+          "value": {
+            "max": 0.14,
+            "min": 0.06,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "vortex-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0.9,
+            0
+          ],
+          "randomSpeed": 0.2,
+          "speed": 0.2,
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "vortex-5",
+          "type": "color",
+          "value": {
+            "a": [
+              0.35,
+              0.85,
+              1,
+              1
+            ],
+            "b": [
+              0.7,
+              0.45,
+              1,
+              1
+            ],
+            "mode": "range"
+          }
+        }
+      ],
+      "loop": true,
+      "maxParticles": 512,
+      "modifiers": [
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "enabled": true,
+          "id": "vortex-6",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "radialPull": 1.6,
+          "tangentialSpeed": 4.5,
+          "type": "vortex"
+        },
+        {
+          "drag": 0.35,
+          "enabled": true,
+          "id": "vortex-7",
+          "type": "drag"
+        },
+        {
+          "enabled": true,
+          "id": "vortex-8",
+          "scale": {
+            "keys": [
+              [
+                0,
+                0.3
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                1,
+                0.05
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  0.5,
+                  0.9,
+                  1,
+                  0
+                ]
+              ],
+              [
+                0.15,
+                [
+                  0.45,
+                  0.85,
+                  1,
+                  1
+                ]
+              ],
+              [
+                0.85,
+                [
+                  0.75,
+                  0.4,
+                  1,
+                  0.85
+                ]
+              ],
+              [
+                1,
+                [
+                  0.6,
+                  0.2,
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "vortex-9",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Vortex",
+      "prewarm": 1.5,
+      "renderers": [
+        {
+          "alignment": "stretchedBillboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1.5,
+          "id": "vortex-10",
+          "maxStretch": 5,
+          "minStretch": 1.2,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.06
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

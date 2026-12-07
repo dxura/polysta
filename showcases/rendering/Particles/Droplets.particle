@@ -1,0 +1,205 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 0.6,
+      "emitters": [
+        {
+          "bursts": [
+            {
+              "count": [
+                18,
+                26
+              ],
+              "time": 0
+            }
+          ],
+          "enabled": true,
+          "id": "droplets-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.05,
+          "rateOverDistance": 0,
+          "rateOverTime": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "sphere"
+        }
+      ],
+      "enabled": true,
+      "id": "droplets-11",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "droplets-2",
+          "type": "lifetime",
+          "value": {
+            "max": 0.7,
+            "min": 0.35,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "droplets-3",
+          "type": "size",
+          "value": {
+            "max": 0.11,
+            "min": 0.05,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "droplets-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0,
+            0
+          ],
+          "randomSpeed": 0.3,
+          "speed": {
+            "max": 3.5,
+            "min": 1.5,
+            "mode": "range"
+          },
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "droplets-5",
+          "type": "color",
+          "value": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "loop": false,
+      "maxParticles": 128,
+      "modifiers": [
+        {
+          "enabled": true,
+          "force": [
+            0,
+            -9.8,
+            0
+          ],
+          "id": "droplets-6",
+          "space": "world",
+          "type": "force"
+        },
+        {
+          "drag": 1,
+          "enabled": true,
+          "id": "droplets-7",
+          "type": "drag"
+        },
+        {
+          "enabled": true,
+          "id": "droplets-8",
+          "scale": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0.3
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 1,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                0.7,
+                [
+                  1,
+                  1,
+                  1,
+                  0.9
+                ]
+              ],
+              [
+                1,
+                [
+                  1,
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "droplets-9",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Droplets",
+      "prewarm": 0,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "transparent",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1,
+          "id": "droplets-10",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

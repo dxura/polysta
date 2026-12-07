@@ -1,0 +1,2581 @@
+{
+  "format": 2,
+  "kind": "scene",
+  "entities": [
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [5.2, 0.5, -7.4],
+          "Scale": [0.12, 1, 0.12]
+        }
+      },
+      "id": "035028ab-94bf-4aab-9d4b-85c8bf718bd0",
+      "name": "Vortex Switch Post"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.14,
+          "Text": "Point and spot lights, moving: an Orbit script\nand the built-in Spin. A volume darkens the hall"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -39.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "06b4068f-5f66-48fc-8324-11ead3bf8c05",
+      "name": "Station 4 How"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -15.4],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "07efc405-0686-476e-b047-ef1afd8669cf",
+      "name": "Station 2 Board"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.43, 0.47]
+        },
+        "Transform": {
+          "Position": [0, 2.3, -53],
+          "Scale": [14, 4.6, 0.3]
+        }
+      },
+      "id": "0cba9e9e-cf0a-4a08-8d55-bd83b14c197d",
+      "name": "Hall Back"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-5.2, 0.5, -7.4],
+          "Scale": [0.12, 1, 0.12]
+        }
+      },
+      "id": "1059a57a-eb78-41b0-a2ec-d7fb47ba822a",
+      "name": "Fire Switch Post"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [1, 1, 0.95]
+        },
+        "Transform": {
+          "Position": [5.4, 3.3, -34],
+          "Scale": [0.35, 0.35, 0.35]
+        }
+      },
+      "id": "1432f2b7-d373-40df-a21b-769634f31c63",
+      "name": "Dream Lamp"
+    },
+    {
+      "components": {
+        "PointLight": {
+          "Color": [1, 0.55, 0.8],
+          "Intensity": 3,
+          "Range": 5
+        },
+        "Transform": {
+          "Position": [5.4, 3, -34]
+        }
+      },
+      "id": "14c9059f-b946-48b4-a63c-e23aafb5d9fc",
+      "name": "Dream Light"
+    },
+    {
+      "components": {
+        "Sun": {},
+        "Transform": {
+          "Position": [-40, 85, 75],
+          "Rotation": [-45, -28.07249, 0]
+        }
+      },
+      "id": "1b991bf2-9ead-46e0-ab94-80c1c417faa5",
+      "name": "Sun"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.4, 0.26]
+        },
+        "Transform": {
+          "Position": [3, 0.5, -21.4]
+        }
+      },
+      "id": "1bf21d26-a28f-422b-bef8-f9cf8cfdbba7",
+      "name": "Crate 1"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-3.6, 1.75, -34],
+          "Scale": [0.2, 3.5, 3.8]
+        }
+      },
+      "id": "1dfd73fb-59a6-4416-aaf6-0ba1ab4f87d9",
+      "name": "Noir Booth Right"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [1.8, 1.75, -34],
+          "Scale": [0.2, 3.5, 3.8]
+        }
+      },
+      "id": "1e8d22ed-5992-42aa-a09e-f463ae16a30c",
+      "name": "Retro Booth Right"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.2, 0.19, 0.18]
+        },
+        "Transform": {
+          "Position": [-5.2, 0.1, -10],
+          "Scale": [1.4, 0.2, 1.4]
+        }
+      },
+      "id": "1fa07472-9f2e-4ea3-9c72-5292a1642f1e",
+      "name": "Fire Pit"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Priority": 1,
+          "Size": [0.3, 0.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000003"
+          }
+        },
+        "Transform": {
+          "Position": [6.65, 1.9, -23.9],
+          "Rotation": [-0, 0, 94]
+        }
+      },
+      "id": "20db0941-53a6-4339-ab5a-032785464d2f",
+      "name": "Bullet Hole 3"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.72, 0.5, 1],
+          "Size": 0.3,
+          "Text": "Paint me"
+        },
+        "Transform": {
+          "Position": [-4.2, 4.3, -23.75],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "22c31312-a986-41af-8953-4dda6be9d4ff",
+      "name": "Paint Wall Label"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.2, 0.45, 0.25]
+        },
+        "Transform": {
+          "Position": [0, 0.03, -34],
+          "Scale": [3.4, 0.04, 3.8]
+        }
+      },
+      "id": "23d82c22-ebed-44b7-8b4e-54916317179a",
+      "name": "Retro Booth Floor"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [0, 4.7, 2],
+          "Scale": [7.5, 0.7, 0.7]
+        }
+      },
+      "id": "2455798d-3dd8-486c-9ff0-165f07d0ced3",
+      "name": "Arch Beam"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.9, 0.9, 0.9]
+        },
+        "Transform": {
+          "Position": [-6, 0.5, -34.8]
+        }
+      },
+      "id": "278313b0-2cee-4e14-a542-3a7be9e61329",
+      "name": "Noir Ball"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.85, 0.82, 0.75]
+        },
+        "Transform": {
+          "Position": [6.6, 1.5, -24],
+          "Scale": [2.4, 3, 0.2]
+        }
+      },
+      "id": "2f3180a6-87ce-4c2b-a5a7-de2d5e793cc0",
+      "name": "Target Board"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [1, 0.85, 0.3]
+        },
+        "Transform": {
+          "Position": [-4.7, 0.4, -34.9],
+          "Scale": [0.8, 0.8, 0.8]
+        }
+      },
+      "id": "2f95d16d-2b5e-4b8f-9521-e9e6864a00fa",
+      "name": "Noir Box"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.43, 0.47]
+        },
+        "Transform": {
+          "Position": [7, 2.3, -47],
+          "Scale": [0.3, 4.6, 12]
+        }
+      },
+      "id": "30ce6dbd-c20e-4fab-82c5-6ac56c568f47",
+      "name": "Hall Right"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62]
+        },
+        "Transform": {
+          "Position": [0, 0.7, -62.2],
+          "Scale": [18.8, 1.4, 0.4]
+        }
+      },
+      "id": "32484274-897b-4c95-add7-6a00e3d5bb1c",
+      "name": "Far Wall"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.35, 0.3, 0.6]
+        },
+        "Transform": {
+          "Position": [5.2, 0.03, -10],
+          "Scale": [2.2, 0.04, 2.2]
+        }
+      },
+      "id": "3376ef36-832c-4a76-b1b3-6faa6ce8e6f3",
+      "name": "Vortex Ring"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Size": [0.9, 1.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000005"
+          },
+          "Tint": [0.72, 0.5, 1],
+          "TintAlpha": 0.85
+        },
+        "Transform": {
+          "Position": [0, 0, -1],
+          "Rotation": [-90, -0, 0]
+        }
+      },
+      "id": "341653ce-a9eb-432d-a695-ffd6f886899e",
+      "name": "Way Arrow 1"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.82, 0.82, 0.8]
+        },
+        "Transform": {
+          "Position": [-4.2, 2, -24],
+          "Scale": [7.5, 4, 0.4]
+        }
+      },
+      "id": "34992b6f-a149-41c9-ba51-a02c4a3123e6",
+      "name": "Paint Wall"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.27, 0.29, 0.33]
+        },
+        "Transform": {
+          "Position": [0, -0.5, -27],
+          "Scale": [18, 1, 70]
+        }
+      },
+      "id": "3655dedf-e336-443d-aa03-29ba8b5fafdc",
+      "name": "Floor"
+    },
+    {
+      "components": {
+        "ParticleEmitter": {
+          "Effect": {
+            "asset": "8b13f9ba-4903-49b6-af64-b49f0e45da56"
+          }
+        },
+        "Transform": {
+          "Position": [1.75, 0.32, -10]
+        }
+      },
+      "id": "366a7c8f-a5af-4182-82d6-c9327c8d0439",
+      "name": "Sparks"
+    },
+    {
+      "components": {
+        "PaintGun": {
+          "Cooldown": 0.12,
+          "Droplets": {
+            "asset": "b47d9689-f30b-4458-8289-2030830068db"
+          },
+          "Lifetime": 45,
+          "Range": 40,
+          "Size": 1.1,
+          "Splat": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000001"
+          },
+          "Throw": {
+            "asset": "Body impact 2"
+          }
+        },
+        "Transform": {}
+      },
+      "id": "37043fc8-8bc0-4faf-b5a8-aba2eaa502cf",
+      "name": "Paint Gun"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.8, 0.8, 0.82]
+        },
+        "Transform": {
+          "Position": [4.5, 2.3, -50.5],
+          "Scale": [0.6, 4.6, 0.6]
+        }
+      },
+      "id": "3a42b980-6ba2-406f-8819-df344dcc3cc4",
+      "name": "Pillar 2"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.16,
+          "Text": "Fountain"
+        },
+        "Transform": {
+          "Position": [1.75, 1.5, -7.4],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "3a76187e-3d55-4580-bd7d-b87cbf86213b",
+      "name": "Fountain Label"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.7, 0.7, 0.72]
+        },
+        "Transform": {
+          "Position": [0, 0.4, -47],
+          "Scale": [1.6, 0.8, 1.6]
+        }
+      },
+      "id": "3bad0b32-b673-42a2-a692-7e7feafdd786",
+      "name": "Statue Plinth"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.4, 0.26]
+        },
+        "Transform": {
+          "Position": [4.2, 0.4, -20.6],
+          "Scale": [0.8, 0.8, 0.8]
+        }
+      },
+      "id": "3c17173e-c50c-41e2-87a7-c487485ed94c",
+      "name": "Crate 2"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [1, 0.85, 0.3]
+        },
+        "Transform": {
+          "Position": [6.1, 0.4, -34.9],
+          "Scale": [0.8, 0.8, 0.8]
+        }
+      },
+      "id": "403a6392-2949-43fc-b1f4-4c56ee6c55c5",
+      "name": "Dream Box"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Size": [2.2, 2.2, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000004"
+          },
+          "Tint": [0.1, 0.1, 0.12]
+        },
+        "Transform": {
+          "Position": [6.6, 1.5, -23.9]
+        }
+      },
+      "id": "4199caec-df1e-494b-bc15-a3e7b2dbf1fb",
+      "name": "Target Board Ring"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [5.4, 1.75, -35.9],
+          "Scale": [3.8, 3.5, 0.2]
+        }
+      },
+      "id": "44f1defa-cee3-4b38-ba1b-579704b997a2",
+      "name": "Dream Booth Back"
+    },
+    {
+      "components": {
+        "PostProcessVolume": {
+          "BlendDistance": 1.5,
+          "PostProcessing": "{\"colorGrading\":{\"enabled\":true,\"postExposure\":0,\"contrast\":0.35,\"saturation\":-1,\"temperature\":0},\"vignette\":{\"enabled\":true,\"intensity\":0.6,\"smoothness\":0.35,\"roundness\":1},\"filmGrain\":{\"enabled\":true,\"intensity\":0.3,\"response\":0.5}}",
+          "Priority": 1,
+          "Size": [3.4, 3.5, 3.8]
+        },
+        "Transform": {
+          "Position": [-5.4, 1.75, -34]
+        }
+      },
+      "id": "45df2b8c-3e7d-4425-90ce-f426d8757b9c",
+      "name": "Noir Volume"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.43, 0.47]
+        },
+        "Transform": {
+          "Position": [-4.5, 2.3, -41],
+          "Scale": [5, 4.6, 0.3]
+        }
+      },
+      "id": "463c8d9f-5ca3-47aa-8cf2-8429fa5b5b1b",
+      "name": "Hall Front Left"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-1.8, 1.75, -34],
+          "Scale": [0.2, 3.5, 3.8]
+        }
+      },
+      "id": "4715ac50-282e-4e56-971c-0e9dc3b47e61",
+      "name": "Retro Booth Left"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.16,
+          "Text": "Chimney"
+        },
+        "Transform": {
+          "Position": [-1.75, 1.5, -7.4],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "47a94bdd-d4fb-4335-a08d-d82398e93dfa",
+      "name": "Chimney Label"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.12,
+          "Text": "Decals on decals: Priority says which is on top"
+        },
+        "Transform": {
+          "Position": [5.2, 3.35, -23.75],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "496d0c32-b392-4e3f-bf4f-61dfcd031b7d",
+      "name": "Decal Note"
+    },
+    {
+      "components": {
+        "ParticleEmitter": {
+          "Effect": {
+            "asset": "7595972d-7632-4d13-9e9e-87cd5fced8d9"
+          }
+        },
+        "Transform": {
+          "Position": [-1.75, 2.7, -10]
+        }
+      },
+      "id": "4b916223-a2ff-4eb4-9c6e-3d22e692aef5",
+      "name": "Smoke"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -27.4],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "4bfe9706-fd26-44d9-a3c0-f97c16a17ba1",
+      "name": "Station 3 Board"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.34, 0.36, 0.41]
+        },
+        "Transform": {
+          "Position": [0, 0.01, -8],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "4cad7692-2a44-4e99-a2c0-38363a33eb37",
+      "name": "Station 1 Plate"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.4, 0.9, 0.5],
+          "Size": 0.3,
+          "Text": "Retro"
+        },
+        "Transform": {
+          "Position": [0, 3.95, -32.05],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "4f40f3a3-98e1-4c28-a149-704362fb44e8",
+      "name": "Retro Label"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.72, 0.5, 1],
+          "Size": 0.6,
+          "Text": "Rendering"
+        },
+        "Transform": {
+          "Position": [0, 5.15, 2.4],
+          "Rotation": [-0, 180, 0]
+        }
+      },
+      "id": "4f696be0-4cd9-4e6f-8163-006b7be73888",
+      "name": "Arch Title"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.43, 0.47]
+        },
+        "Transform": {
+          "Position": [4.5, 2.3, -41],
+          "Scale": [5, 4.6, 0.3]
+        }
+      },
+      "id": "541ae506-a125-48ce-a050-852d12c06d87",
+      "name": "Hall Front Right"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.8, 0.8, 0.82]
+        },
+        "Transform": {
+          "Position": [4.5, 2.3, -43.5],
+          "Scale": [0.6, 4.6, 0.6]
+        }
+      },
+      "id": "5421be08-b41f-4770-a847-88b8eabf2ced",
+      "name": "Pillar 4"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Size": [3.2, 3.2, 0.6],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000002"
+          },
+          "TintAlpha": 0.9
+        },
+        "Transform": {
+          "Position": [3.5, 0, -21],
+          "Rotation": [-90, -0, 0]
+        }
+      },
+      "id": "5453ea92-30e3-49f4-86af-2d8465b8f990",
+      "name": "Scorch"
+    },
+    {
+      "components": {
+        "SpawnPoint": {},
+        "Transform": {
+          "Position": [0, 0, 5.5]
+        }
+      },
+      "id": "5480bd5e-7dd1-4fa6-b3f1-fd8997b2aa23",
+      "name": "Spawn Point"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.72, 0.5, 1],
+          "Size": 0.3,
+          "Text": "04  Lights"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -39.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "553fb039-ee05-4d13-a4de-3ccf34daa903",
+      "name": "Station 4 Title"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Priority": 1,
+          "Size": [0.3, 0.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000003"
+          }
+        },
+        "Transform": {
+          "Position": [7.05, 1.05, -23.9],
+          "Rotation": [-0, 0, 141]
+        }
+      },
+      "id": "555a9de2-aa1d-4788-a569-40356a8f7312",
+      "name": "Bullet Hole 4"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.9, 0.9, 0.9],
+          "Size": 0.3,
+          "Text": "Noir"
+        },
+        "Transform": {
+          "Position": [-5.4, 3.95, -32.05],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "55f1b0f3-7573-4975-b495-cb2e22318cf3",
+      "name": "Noir Label"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.45, 0.3, 0.26]
+        },
+        "Transform": {
+          "Position": [-1.75, 1.3, -10],
+          "Scale": [0.9, 2.6, 0.9]
+        }
+      },
+      "id": "5767a890-4a52-4d7a-8725-bcee2a446398",
+      "name": "Chimney"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.72, 0.5, 1],
+          "Size": 0.3,
+          "Text": "02  Decals"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -15.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "58793ec9-ab16-4215-bec3-f3e27e42219e",
+      "name": "Station 2 Title"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Priority": 1,
+          "Size": [0.3, 0.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000003"
+          }
+        },
+        "Transform": {
+          "Position": [6.3, 1.75, -23.9]
+        }
+      },
+      "id": "58a991a1-837b-4d24-8cb3-a592091f922d",
+      "name": "Bullet Hole 1"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [7.2, 1.75, -34],
+          "Scale": [0.2, 3.5, 3.8]
+        }
+      },
+      "id": "59907ba1-e109-45af-bcb7-502f415d00cd",
+      "name": "Dream Booth Right"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.72, 0.5, 1],
+          "Size": 0.3,
+          "Text": "03  Post-processing volumes"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -27.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "5c2f6440-bb01-4167-918a-95e187c9e910",
+      "name": "Station 3 Title"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default",
+          "Size": [0.4, 0.3, 0.2]
+        },
+        "EffectSwitch": {
+          "Effect": "Sparks",
+          "Target": {
+            "entity": "366a7c8f-a5af-4182-82d6-c9327c8d0439"
+          }
+        },
+        "Transform": {
+          "Position": [1.75, 1.1, -7.4]
+        }
+      },
+      "id": "609a9418-cb90-4efb-8d1c-dd58b9e5e6b6",
+      "name": "Fountain Switch",
+      "network": {
+        "mode": "object"
+      }
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.5, 1]
+        },
+        "Transform": {
+          "Scale": [0.4, 0.3, 0.2]
+        }
+      },
+      "id": "b980a37c-5283-47ca-97e6-9b7c530a3df8",
+      "name": "Fountain Switch Face",
+      "parent": "609a9418-cb90-4efb-8d1c-dd58b9e5e6b6"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [1, 1, 0.95]
+        },
+        "Transform": {
+          "Position": [-5.4, 3.3, -34],
+          "Scale": [0.35, 0.35, 0.35]
+        }
+      },
+      "id": "656b69c6-b98f-48ac-b47c-c85a8a67a41a",
+      "name": "Noir Lamp"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.14,
+          "Text": "Walk into a booth: its PostProcessVolume blends in\nover its blend distance, over the camera's own effects"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -27.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "6ba19e37-cd03-436e-8a6f-b204e1fcbeb4",
+      "name": "Station 3 How"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Priority": 1,
+          "Size": [0.3, 0.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000003"
+          }
+        },
+        "Transform": {
+          "Position": [6.75, 1.4, -23.9],
+          "Rotation": [-0, 0, 47]
+        }
+      },
+      "id": "6cdea798-e11d-483f-a043-237fac64836d",
+      "name": "Bullet Hole 2"
+    },
+    {
+      "components": {
+        "Orbit": {
+          "Bob": 0.4,
+          "Phase": 0,
+          "Radius": 3,
+          "Speed": 35
+        },
+        "PointLight": {
+          "Color": [1, 0.3, 0.25],
+          "Intensity": 5,
+          "Range": 7
+        },
+        "Transform": {
+          "Position": [0, 1.6, -47]
+        }
+      },
+      "id": "6d82e7f3-04ce-4b74-9e8e-2f41c68d866e",
+      "name": "Orb 1"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [1, 0.3, 0.25]
+        },
+        "Transform": {
+          "Scale": [0.25, 0.25, 0.25]
+        }
+      },
+      "id": "c9c457b4-35e1-4a60-8752-381d9afde24e",
+      "name": "Orb 1 Glow",
+      "parent": "6d82e7f3-04ce-4b74-9e8e-2f41c68d866e"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [1, 0.85, 0.3]
+        },
+        "Transform": {
+          "Position": [0.7, 0.4, -34.9],
+          "Scale": [0.8, 0.8, 0.8]
+        }
+      },
+      "id": "7191dfeb-b010-462a-91b8-e79d1575355d",
+      "name": "Retro Box"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Size": [0.9, 1.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000005"
+          },
+          "Tint": [0.72, 0.5, 1],
+          "TintAlpha": 0.85
+        },
+        "Transform": {
+          "Position": [0, 0, -38],
+          "Rotation": [-90, -0, 0]
+        }
+      },
+      "id": "72428ffb-1722-4683-a6a6-eea28930eef9",
+      "name": "Way Arrow 4"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.92, 0.92, 0.9]
+        },
+        "Transform": {
+          "Position": [0, 1.6, -47],
+          "Scale": [0.9, 1.6, 0.9]
+        }
+      },
+      "id": "731ca65d-bd46-45ba-9c9b-c45cfa7ff23d",
+      "name": "Statue"
+    },
+    {
+      "components": {
+        "ParticleEmitter": {
+          "Effect": {
+            "asset": "f40e6f57-8edb-47a9-9d88-8c0093a676e7"
+          }
+        },
+        "Transform": {
+          "Position": [5.2, 0.1, -10]
+        }
+      },
+      "id": "76ffa18c-b7d7-4941-8b96-82e6754a94d0",
+      "name": "Vortex"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.34, 0.36, 0.41]
+        },
+        "Transform": {
+          "Position": [0, 0.01, -32],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "7b764ca0-78be-4ba3-82ef-d47b8fab845e",
+      "name": "Station 3 Plate"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.43, 0.47]
+        },
+        "Transform": {
+          "Position": [0, 3.8, -41],
+          "Scale": [4, 1.6, 0.3]
+        }
+      },
+      "id": "80db04f3-5fa6-4138-8bc3-1c159ed88869",
+      "name": "Hall Lintel"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.72, 0.5, 1],
+          "Size": 0.3,
+          "Text": "The hall"
+        },
+        "Transform": {
+          "Position": [0, 4.25, -40.8],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "81650e3a-727f-4e1b-8de5-f105c4ae9361",
+      "name": "Hall Title"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -39.4],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "827c1485-4d4c-4cc8-b7e6-d53a29ce023b",
+      "name": "Station 4 Board"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.31, 0.33, 0.38]
+        },
+        "Transform": {
+          "Position": [0, 0.01, -20],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "8832ab96-52a0-401c-890c-4e7945d0c27e",
+      "name": "Station 2 Plate"
+    },
+    {
+      "components": {
+        "PostProcessVolume": {
+          "BlendDistance": 2.5,
+          "PostProcessing": "{\"tonemapping\":{\"enabled\":true,\"mode\":1,\"exposure\":0.55},\"bloom\":{\"enabled\":true,\"intensity\":0.6,\"threshold\":0.7,\"spread\":0.9},\"vignette\":{\"enabled\":true,\"intensity\":0.35,\"smoothness\":0.3,\"roundness\":1}}",
+          "Priority": 1,
+          "Size": [13.4, 4.6, 11.4]
+        },
+        "Transform": {
+          "Position": [0, 2.3, -47]
+        }
+      },
+      "id": "8a08e0ed-ce42-4a88-b276-5876c7aeea31",
+      "name": "Hall Volume"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.16,
+          "Text": "Fire"
+        },
+        "Transform": {
+          "Position": [-5.2, 1.5, -7.4],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "8bed44ba-2e40-409b-a740-bc5811e5e47d",
+      "name": "Fire Label"
+    },
+    {
+      "components": {
+        "Orbit": {
+          "Bob": 0.4,
+          "Phase": 240,
+          "Radius": 3,
+          "Speed": 35
+        },
+        "PointLight": {
+          "Color": [0.3, 0.5, 1],
+          "Intensity": 5,
+          "Range": 7
+        },
+        "Transform": {
+          "Position": [0, 1.6, -47]
+        }
+      },
+      "id": "8d72caa2-4877-43a3-ade1-fd6e52c79de8",
+      "name": "Orb 3"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.3, 0.5, 1]
+        },
+        "Transform": {
+          "Scale": [0.25, 0.25, 0.25]
+        }
+      },
+      "id": "4b2ae61f-48a8-4208-a0a3-069f73179295",
+      "name": "Orb 3 Glow",
+      "parent": "8d72caa2-4877-43a3-ade1-fd6e52c79de8"
+    },
+    {
+      "components": {
+        "Orbit": {
+          "Bob": 0.4,
+          "Phase": 120,
+          "Radius": 3,
+          "Speed": 35
+        },
+        "PointLight": {
+          "Color": [0.3, 1, 0.4],
+          "Intensity": 5,
+          "Range": 7
+        },
+        "Transform": {
+          "Position": [0, 1.6, -47]
+        }
+      },
+      "id": "90089378-2071-4882-89ff-f32a2c351085",
+      "name": "Orb 2"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.3, 1, 0.4]
+        },
+        "Transform": {
+          "Scale": [0.25, 0.25, 0.25]
+        }
+      },
+      "id": "cfd6baf3-f050-4549-bd37-8d15d50ecdd8",
+      "name": "Orb 2 Glow",
+      "parent": "90089378-2071-4882-89ff-f32a2c351085"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -15.4],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "91cac3ea-2656-41e8-9686-0c76936e207f",
+      "name": "Station 2 Post"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.45, 0.45, 0.45]
+        },
+        "Transform": {
+          "Position": [-5.4, 0.03, -34],
+          "Scale": [3.4, 0.04, 3.8]
+        }
+      },
+      "id": "932cb20e-257e-4aff-8b97-88fef34b4f81",
+      "name": "Noir Booth Floor"
+    },
+    {
+      "components": {
+        "PointLight": {
+          "Color": [0.4, 0.9, 0.5],
+          "Intensity": 3,
+          "Range": 5
+        },
+        "Transform": {
+          "Position": [0, 3, -34]
+        }
+      },
+      "id": "94d84786-9a99-42d1-8806-4332c87217f8",
+      "name": "Retro Light"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [1, 1, 0.95]
+        },
+        "Transform": {
+          "Position": [0, 3.3, -34],
+          "Scale": [0.35, 0.35, 0.35]
+        }
+      },
+      "id": "983f458b-ddf8-466f-868c-e552c2215332",
+      "name": "Retro Lamp"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [0, 1.75, -35.9],
+          "Scale": [3.8, 3.5, 0.2]
+        }
+      },
+      "id": "9942cabb-76e6-41f6-a26f-4fd349a63578",
+      "name": "Retro Booth Back"
+    },
+    {
+      "components": {
+        "PostProcessVolume": {
+          "BlendDistance": 1.5,
+          "PostProcessing": "{\"bloom\":{\"enabled\":true,\"intensity\":0.7,\"threshold\":0.6,\"spread\":1},\"glow\":{\"enabled\":true,\"intensity\":0.9,\"threshold\":0.4,\"radius\":2},\"colorGrading\":{\"enabled\":true,\"postExposure\":0.3,\"contrast\":-0.1,\"saturation\":0.2,\"temperature\":-0.3}}",
+          "Priority": 1,
+          "Size": [3.4, 3.5, 3.8]
+        },
+        "Transform": {
+          "Position": [5.4, 1.75, -34]
+        }
+      },
+      "id": "995f40ce-8ef5-4fba-8a43-b2baa5807688",
+      "name": "Dream Volume"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [3.4, 2.2, 2],
+          "Scale": [0.7, 4.4, 0.7]
+        }
+      },
+      "id": "9aa6ac03-688f-400e-bb60-22e3b6e19239",
+      "name": "Arch Right"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -39.4],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "9b2982f8-b4cd-47f1-9c82-849fa0999529",
+      "name": "Station 4 Post"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.4, 0.9, 0.5]
+        },
+        "Transform": {
+          "Position": [-0.6, 0.5, -34.8]
+        }
+      },
+      "id": "9d455e7b-4b48-438f-bbdb-18fcf99ab3d1",
+      "name": "Retro Ball"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-5.4, 1.75, -35.9],
+          "Scale": [3.8, 3.5, 0.2]
+        }
+      },
+      "id": "9e0f381f-584b-438e-9b2c-38350c7e3d03",
+      "name": "Noir Booth Back"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-3.4, 2.2, 2],
+          "Scale": [0.7, 4.4, 0.7]
+        }
+      },
+      "id": "9e921e0e-42ec-4f44-9b5b-fc8c3475b696",
+      "name": "Arch Left"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.8, 0.8, 0.82]
+        },
+        "Transform": {
+          "Position": [-4.5, 2.3, -43.5],
+          "Scale": [0.6, 4.6, 0.6]
+        }
+      },
+      "id": "9eb85662-d0c3-402e-bd07-e250f55f75d9",
+      "name": "Pillar 3"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-5.4, 3.6, -34],
+          "Scale": [3.8, 0.2, 4]
+        }
+      },
+      "id": "a0939c78-abe0-4616-9c6c-aa1cbd3d618a",
+      "name": "Noir Booth Roof"
+    },
+    {
+      "components": {
+        "Camera": {
+          "PostProcessing": "{\"tonemapping\":{\"enabled\":true,\"mode\":0,\"exposure\":1},\"ao\":{\"enabled\":true,\"intensity\":0.8,\"radius\":0.5,\"bias\":0.025},\"bloom\":{\"enabled\":true,\"intensity\":0.35,\"threshold\":0.9,\"spread\":0.6}}"
+        },
+        "SoundListener": {},
+        "Transform": {
+          "Position": [0, 6, 14],
+          "Rotation": [-23.19859, 0, 0]
+        }
+      },
+      "id": "a30fc98e-f313-4bb5-9a3e-32a0a4883fbd",
+      "name": "Camera"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default",
+          "Size": [0.4, 0.3, 0.2]
+        },
+        "EffectSwitch": {
+          "Effect": "Fire",
+          "Target": {
+            "entity": "ba5da6d0-79a8-42af-aa67-f4d3932128fc"
+          }
+        },
+        "Transform": {
+          "Position": [-5.2, 1.1, -7.4]
+        }
+      },
+      "id": "a442724d-0354-4523-ab03-cc2647ef6629",
+      "name": "Fire Switch",
+      "network": {
+        "mode": "object"
+      }
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.5, 1]
+        },
+        "Transform": {
+          "Scale": [0.4, 0.3, 0.2]
+        }
+      },
+      "id": "ccfb6f44-7246-4442-8779-654def7e2027",
+      "name": "Fire Switch Face",
+      "parent": "a442724d-0354-4523-ab03-cc2647ef6629"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [0.92, 0.92, 0.9]
+        },
+        "Transform": {
+          "Position": [0, 2.75, -47],
+          "Scale": [0.8, 0.8, 0.8]
+        }
+      },
+      "id": "a5f2cc90-a9c9-4443-b599-d7131d348e72",
+      "name": "Statue Head"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [0, 3.6, -34],
+          "Scale": [3.8, 0.2, 4]
+        }
+      },
+      "id": "a97194be-da7d-4174-b4e6-dd4938523584",
+      "name": "Retro Booth Roof"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.43, 0.47]
+        },
+        "Transform": {
+          "Position": [0, 4.6, -47],
+          "Scale": [14, 0.3, 12]
+        }
+      },
+      "id": "ab012479-edf3-4ea8-9712-d4cae97d0d4e",
+      "name": "Hall Roof"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [1, 0.55, 0.8],
+          "Size": 0.3,
+          "Text": "Dream"
+        },
+        "Transform": {
+          "Position": [5.4, 3.95, -32.05],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "ac5e812b-fe50-4b43-ba0f-06d70d33fe9b",
+      "name": "Dream Label"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62]
+        },
+        "Transform": {
+          "Position": [9.2, 0.7, -27],
+          "Scale": [0.4, 1.4, 70]
+        }
+      },
+      "id": "b0aece02-b562-4b6b-bf4f-e933386cc0cc",
+      "name": "Wall Right"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.14,
+          "Text": "Decal components project a texture onto what is in their box\nLeft mouse paints: Decals.Project, cosmetic"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -15.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "b35b5f8a-b294-4960-adbe-a90052d28e62",
+      "name": "Station 2 How"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Sphere",
+            "index": 0,
+            "part": "Sphere"
+          },
+          "Tint": [1, 0.55, 0.8]
+        },
+        "Transform": {
+          "Position": [4.8, 0.5, -34.8]
+        }
+      },
+      "id": "b5aef90f-9b93-4f5f-a761-944d78f5b122",
+      "name": "Dream Ball"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -3.4],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "b8e12545-33bd-45c4-ab45-aaee29a55194",
+      "name": "Station 1 Post"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.5, 0.275, 0.4]
+        },
+        "Transform": {
+          "Position": [5.4, 0.03, -34],
+          "Scale": [3.4, 0.04, 3.8]
+        }
+      },
+      "id": "ba47eb8e-90f7-4f0e-aef9-6a004a99399a",
+      "name": "Dream Booth Floor"
+    },
+    {
+      "components": {
+        "ParticleEmitter": {
+          "Effect": {
+            "asset": "2a54f40d-1fcf-4974-87d4-d33de6160b2f"
+          }
+        },
+        "Transform": {
+          "Position": [-5.2, 0.25, -10]
+        }
+      },
+      "id": "ba5da6d0-79a8-42af-aa67-f4d3932128fc",
+      "name": "Fire"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default",
+          "Size": [0.4, 0.3, 0.2]
+        },
+        "EffectSwitch": {
+          "Effect": "Vortex",
+          "Target": {
+            "entity": "76ffa18c-b7d7-4941-8b96-82e6754a94d0"
+          }
+        },
+        "Transform": {
+          "Position": [5.2, 1.1, -7.4]
+        }
+      },
+      "id": "bbe59ba8-b28f-4bd8-a2bf-df09c3f38f9e",
+      "name": "Vortex Switch",
+      "network": {
+        "mode": "object"
+      }
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.5, 1]
+        },
+        "Transform": {
+          "Scale": [0.4, 0.3, 0.2]
+        }
+      },
+      "id": "52fe72d0-711a-4173-93d8-407132c78744",
+      "name": "Vortex Switch Face",
+      "parent": "bbe59ba8-b28f-4bd8-a2bf-df09c3f38f9e"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [3.6, 1.75, -34],
+          "Scale": [0.2, 3.5, 3.8]
+        }
+      },
+      "id": "bed8274a-1ecf-4709-ba65-4cbce8274e2b",
+      "name": "Dream Booth Left"
+    },
+    {
+      "components": {
+        "PostProcessVolume": {
+          "BlendDistance": 1.5,
+          "PostProcessing": "{\"colorGrading\":{\"enabled\":true,\"postExposure\":0,\"contrast\":0.2,\"saturation\":0.35,\"temperature\":0.3},\"chromaticAberration\":{\"enabled\":true,\"intensity\":4,\"distortion\":0.6},\"pixelation\":{\"enabled\":true,\"pixelSize\":6}}",
+          "Priority": 1,
+          "Size": [3.4, 3.5, 3.8]
+        },
+        "Transform": {
+          "Position": [0, 1.75, -34]
+        }
+      },
+      "id": "bf48fe3c-83d3-4a31-b2a5-5a858602b9d2",
+      "name": "Retro Volume"
+    },
+    {
+      "components": {
+        "Text": {
+          "Color": [0.72, 0.5, 1],
+          "Size": 0.3,
+          "Text": "01  Particles"
+        },
+        "Transform": {
+          "Position": [-7.2, 2.62, -3.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "c0ada1b7-4fc6-49c0-b3f7-d11711b668aa",
+      "name": "Station 1 Title"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Priority": 1,
+          "Size": [0.3, 0.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000003"
+          }
+        },
+        "Transform": {
+          "Position": [6.05, 1.2, -23.9],
+          "Rotation": [-0, 0, -172]
+        }
+      },
+      "id": "c185bec1-6acf-47c4-a793-9d77af042adf",
+      "name": "Bullet Hole 5"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 0.9, -27.4],
+          "Scale": [0.12, 1.8, 0.12]
+        }
+      },
+      "id": "c234a342-3b0c-482b-8c0e-ddeb3f8fb680",
+      "name": "Station 3 Post"
+    },
+    {
+      "components": {
+        "PostProcessVolume": {
+          "BlendDistance": 0,
+          "PostProcessing": "{\"colorGrading\":{\"enabled\":true,\"postExposure\":0,\"contrast\":0.08,\"saturation\":0.1,\"temperature\":0.05}}",
+          "Priority": -10,
+          "Size": [1, 1, 1],
+          "Unbounded": true
+        },
+        "Transform": {
+          "Position": [0, 2, -32]
+        }
+      },
+      "id": "c706147c-aba0-417b-9f25-25f348db2d0f",
+      "name": "Scene Grade"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Size": [0.9, 1.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000005"
+          },
+          "Tint": [0.72, 0.5, 1],
+          "TintAlpha": 0.85
+        },
+        "Transform": {
+          "Position": [0, 0, -26],
+          "Rotation": [-90, -0, 0]
+        }
+      },
+      "id": "cdc71bc3-9fb5-4638-8312-60a25b61571d",
+      "name": "Way Arrow 3"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.14,
+          "Text": "Each is a ParticleEmitter playing a .particle effect\nE on a switch stops it; what is in the air dies out"
+        },
+        "Transform": {
+          "Position": [-7.2, 1.85, -3.3],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "ce4eb690-8630-43fb-9af4-570ea2dc2aee",
+      "name": "Station 1 How"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.12,
+          "Text": "E: firework\nParticles.PlayAt, no entity"
+        },
+        "Transform": {
+          "Position": [7.2, 1.25, -5.4],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "d08b5db2-7758-4313-98a4-5b82e56ca4d3",
+      "name": "Launcher Label"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default",
+          "Size": [0.9, 0.8, 0.9]
+        },
+        "Launcher": {
+          "Bang": {
+            "asset": "Metal impact 3"
+          },
+          "Burst": {
+            "asset": "8d70de85-7fb5-4e54-b86e-25cb6dd608ae"
+          },
+          "Flight": 0.9,
+          "Height": 9,
+          "Launch": {
+            "asset": "Metal impact 1"
+          },
+          "Trail": {
+            "asset": "a265b661-d9a4-417b-980a-72e0ce7150a5"
+          }
+        },
+        "Transform": {
+          "Position": [7.2, 0.4, -5.4]
+        }
+      },
+      "id": "d0b8c964-8c83-4543-b5b5-068b77dbbb7c",
+      "name": "Launcher"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.6, 0.2, 0.25]
+        },
+        "Transform": {
+          "Scale": [0.9, 0.8, 0.9]
+        }
+      },
+      "id": "48a3adc6-1974-44af-bce0-fbde46c5256a",
+      "name": "Launcher Body",
+      "parent": "d0b8c964-8c83-4543-b5b5-068b77dbbb7c"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [0, 0.42, 0],
+          "Scale": [0.4, 0.06, 0.4]
+        }
+      },
+      "id": "ff687602-f526-4597-98ff-a4eb60b4b98e",
+      "name": "Launcher Mouth",
+      "parent": "d0b8c964-8c83-4543-b5b5-068b77dbbb7c"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [1.75, 0.15, -10],
+          "Scale": [0.8, 0.3, 0.8]
+        }
+      },
+      "id": "d56b631c-4970-4336-9e33-00695ce994bc",
+      "name": "Fountain Base"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.42, 0.43, 0.47]
+        },
+        "Transform": {
+          "Position": [-7, 2.3, -47],
+          "Scale": [0.3, 4.6, 12]
+        }
+      },
+      "id": "d60964a8-d383-49a3-b6a3-cdf2a53ced39",
+      "name": "Hall Left"
+    },
+    {
+      "components": {
+        "Spin": {
+          "DegreesPerSecond": [0, 50, 0]
+        },
+        "Transform": {
+          "Position": [0, 4.3, -47]
+        }
+      },
+      "id": "d621b72c-1e9f-4265-8143-78e1ee65273b",
+      "name": "Spot Pivot"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [0, -0.1, 0],
+          "Scale": [0.4, 0.2, 0.4]
+        }
+      },
+      "id": "315a38cf-c252-4829-be2b-717761874169",
+      "name": "Spot Lamp",
+      "parent": "d621b72c-1e9f-4265-8143-78e1ee65273b"
+    },
+    {
+      "components": {
+        "SpotLight": {
+          "Angle": 35,
+          "Intensity": 12,
+          "Range": 12,
+          "Softness": 0.3
+        },
+        "Transform": {
+          "Rotation": [-55, 0, 0]
+        }
+      },
+      "id": "47fbbb45-63ed-4fc1-b64e-963538957303",
+      "name": "Spot",
+      "parent": "d621b72c-1e9f-4265-8143-78e1ee65273b"
+    },
+    {
+      "components": {
+        "ParticleEmitter": {
+          "Effect": {
+            "asset": "33c14ce9-6aca-44e5-b518-cffea739c536"
+          }
+        },
+        "Transform": {
+          "Position": [0, 2, -47]
+        }
+      },
+      "id": "d89d031c-b35f-4cf1-be84-770a38d88543",
+      "name": "Hall Motes"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62]
+        },
+        "Transform": {
+          "Position": [-9.2, 0.7, -27],
+          "Scale": [0.4, 1.4, 70]
+        }
+      },
+      "id": "d8e19c4e-f69a-45b2-90a4-629221f8ad00",
+      "name": "Wall Left"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [1.75, 0.5, -7.4],
+          "Scale": [0.12, 1, 0.12]
+        }
+      },
+      "id": "db52e194-5bfb-432b-a7c5-ca29c1fdb50b",
+      "name": "Fountain Switch Post"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.8, 0.8, 0.82]
+        },
+        "Transform": {
+          "Position": [-4.5, 2.3, -50.5],
+          "Scale": [0.6, 4.6, 0.6]
+        }
+      },
+      "id": "dee172be-a91b-4c9e-8513-f06f8a42cfb0",
+      "name": "Pillar 1"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Size": [0.9, 1.3, 0.4],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000005"
+          },
+          "Tint": [0.72, 0.5, 1],
+          "TintAlpha": 0.85
+        },
+        "Transform": {
+          "Position": [0, 0, -14],
+          "Rotation": [-90, -0, 0]
+        }
+      },
+      "id": "e0175739-5d19-40a5-82ed-36cb4a2357c6",
+      "name": "Way Arrow 2"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.57, 0.62]
+        },
+        "Transform": {
+          "Position": [0, 0.7, 8.2],
+          "Scale": [18.8, 1.4, 0.4]
+        }
+      },
+      "id": "e0dd34f1-0b0d-4113-b8a6-6c8c76333a30",
+      "name": "Back Wall"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [5.4, 3.6, -34],
+          "Scale": [3.8, 0.2, 4]
+        }
+      },
+      "id": "e0ed9b18-75c8-41fe-bd16-f51057cea145",
+      "name": "Dream Booth Roof"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 2.45, -3.4],
+          "Scale": [3, 1.5, 0.08]
+        }
+      },
+      "id": "e214993b-cdb4-4c99-a481-37998b22f151",
+      "name": "Station 1 Board"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default",
+          "Size": [0.4, 0.3, 0.2]
+        },
+        "EffectSwitch": {
+          "Effect": "Smoke",
+          "Target": {
+            "entity": "4b916223-a2ff-4eb4-9c6e-3d22e692aef5"
+          }
+        },
+        "Transform": {
+          "Position": [-1.75, 1.1, -7.4]
+        }
+      },
+      "id": "e2ae7022-42b1-44e6-b209-37eef990c74b",
+      "name": "Chimney Switch",
+      "network": {
+        "mode": "object"
+      }
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.72, 0.5, 1]
+        },
+        "Transform": {
+          "Scale": [0.4, 0.3, 0.2]
+        }
+      },
+      "id": "be039b17-e080-4bce-9230-317d75fe93ce",
+      "name": "Chimney Switch Face",
+      "parent": "e2ae7022-42b1-44e6-b209-37eef990c74b"
+    },
+    {
+      "components": {
+        "Decal": {
+          "Size": [2.4, 2.4, 0.6],
+          "Texture": {
+            "asset": "b17e7e00-0d1a-4c55-9e00-000000000004"
+          },
+          "Tint": [0.95, 0.25, 0.3],
+          "TintAlpha": 0.9
+        },
+        "Transform": {
+          "Position": [-4.2, 2, -23.8]
+        }
+      },
+      "id": "e2dd8e19-3a05-4034-be67-533907cae7ca",
+      "name": "Paint Wall Target"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.16,
+          "Text": "Vortex"
+        },
+        "Transform": {
+          "Position": [5.2, 1.5, -7.4],
+          "Rotation": [-0, -180, 0]
+        }
+      },
+      "id": "e8f5c968-5339-4075-94cc-7db1098ab791",
+      "name": "Vortex Label"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.55, 0.4, 0.26]
+        },
+        "Transform": {
+          "Position": [3.5, 1.4, -21.2],
+          "Scale": [0.8, 0.8, 0.8]
+        }
+      },
+      "id": "ef12f0d3-5f93-465c-905d-515d3cb99533",
+      "name": "Crate 3"
+    },
+    {
+      "components": {
+        "PointLight": {
+          "Color": [0.9, 0.9, 0.9],
+          "Intensity": 3,
+          "Range": 5
+        },
+        "Transform": {
+          "Position": [-5.4, 3, -34]
+        }
+      },
+      "id": "efd61d78-b616-45d6-a071-5851ad36e982",
+      "name": "Noir Light"
+    },
+    {
+      "components": {
+        "Text": {
+          "Size": 0.17,
+          "Text": "Particles, decals, post-processing volumes and lights\nLeft mouse throws paint anywhere"
+        },
+        "Transform": {
+          "Position": [0, 3.45, 2.4],
+          "Rotation": [-0, 180, 0]
+        }
+      },
+      "id": "f311d8e9-a660-44cd-be0e-e6f5a8fd98c3",
+      "name": "Arch About"
+    },
+    {
+      "components": {
+        "BoxCollider": {
+          "PhysicsMaterial": "Default"
+        },
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-7.2, 1.75, -34],
+          "Scale": [0.2, 3.5, 3.8]
+        }
+      },
+      "id": "f5668dea-2c22-46a4-abd3-9a7be8afef30",
+      "name": "Noir Booth Left"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cylinder",
+            "index": 0,
+            "part": "Cylinder"
+          },
+          "Tint": [0.13, 0.14, 0.16]
+        },
+        "Transform": {
+          "Position": [-1.75, 0.5, -7.4],
+          "Scale": [0.12, 1, 0.12]
+        }
+      },
+      "id": "fa8058c9-b98a-4946-8498-c9f1eacd172f",
+      "name": "Chimney Switch Post"
+    },
+    {
+      "components": {
+        "ModelRenderer": {
+          "$make": {
+            "asset": "Cube",
+            "index": 0,
+            "part": "Cube"
+          },
+          "Tint": [0.31, 0.33, 0.38]
+        },
+        "Transform": {
+          "Position": [0, 0.01, -44],
+          "Scale": [17, 0.02, 11]
+        }
+      },
+      "id": "fbd99e54-9473-45e7-a185-ca74b2e14b23",
+      "name": "Station 4 Plate"
+    }
+  ],
+  "systems": {
+    "Loadout": {}
+  }
+}

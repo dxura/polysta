@@ -1,0 +1,178 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 1,
+      "emitters": [
+        {
+          "arc": 360,
+          "bursts": [],
+          "enabled": true,
+          "id": "updraft-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.85,
+          "rateOverDistance": 0,
+          "rateOverTime": 40,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "thickness": 0.1,
+          "type": "ring"
+        }
+      ],
+      "enabled": true,
+      "id": "updraft-9",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "updraft-2",
+          "type": "lifetime",
+          "value": {
+            "max": 1,
+            "min": 0.6,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "updraft-3",
+          "type": "size",
+          "value": {
+            "max": 0.09,
+            "min": 0.05,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "updraft-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            3.5,
+            0
+          ],
+          "randomSpeed": 0.2,
+          "speed": 0.1,
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "updraft-5",
+          "type": "color",
+          "value": [
+            0.4,
+            0.85,
+            1,
+            1
+          ]
+        }
+      ],
+      "loop": true,
+      "maxParticles": 256,
+      "modifiers": [
+        {
+          "enabled": true,
+          "id": "updraft-6",
+          "scale": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0.2
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  0.5,
+                  0.9,
+                  1,
+                  0
+                ]
+              ],
+              [
+                0.2,
+                [
+                  0.4,
+                  0.85,
+                  1,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  0.3,
+                  0.6,
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "updraft-7",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Updraft",
+      "prewarm": 1,
+      "renderers": [
+        {
+          "alignment": "stretchedBillboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1.6,
+          "id": "updraft-8",
+          "maxStretch": 6,
+          "minStretch": 1.2,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.12
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

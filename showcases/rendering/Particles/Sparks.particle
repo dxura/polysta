@@ -1,0 +1,208 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 1,
+      "emitters": [
+        {
+          "angle": 14,
+          "bursts": [],
+          "enabled": true,
+          "id": "fountain-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.05,
+          "rateOverDistance": 0,
+          "rateOverTime": 140,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "cone"
+        }
+      ],
+      "enabled": true,
+      "id": "fountain-12",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "fountain-2",
+          "type": "lifetime",
+          "value": {
+            "max": 1.4,
+            "min": 0.9,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "fountain-3",
+          "type": "size",
+          "value": {
+            "max": 0.07,
+            "min": 0.04,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "fountain-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0,
+            0
+          ],
+          "randomSpeed": 0.3,
+          "speed": {
+            "max": 8.5,
+            "min": 6.5,
+            "mode": "range"
+          },
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "fountain-5",
+          "type": "color",
+          "value": [
+            1,
+            0.9,
+            0.55,
+            1
+          ]
+        }
+      ],
+      "loop": true,
+      "maxParticles": 768,
+      "modifiers": [
+        {
+          "enabled": true,
+          "force": [
+            0,
+            -9.8,
+            0
+          ],
+          "id": "fountain-6",
+          "space": "world",
+          "type": "force"
+        },
+        {
+          "drag": 0.2,
+          "enabled": true,
+          "id": "fountain-7",
+          "type": "drag"
+        },
+        {
+          "bounce": 0.45,
+          "dieChance": 0.25,
+          "enabled": true,
+          "friction": 0.2,
+          "id": "fountain-8",
+          "planeY": 0,
+          "radius": 0.02,
+          "type": "collisionPlane"
+        },
+        {
+          "enabled": true,
+          "id": "fountain-9",
+          "scale": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0.2
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2.4,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  0.98,
+                  0.8,
+                  1
+                ]
+              ],
+              [
+                0.5,
+                [
+                  1,
+                  0.55,
+                  0.12,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  0.85,
+                  0.12,
+                  0.02,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "fountain-10",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Sparks",
+      "prewarm": 1,
+      "renderers": [
+        {
+          "alignment": "stretchedBillboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 2,
+          "id": "fountain-11",
+          "maxStretch": 8,
+          "minStretch": 1.2,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.1
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

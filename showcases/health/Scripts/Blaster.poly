@@ -2,7 +2,8 @@ using Polysta;
 
 /// A hitscan gun for whoever plays here: left mouse fires from your eyes. The server traces the shot again and deals
 /// the damage (`Entity.TakeDamage`), since only it hurts. A short tracer shows where each shot went, and a marker
-/// flashes on the crosshair when it hit something that can be hurt.
+/// flashes on the crosshair when it hit something that can be hurt. Where a shot lands, sparks fly (`Particles.PlayAt`)
+/// and a wall is left with a hole (`Decals.Project`, the built-in Bullet Hole texture), for everyone.
 public class Blaster : Component
 {
     public float Damage = 20;
@@ -11,6 +12,9 @@ public class Blaster : Component
     [Header("Sounds")]
     public SoundAsset? Shot;
     public SoundAsset? Hit;
+    [Header("Effects")]
+    public ParticleAsset? Impact;
+    public TextureAsset? Hole;
 
     TimeSince fired = 1;
     Vector3 shotFrom;
@@ -35,6 +39,10 @@ public class Blaster : Component
             {
                 marked = 0;
                 Sound.Play(Hit, new PlayOptions { Position = hit.HitPosition });
+            }
+            if (hit.Hit)
+            {
+                Landed(hit.HitPosition, hit.Normal, hit.Entity!.Name != "Hitbox");
             }
             Fire(me.Entity, aim.Position, aim.Forward);
         }
@@ -67,6 +75,22 @@ public class Blaster : Component
             Hud.DrawLine(cx + 16, cy - 16, cx + 7, cy - 7, red, 3);
             Hud.DrawLine(cx - 16, cy + 16, cx - 7, cy + 7, red, 3);
             Hud.DrawLine(cx + 16, cy + 16, cx + 7, cy + 7, red, 3);
+        }
+    }
+
+    /// On every machine: sparks where the shot landed, and a hole if it was a wall (not a dummy, which moves).
+    [Rpc.Broadcast(NetFlags.Anyone)]
+    void Landed(Vector3 at, Vector3 normal, bool wall)
+    {
+        Particles.PlayAt(Impact, at, Quaternion.LookRotation(normal));
+        if (wall)
+        {
+            Decals.Project(Hole, at, normal, new DecalOptions {
+                Size = new Vector3(0.22, 0.22, 0.2),
+                RollDegrees = Random.Float(0, 360),
+                Lifetime = 30,
+                FadeDuration = 4,
+            });
         }
     }
 

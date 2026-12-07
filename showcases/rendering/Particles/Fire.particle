@@ -1,0 +1,372 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 2,
+      "emitters": [
+        {
+          "arc": 360,
+          "bursts": [],
+          "enabled": true,
+          "id": "fire-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.22,
+          "rateOverDistance": 0,
+          "rateOverTime": 48,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "thickness": 0.14,
+          "type": "ring"
+        }
+      ],
+      "enabled": true,
+      "id": "fire-11",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "fire-2",
+          "type": "lifetime",
+          "value": {
+            "max": 0.85,
+            "min": 0.45,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "fire-3",
+          "type": "size",
+          "value": {
+            "max": 0.55,
+            "min": 0.3,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "fire-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            1.5,
+            0
+          ],
+          "randomSpeed": 0.25,
+          "speed": 0.1,
+          "type": "velocity"
+        },
+        {
+          "angle": {
+            "max": 360,
+            "min": 0,
+            "mode": "range"
+          },
+          "enabled": true,
+          "id": "fire-5",
+          "spin": {
+            "max": 90,
+            "min": -90,
+            "mode": "range"
+          },
+          "type": "rotation"
+        }
+      ],
+      "loop": true,
+      "maxParticles": 256,
+      "modifiers": [
+        {
+          "enabled": true,
+          "force": [
+            0,
+            1.8,
+            0
+          ],
+          "id": "fire-6",
+          "space": "world",
+          "type": "force"
+        },
+        {
+          "enabled": true,
+          "frequency": 1.2,
+          "id": "fire-7",
+          "scrollSpeed": 1.2,
+          "strength": 1.4,
+          "type": "curlNoise"
+        },
+        {
+          "enabled": true,
+          "id": "fire-8",
+          "scale": {
+            "keys": [
+              [
+                0,
+                0.5
+              ],
+              [
+                0.25,
+                1.1
+              ],
+              [
+                1,
+                0.15
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2.2,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  0.96,
+                  0.72,
+                  0.95
+                ]
+              ],
+              [
+                0.35,
+                [
+                  1,
+                  0.5,
+                  0.08,
+                  0.9
+                ]
+              ],
+              [
+                0.75,
+                [
+                  0.75,
+                  0.12,
+                  0.02,
+                  0.45
+                ]
+              ],
+              [
+                1,
+                [
+                  0.2,
+                  0.04,
+                  0.01,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "fire-9",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Flames",
+      "prewarm": 0.8,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1.5,
+          "id": "fire-10",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    },
+    {
+      "delay": 0,
+      "duration": 2,
+      "emitters": [
+        {
+          "bursts": [],
+          "enabled": true,
+          "id": "fire-12",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.25,
+          "rateOverDistance": 0,
+          "rateOverTime": 18,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "sphere"
+        }
+      ],
+      "enabled": true,
+      "id": "fire-20",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "fire-13",
+          "type": "lifetime",
+          "value": {
+            "max": 1.6,
+            "min": 0.8,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "fire-14",
+          "type": "size",
+          "value": {
+            "max": 0.06,
+            "min": 0.03,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "fire-15",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            1.8,
+            0
+          ],
+          "randomSpeed": 0.4,
+          "speed": 0.2,
+          "type": "velocity"
+        }
+      ],
+      "loop": true,
+      "maxParticles": 128,
+      "modifiers": [
+        {
+          "enabled": true,
+          "frequency": 1.4,
+          "id": "fire-16",
+          "scrollSpeed": 1,
+          "strength": 2.2,
+          "type": "curlNoise"
+        },
+        {
+          "enabled": true,
+          "id": "fire-17",
+          "scale": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0.1
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2.6,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  0.85,
+                  0.35,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  1,
+                  0.25,
+                  0.05,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "fire-18",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Embers",
+      "prewarm": 0.8,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1.5,
+          "id": "fire-19",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

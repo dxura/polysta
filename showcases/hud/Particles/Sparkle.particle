@@ -1,0 +1,196 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 0.5,
+      "emitters": [
+        {
+          "bursts": [
+            {
+              "count": [
+                20,
+                28
+              ],
+              "time": 0
+            }
+          ],
+          "enabled": true,
+          "id": "sparkle-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.2,
+          "rateOverDistance": 0,
+          "rateOverTime": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "sphere"
+        }
+      ],
+      "enabled": true,
+      "id": "sparkle-11",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "sparkle-2",
+          "type": "lifetime",
+          "value": {
+            "max": 0.8,
+            "min": 0.4,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "sparkle-3",
+          "type": "size",
+          "value": {
+            "max": 0.1,
+            "min": 0.05,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "sparkle-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            1,
+            0
+          ],
+          "randomSpeed": 0.3,
+          "speed": {
+            "max": 3,
+            "min": 1.5,
+            "mode": "range"
+          },
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "sparkle-5",
+          "type": "color",
+          "value": [
+            1,
+            0.85,
+            0.3,
+            1
+          ]
+        }
+      ],
+      "loop": false,
+      "maxParticles": 64,
+      "modifiers": [
+        {
+          "drag": 2.5,
+          "enabled": true,
+          "id": "sparkle-6",
+          "type": "drag"
+        },
+        {
+          "enabled": true,
+          "force": [
+            0,
+            -1.5,
+            0
+          ],
+          "id": "sparkle-7",
+          "space": "world",
+          "type": "force"
+        },
+        {
+          "enabled": true,
+          "id": "sparkle-8",
+          "scale": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0.1
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 2.4,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  1,
+                  0.95,
+                  0.6,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  1,
+                  0.7,
+                  0.2,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "sparkle-9",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Sparkle",
+      "prewarm": 0,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 2,
+          "id": "sparkle-10",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 2,
+      "emitters": [
+        {
+          "bursts": [],
+          "enabled": true,
+          "id": "smoke-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "radius": 0.2,
+          "rateOverDistance": 0,
+          "rateOverTime": 16,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "type": "sphere"
+        }
+      ],
+      "enabled": true,
+      "id": "smoke-13",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "smoke-2",
+          "type": "lifetime",
+          "value": {
+            "max": 3.2,
+            "min": 2,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "smoke-3",
+          "type": "size",
+          "value": {
+            "max": 0.6,
+            "min": 0.35,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "smoke-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0.9,
+            0
+          ],
+          "randomSpeed": 0.15,
+          "speed": {
+            "max": 0.35,
+            "min": 0.1,
+            "mode": "range"
+          },
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "smoke-5",
+          "type": "color",
+          "value": [
+            0.7,
+            0.72,
+            0.75,
+            0.65
+          ]
+        },
+        {
+          "angle": {
+            "max": 360,
+            "min": 0,
+            "mode": "range"
+          },
+          "enabled": true,
+          "id": "smoke-6",
+          "spin": {
+            "max": 25,
+            "min": -25,
+            "mode": "range"
+          },
+          "type": "rotation"
+        }
+      ],
+      "loop": true,
+      "maxParticles": 256,
+      "modifiers": [
+        {
+          "enabled": true,
+          "force": [
+            0,
+            0.35,
+            0
+          ],
+          "id": "smoke-7",
+          "space": "world",
+          "type": "force"
+        },
+        {
+          "drag": 0.4,
+          "enabled": true,
+          "id": "smoke-8",
+          "type": "drag"
+        },
+        {
+          "enabled": true,
+          "frequency": 0.65,
+          "id": "smoke-9",
+          "scrollSpeed": 0.35,
+          "strength": 0.7,
+          "type": "curlNoise"
+        },
+        {
+          "enabled": true,
+          "id": "smoke-10",
+          "scale": {
+            "keys": [
+              [
+                0,
+                0.6
+              ],
+              [
+                1,
+                3.2
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 1,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  0.75,
+                  0.75,
+                  0.75,
+                  0
+                ]
+              ],
+              [
+                0.18,
+                [
+                  0.72,
+                  0.72,
+                  0.72,
+                  0.6
+                ]
+              ],
+              [
+                0.7,
+                [
+                  0.55,
+                  0.55,
+                  0.55,
+                  0.3
+                ]
+              ],
+              [
+                1,
+                [
+                  0.45,
+                  0.45,
+                  0.45,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "smoke-11",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Smoke",
+      "prewarm": 2,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "transparent",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1,
+          "id": "smoke-12",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

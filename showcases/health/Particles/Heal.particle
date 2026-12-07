@@ -1,0 +1,192 @@
+{
+  "format": 2,
+  "kind": "particle",
+  "layers": [
+    {
+      "delay": 0,
+      "duration": 2,
+      "emitters": [
+        {
+          "bursts": [],
+          "enabled": true,
+          "id": "heal-1",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "onEdge": false,
+          "rateOverDistance": 0,
+          "rateOverTime": 10,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.8,
+            0.2,
+            0.3
+          ],
+          "type": "box"
+        }
+      ],
+      "enabled": true,
+      "id": "heal-10",
+      "initializers": [
+        {
+          "enabled": true,
+          "id": "heal-2",
+          "type": "lifetime",
+          "value": {
+            "max": 1.6,
+            "min": 1,
+            "mode": "range"
+          }
+        },
+        {
+          "aspect": 1,
+          "enabled": true,
+          "id": "heal-3",
+          "type": "size",
+          "value": {
+            "max": 0.12,
+            "min": 0.06,
+            "mode": "range"
+          }
+        },
+        {
+          "enabled": true,
+          "id": "heal-4",
+          "inheritEmitter": 0,
+          "linear": [
+            0,
+            0.6,
+            0
+          ],
+          "randomSpeed": 0.2,
+          "speed": 0.05,
+          "type": "velocity"
+        },
+        {
+          "enabled": true,
+          "id": "heal-5",
+          "type": "color",
+          "value": [
+            0.45,
+            1,
+            0.55,
+            1
+          ]
+        }
+      ],
+      "loop": true,
+      "maxParticles": 128,
+      "modifiers": [
+        {
+          "enabled": true,
+          "frequency": 1,
+          "id": "heal-6",
+          "scrollSpeed": 0.5,
+          "strength": 0.4,
+          "type": "curlNoise"
+        },
+        {
+          "enabled": true,
+          "id": "heal-7",
+          "scale": {
+            "keys": [
+              [
+                0,
+                0.4
+              ],
+              [
+                0.3,
+                1
+              ],
+              [
+                1,
+                0.2
+              ]
+            ],
+            "mode": "curve"
+          },
+          "type": "sizeOverLifetime"
+        },
+        {
+          "alpha": 1,
+          "brightness": 1.8,
+          "enabled": true,
+          "gradient": {
+            "mode": "gradient",
+            "stops": [
+              [
+                0,
+                [
+                  0.5,
+                  1,
+                  0.6,
+                  0
+                ]
+              ],
+              [
+                0.2,
+                [
+                  0.45,
+                  1,
+                  0.55,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  0.3,
+                  0.9,
+                  0.4,
+                  0
+                ]
+              ]
+            ]
+          },
+          "id": "heal-8",
+          "type": "colorOverLifetime"
+        }
+      ],
+      "name": "Heal",
+      "prewarm": 2,
+      "renderers": [
+        {
+          "alignment": "billboard",
+          "alphaCutoff": 0,
+          "blend": "additive",
+          "enabled": true,
+          "filter": "auto",
+          "flipbook": {
+            "columns": 1,
+            "fps": 12,
+            "loop": true,
+            "mode": "lifetime",
+            "rows": 1
+          },
+          "fogStrength": 1,
+          "hdrIntensity": 1.4,
+          "id": "heal-9",
+          "maxStretch": 6,
+          "minStretch": 1,
+          "sortMode": "byDistance",
+          "texture": null,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "type": "sprite",
+          "velocityStretch": 0.08
+        }
+      ],
+      "space": "world"
+    }
+  ]
+}

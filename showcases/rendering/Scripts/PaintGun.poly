@@ -1,0 +1,55 @@
+using Polysta;
+
+/// Left mouse throws paint where you aim: a splat projected onto whatever it hits (`Decals.Project`, the built-in
+/// Splat texture tinted), and a burst of droplets (`Particles.PlayAt`). Both are cosmetic: no entity is made, and each
+/// mark fades after a while. Every machine is told of each splat, so everyone sees the same wall.
+public class PaintGun : Component
+{
+    public TextureAsset? Splat;
+    public ParticleAsset? Droplets;
+    public float Range = 40;
+    public float Size = 1.1;                       // metres across
+    public float Lifetime = 45;                    // seconds before a splat fades
+    public float Cooldown = 0.12;
+    public SoundAsset? Throw;
+
+    static readonly Color[] Paints = new Color[] {
+        new Color(0.95, 0.25, 0.3), new Color(0.2, 0.75, 1), new Color(1, 0.8, 0.15),
+        new Color(0.45, 0.95, 0.4), new Color(0.75, 0.4, 1),
+    };
+
+    TimeSince fired = 1;
+    int next;
+
+    protected override void OnUpdate(float dt)
+    {
+        PlayerController? me = PlayerController.Local;
+        if (me != null && Input.Held("fire") && fired > Cooldown)
+        {
+            fired = 0;
+            SceneTraceResult hit = Scene.Trace.Ray(me.EyeRay, Range).IgnoreEntityHierarchy(me.Entity).Run();
+            if (hit.Hit)
+            {
+                next = (next + 1) % Paints.Length;
+                Thrown(hit.HitPosition, hit.Normal, Random.Float(0, 360), next);
+            }
+        }
+        // A dot to aim with.
+        Hud.DrawCircle(Hud.Width / 2, Hud.Height / 2, 3, Paints[next]);
+    }
+
+    [Rpc.Broadcast(NetFlags.Anyone)]
+    void Thrown(Vector3 at, Vector3 normal, float roll, int paint)
+    {
+        Color tint = Paints[paint];
+        Decals.Project(Splat, at, normal, new DecalOptions {
+            Size = new Vector3(Size, Size, 0.4),
+            RollDegrees = roll,
+            Tint = tint,
+            Lifetime = Lifetime,
+            FadeDuration = 3,
+        });
+        Particles.PlayAt(Droplets, at + normal * 0.05, Quaternion.LookRotation(normal), paint);
+        Sound.Play(Throw, new PlayOptions { Position = at, Pitch = Random.Float(1.3, 1.6), Volume = 0.5 });
+    }
+}

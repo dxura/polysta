@@ -1,0 +1,10 @@
+{
+  "particle:Droplets": {"id": "b47d9689-f30b-4458-8289-2030830068db"},
+  "particle:Fire": {"id": "2a54f40d-1fcf-4974-87d4-d33de6160b2f"},
+  "particle:Firework": {"id": "8d70de85-7fb5-4e54-b86e-25cb6dd608ae"},
+  "particle:Motes": {"id": "33c14ce9-6aca-44e5-b518-cffea739c536"},
+  "particle:Rocket": {"id": "a265b661-d9a4-417b-980a-72e0ce7150a5"},
+  "particle:Smoke": {"id": "7595972d-7632-4d13-9e9e-87cd5fced8d9"},
+  "particle:Sparks": {"id": "8b13f9ba-4903-49b6-af64-b49f0e45da56"},
+  "particle:Vortex": {"id": "f40e6f57-8edb-47a9-9d88-8c0093a676e7"}
+}
