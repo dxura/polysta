@@ -25,18 +25,19 @@ Each folder in [`showcases/`](showcases) is a small project about one part of th
 | Showcase | What it shows | |
 |---|---|---|
 | Interaction | Doors, buttons, gates and a lift: `IPressable`, RPCs, `[Sync]`. | [Open](https://polysta.com/studio?showcase=interaction) |
-| Physics | Jump pads, trigger zones, mass on a ramp, bounciness. | [Open](https://polysta.com/studio?showcase=physics) |
-| Health | A blaster, target dummies, spikes, a medkit, fall damage. | [Open](https://polysta.com/studio?showcase=health) |
+| Physics | Jump pads (with an updraft effect), trigger zones, mass on a ramp, bounciness. | [Open](https://polysta.com/studio?showcase=physics) |
+| Health | A blaster that leaves sparks and holes, target dummies, spikes under a danger volume, a medkit, fall damage. | [Open](https://polysta.com/studio?showcase=health) |
 | Sound | Footsteps per material, pitch, 3D sound, mixer buses. | [Open](https://polysta.com/studio?showcase=sound) |
 | Animation | Clips by name, clips on one body part, scripted movement. | [Open](https://polysta.com/studio?showcase=animation) |
-| HUD | Labels over things, a time trial, a coin counter. | [Open](https://polysta.com/studio?showcase=hud) |
+| HUD | Labels over things, a time trial, coins that burst into sparkles. | [Open](https://polysta.com/studio?showcase=hud) |
 | Multiplayer | Connections, a shared counter, spawning, ownership. | [Open](https://polysta.com/studio?showcase=multiplayer) |
+| Rendering | Particle emitters and one-shot effects, decals and paint, post-processing volumes, moving lights. | [Open](https://polysta.com/studio?showcase=rendering) |
 
 The Studio reads the showcases from the `main` branch. A change merged here shows up without a release.
 
 ### Changing one
 
-A showcase is a project (`polysta.json`, `assets.json`, `Scenes/`, `Scripts/`, `Prefabs/`) with a `showcase.json`:
+A showcase is a project (`polysta.json`, `assets.json`, `Scenes/`, `Scripts/`, `Prefabs/`, `Particles/`) with a `showcase.json`:
 
 ```json
 {
@@ -56,8 +57,9 @@ A showcase is a project (`polysta.json`, `assets.json`, `Scenes/`, `Scripts/`, `
 | `order` | Its place in the list, lowest first. |
 | `start` | The scene it opens on. `Main` if not given. |
 
-Only text files are read: `.scene`, `.prefab`, `.material`, `.poly`, `polysta.json` and `assets.json`. Use the
-built-in shapes, humanoid and sounds, not imported models or sounds.
+Only text files are read: `.scene`, `.prefab`, `.material`, `.particle`, `.poly`, `polysta.json` and `assets.json`.
+Use the built-in shapes, humanoid, sounds and textures (Splat, Scorch, Bullet Hole, Ring, Arrow), not imported
+models, sounds or images.
 
 To change one, open its folder in the Studio with **File › Open folder…**, save, and open a pull request.
 
