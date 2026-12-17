@@ -1,12 +1,90 @@
 using Polysta;
 
-/// Lap times. Each machine times its own player's vehicle (`Vehicle.Local`): the clock starts as it first crosses
-/// the finish line, and each time it crosses it again going the right way, having passed the three checkpoints in
-/// order on the way round, is a lap. The checkpoints are quiet: nothing shows them, they only stop short cuts.
-/// The record lap of everyone playing is the server's: a player sends it each lap, and it keeps the fastest.
+/// One vehicle's race against the clock. It starts as the vehicle first crosses the finish line, and each time it
+/// crosses it again going the right way, having passed the three checkpoints in order on the way round, is a lap.
+/// The crossing is worked out between two steps, so a lap isn't rounded to them.
+public class LapClock
+{
+    /// The clock runs: the line was crossed once.
+    public bool Timing;
+
+    /// Seconds into this lap. Added up step by step: small numbers stay exact however long the server has run.
+    public float Elapsed;
+
+    /// The lap just done, in seconds.
+    public float LastLap;
+
+    int nextCheckpoint;
+    Vector3 before;
+    bool moved;
+
+    /// The vehicle is here now, `dt` seconds after the last step. True if that finished a lap.
+    public bool Step(Race race, Vector3 at, float dt)
+    {
+        Vector3 from = moved ? before : at;
+        before = at;
+        moved = true;
+
+        // Looked for along the way since the last step: on the server a late update can jump past one.
+
+        Entity next = race.CheckpointAt(nextCheckpoint);
+
+        if (Timing && next != null && FlatDistance(next.Transform.Position, from, at) < race.CheckpointRadius)
+        {
+            nextCheckpoint++;
+        }
+
+        Vector3 line = race.Finish.Transform.Position;
+        Vector3 forward = race.Finish.Transform.Forward;
+        float sideBefore = Vector3.Dot(from - line, forward);
+        float side = Vector3.Dot(at - line, forward);
+
+        if (sideBefore >= 0 || side < 0)
+        {
+            Elapsed = Elapsed + dt;
+            return false;
+        }
+
+        float part = -sideBefore / (side - sideBefore);
+        Vector3 crossing = from + (at - from) * part;
+        bool onLine = Mathf.Abs(Vector3.Dot(crossing - line, race.Finish.Transform.Right)) < race.FinishHalfWidth;
+
+        // Without every checkpoint it isn't a lap: the clock runs on.
+
+        if (!onLine || (Timing && nextCheckpoint < 3))
+        {
+            Elapsed = Elapsed + dt;
+            return false;
+        }
+
+        bool lap = Timing;
+        LastLap = Elapsed + dt * part;
+        Elapsed = dt * (1 - part);
+        Timing = true;
+        nextCheckpoint = 0;
+        return lap;
+    }
+
+    /// How near a point the way from `a` to `b` comes, seen from above.
+    static float FlatDistance(Vector3 point, Vector3 a, Vector3 b)
+    {
+        Vector3 way = new Vector3(b.X - a.X, 0, b.Z - a.Z);
+        Vector3 off = new Vector3(point.X - a.X, 0, point.Z - a.Z);
+        float along = way.LengthSquared > 0 ? Mathf.Clamp01(Vector3.Dot(off, way) / way.LengthSquared) : 0;
+        return (off - way * along).Length;
+    }
+}
+
+/// Lap times. The server times every vehicle, by where it sees it go (`LapClock`), and tells each player their laps:
+/// no player's machine can say a time. Each also runs its own vehicle's clock, only to show it ticking. The
+/// checkpoints are quiet: nothing shows them, they only stop short cuts. The server keeps the record of everyone
+/// playing, and puts each lap on the game's "fastest-lap" leaderboard.
 /// Draws the race's HUD in the style of Kenney's UI Pack.
 public class Race : Component
 {
+    /// The race there is, for the vehicles.
+    public static Race Current;
+
     [Header("Track")]
     [Tooltip("On the finish line, facing the way the race goes.")]
     public Entity Finish;
@@ -22,7 +100,7 @@ public class Race : Component
     [Tooltip("How far either side of the finish line's centre counts as crossing it, in metres.")]
     public float FinishHalfWidth = 4;
 
-    [Tooltip("The shortest lap the server believes, in seconds.")]
+    [Tooltip("The shortest lap the server believes, in seconds: a player moves their own vehicle, so could cheat with that.")]
     public float MinLapTime = 8;
 
     [Header("Achievements")]
@@ -42,15 +120,9 @@ public class Race : Component
 
     // This machine's player's race.
 
-    Vehicle tracked;
-    bool timing;
-    TimeSince lapStarted = 0;
-    int nextCheckpoint;
     int lap;
     float lastLap;
     float bestLap;
-    float previousSide;
-    bool hadSide;
 
     // What pops up, and since when.
 
@@ -66,103 +138,38 @@ public class Race : Component
 
     // ---- Timing
 
+    protected override void OnStart()
+    {
+        Current = this;
+    }
+
+    protected override void OnDestroy()
+    {
+        if (Current == this)
+        {
+            Current = null;
+        }
+    }
+
     protected override void OnFixedUpdate()
     {
-        Vehicle vehicle = Vehicle.Local;
-
-        if (vehicle != tracked)
-        {
-            tracked = vehicle;
-            timing = false;
-            hadSide = false;
-            nextCheckpoint = 0;
-        }
-
-        if (vehicle == null || Finish == null)
+        if (Finish == null)
         {
             return;
         }
 
-        Vector3 at = vehicle.Transform.Position;
-
-        // The next checkpoint.
-
-        Entity next = CheckpointAt(nextCheckpoint);
-
-        if (timing && next != null && FlatDistance(at, next.Transform.Position) < CheckpointRadius)
+        foreach (Vehicle vehicle in Vehicle.All)
         {
-            nextCheckpoint++;
+            if (!Networking.IsHost && vehicle != Vehicle.Local)
+            {
+                continue;
+            }
+
+            if (vehicle.Clock.Step(this, vehicle.Transform.Position, Time.FixedDelta) && Networking.IsHost)
+            {
+                FinishLap(vehicle, vehicle.Clock.LastLap);
+            }
         }
-
-        // The finish line, crossed going the right way.
-
-        Vector3 offset = at - Finish.Transform.Position;
-        float side = Vector3.Dot(offset, Finish.Transform.Forward);
-        float across = Mathf.Abs(Vector3.Dot(offset, Finish.Transform.Right));
-
-        if (hadSide && previousSide < 0 && side >= 0 && across < FinishHalfWidth)
-        {
-            CrossedLine(vehicle);
-        }
-
-        previousSide = side;
-        hadSide = true;
-    }
-
-    void CrossedLine(Vehicle vehicle)
-    {
-        if (!timing)
-        {
-            StartLap();
-            return;
-        }
-
-        // Without every checkpoint it isn't a lap: the clock runs on.
-
-        if (nextCheckpoint < 3)
-        {
-            return;
-        }
-
-        float time = lapStarted;
-        lap++;
-        lastLap = time;
-
-        bool record = RecordTime <= 0 || time < RecordTime;
-        bool personal = bestLap <= 0 || time < bestLap;
-
-        if (personal)
-        {
-            bestLap = time;
-            vehicle.BestLap = time;
-        }
-
-        if (record)
-        {
-            ShowLap("NEW RECORD!", time, RaceUi.Yellow, RaceUi.YellowShade);
-            lapDarkText = true;
-            Sound.Play(RecordSound, new PlayOptions { Volume = 0.8 });
-        }
-        else if (personal)
-        {
-            ShowLap("PERSONAL BEST!", time, RaceUi.Green, RaceUi.GreenShade);
-            Sound.Play(LapSound, new PlayOptions { Volume = 0.8, Pitch = 1.12 });
-        }
-        else
-        {
-            ShowLap("LAP " + lap, time, RaceUi.Blue, RaceUi.BlueShade);
-            Sound.Play(LapSound, new PlayOptions { Volume = 0.7 });
-        }
-
-        ReportLap(time);
-        StartLap();
-    }
-
-    void StartLap()
-    {
-        timing = true;
-        lapStarted = 0;
-        nextCheckpoint = 0;
     }
 
     void ShowLap(string title, float time, Color face, Color shade)
@@ -175,7 +182,7 @@ public class Race : Component
         lapDarkText = false;
     }
 
-    Entity CheckpointAt(int index)
+    public Entity CheckpointAt(int index)
     {
         if (index == 0)
         {
@@ -195,44 +202,84 @@ public class Race : Component
         return null;
     }
 
-    static float FlatDistance(Vector3 a, Vector3 b)
+    /// The server says this machine's player did a lap: shown, with what it was.
+    public void LapDone(float time, int laps, bool personal, bool record)
     {
-        return new Vector3(a.X - b.X, 0, a.Z - b.Z).Length;
+        lap = laps;
+        lastLap = time;
+
+        if (personal)
+        {
+            bestLap = time;
+        }
+
+        if (record)
+        {
+            ShowLap("NEW RECORD!", time, RaceUi.Yellow, RaceUi.YellowShade);
+            lapDarkText = true;
+            Sound.Play(RecordSound, new PlayOptions { Volume = 0.8 });
+        }
+        else if (personal)
+        {
+            ShowLap("PERSONAL BEST!", time, RaceUi.Green, RaceUi.GreenShade);
+            Sound.Play(LapSound, new PlayOptions { Volume = 0.8, Pitch = 1.12 });
+        }
+        else
+        {
+            ShowLap("LAP " + lap, time, RaceUi.Blue, RaceUi.BlueShade);
+            Sound.Play(LapSound, new PlayOptions { Volume = 0.7 });
+        }
     }
 
     // ---- The record, kept by the server
 
-    /// A player's lap, sent to the server: it counts towards their achievements, and the fastest yet becomes the
-    /// record, and everyone is told.
-    [Rpc.Host]
-    void ReportLap(float time)
+    /// On the server: a vehicle did a lap. It counts towards its driver's achievements and the leaderboard, and the
+    /// fastest yet becomes the record, and everyone is told.
+    void FinishLap(Vehicle vehicle, float time)
     {
         if (time < MinLapTime || time > 3600)
         {
             return;
         }
 
-        Connection caller = Rpc.Caller;
-        GiveAchievements(caller, time);
+        // Played alone, in the editor, nobody owns it.
 
-        if (RecordTime > 0 && time >= RecordTime)
+        Connection player = vehicle.Network.Owner;
+
+        if (player == null && vehicle == Vehicle.Local)
         {
-            return;
+            player = Connection.Local;
         }
 
-        RecordTime = time;
-        RecordHolder = caller != null ? caller.Name : "Someone";
-        AnnounceRecord(RecordHolder, time);
-    }
-
-    /// What a lap earns (polysta.json has the achievements). The record is still the one the lap was up against.
-    void GiveAchievements(Connection player, float time)
-    {
         if (player == null)
         {
             return;
         }
 
+        bool personal = vehicle.BestLap <= 0 || time < vehicle.BestLap;
+        bool record = RecordTime <= 0 || time < RecordTime;
+
+        if (personal)
+        {
+            vehicle.BestLap = time;
+        }
+
+        vehicle.Laps++;
+        vehicle.LapDone(time, vehicle.Laps, personal, record);
+        GiveAchievements(player, time);
+        Leaderboards.SubmitTime(player, "fastest-lap", time);
+
+        if (record)
+        {
+            RecordTime = time;
+            RecordHolder = player.Name;
+            AnnounceRecord(RecordHolder, time);
+        }
+    }
+
+    /// What a lap earns (polysta.json has the achievements). The record is still the one the lap was up against.
+    void GiveAchievements(Connection player, float time)
+    {
         Achievements.Unlock(player, "first-lap");
         Stats.Add(player, "laps");
 
@@ -309,9 +356,11 @@ public class Race : Component
         float x = 40;
         float y = 36;
 
+        LapClock clock = Vehicle.Local.Clock;
+
         RaceUi.Panel(x, y, 340, 150, RaceUi.Blue, RaceUi.BlueShade);
-        RaceUi.ShadowText(timing ? "LAP " + (lap + 1) : "WARM UP", x + 24, y + 14, Color.White, 30);
-        RaceUi.ShadowText(timing ? RaceUi.FormatTime(lapStarted) : "0:00.00", x + 24, y + 56, Color.White, 64);
+        RaceUi.ShadowText(clock.Timing ? "LAP " + (lap + 1) : "WARM UP", x + 24, y + 14, Color.White, 30);
+        RaceUi.ShadowText(clock.Timing ? RaceUi.FormatTime(clock.Elapsed) : "0:00.00", x + 24, y + 56, Color.White, 64);
 
         // Last and best, on paper underneath.
 
@@ -349,7 +398,7 @@ public class Race : Component
 
     void DrawStartHint()
     {
-        if (timing)
+        if (Vehicle.Local.Clock.Timing)
         {
             return;
         }

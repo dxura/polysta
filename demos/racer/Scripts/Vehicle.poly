@@ -10,6 +10,9 @@ public class Vehicle : Component
     /// The vehicle this machine's player drives, for the camera; null until it spawns.
     public static Vehicle Local;
 
+    /// Every vehicle there is, on this machine.
+    public static List<Vehicle> All = new List<Vehicle>();
+
     [Header("Parts")]
     [Tooltip("The visible vehicle, a child of this entity.")]
     public Entity Model;
@@ -77,8 +80,14 @@ public class Vehicle : Component
     [Sync] [Hide] public float LinearSpeed;
     [Sync] [Hide] public float Acceleration;
 
-    /// Its driver's best lap, in seconds; 0 before one is done. Shown on its name tag.
-    [Sync] [Hide] public float BestLap;
+    /// Its driver's best lap, in seconds; 0 before one is done. The server's to say. Shown on its name tag.
+    [Sync(SyncFlags.FromHost)] [Hide] public float BestLap;
+
+    /// Its laps, as the server counts them.
+    [Hide] public int Laps;
+
+    /// Its lap being timed (`Race`): on the server, and on its driver's machine to show.
+    public LapClock Clock = new LapClock();
 
     /// How fast it goes, -0.5 (full reverse) to 1 (full throttle).
     public float Speed => LinearSpeed;
@@ -123,6 +132,7 @@ public class Vehicle : Component
 
     protected override void OnStart()
     {
+        All.Add(this);
         ball = Entity.GetComponent<Rigidbody>();
 
         if (ball == null || Model == null)
@@ -159,11 +169,19 @@ public class Vehicle : Component
     {
         engineVoice?.Stop();
         skidVoice?.Stop();
+        All.Remove(this);
 
         if (Local == this)
         {
             Local = null;
         }
+    }
+
+    /// From the server, to its driver: they did a lap.
+    [Rpc.Owner(NetFlags.HostOnly)]
+    public void LapDone(float time, int laps, bool personal, bool record)
+    {
+        Race.Current?.LapDone(time, laps, personal, record);
     }
 
     // ---- Physics
