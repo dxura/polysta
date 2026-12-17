@@ -114,5 +114,56 @@
         "removed": true
       }
     ]
-  }
+  },
+  "achievements": [
+    {
+      "key": "first-lap",
+      "name": "Out of the Pits",
+      "description": "Finish your first lap",
+      "icon": "8783975f-5654-4b4f-a615-5528c9a4473f"
+    },
+    {
+      "key": "laps-10",
+      "name": "Warmed Up",
+      "description": "Finish 10 laps",
+      "icon": "75418695-52df-441a-9c0a-b22ea4c2572d",
+      "stat": "laps",
+      "goal": 10
+    },
+    {
+      "key": "laps-100",
+      "name": "Creature of Habit",
+      "description": "Finish 100 laps",
+      "icon": "f9286dbf-b01c-4ab4-bf5b-d8797659a62e",
+      "stat": "laps",
+      "goal": 100
+    },
+    {
+      "key": "laps-500",
+      "name": "Round and Round",
+      "description": "Finish 500 laps",
+      "icon": "f6b514a9-b73d-4fa5-8609-c93c4e796d14",
+      "stat": "laps",
+      "goal": 500
+    },
+    {
+      "key": "full-grid",
+      "name": "Full Grid",
+      "description": "Finish a lap with four players racing",
+      "icon": "9b959c11-eb45-44f0-bf08-944651f6688c"
+    },
+    {
+      "key": "record-breaker",
+      "name": "Record Breaker",
+      "description": "Beat another player's lap record",
+      "icon": "d2f9a7a6-f3bd-4ce1-9d7f-87b707e5a6db"
+    },
+    {
+      "key": "photo-finish",
+      "name": "Photo Finish",
+      "description": "Miss another player's lap record by less than a tenth of a second",
+      "icon": "2464ff03-043d-4c32-a768-4a4c1916b3a5",
+      "hidden": true
+    }
+  ]
 }

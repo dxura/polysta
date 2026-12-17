@@ -25,6 +25,13 @@ public class Race : Component
     [Tooltip("The shortest lap the server believes, in seconds.")]
     public float MinLapTime = 8;
 
+    [Header("Achievements")]
+    [Tooltip("How many players racing make a full grid.")]
+    public int FullGrid = 4;
+
+    [Tooltip("How close behind another player's record a lap is a photo finish, in seconds.")]
+    public float PhotoFinish = 0.1;
+
     [Header("Sounds")]
     public SoundAsset LapSound;
     public SoundAsset RecordSound;
@@ -195,7 +202,8 @@ public class Race : Component
 
     // ---- The record, kept by the server
 
-    /// A player's lap, sent to the server: the fastest yet becomes the record, and everyone is told.
+    /// A player's lap, sent to the server: it counts towards their achievements, and the fastest yet becomes the
+    /// record, and everyone is told.
     [Rpc.Host]
     void ReportLap(float time)
     {
@@ -204,15 +212,50 @@ public class Race : Component
             return;
         }
 
+        Connection caller = Rpc.Caller;
+        GiveAchievements(caller, time);
+
         if (RecordTime > 0 && time >= RecordTime)
         {
             return;
         }
 
-        Connection caller = Rpc.Caller;
         RecordTime = time;
         RecordHolder = caller != null ? caller.Name : "Someone";
         AnnounceRecord(RecordHolder, time);
+    }
+
+    /// What a lap earns (polysta.json has the achievements). The record is still the one the lap was up against.
+    void GiveAchievements(Connection player, float time)
+    {
+        if (player == null)
+        {
+            return;
+        }
+
+        Achievements.Unlock(player, "first-lap");
+        Stats.Add(player, "laps");
+
+        if (Networking.ConnectionCount >= FullGrid)
+        {
+            Achievements.Unlock(player, "full-grid");
+        }
+
+        // A record to take is someone else's: beating your own, or an empty board, isn't taking it.
+
+        if (RecordTime <= 0 || RecordHolder == player.Name)
+        {
+            return;
+        }
+
+        if (time < RecordTime)
+        {
+            Achievements.Unlock(player, "record-breaker");
+        }
+        else if (time - RecordTime < PhotoFinish)
+        {
+            Achievements.Unlock(player, "photo-finish");
+        }
     }
 
     [Rpc.Broadcast(NetFlags.HostOnly)]
